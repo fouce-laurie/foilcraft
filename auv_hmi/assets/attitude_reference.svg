@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title">
+  <title id="title">姿态仪</title>
+  <defs>
+    <radialGradient id="surround">
+      <stop offset="84%" stop-color="#09172a"/>
+      <stop offset="97%" stop-color="#10243b"/>
+      <stop offset="100%" stop-color="#275477"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="70%" y2="100%">
+      <stop stop-color="#18374e"/>
+      <stop offset="19%" stop-color="#477597"/>
+      <stop offset="35%" stop-color="#86bad1"/>
+      <stop offset="49%" stop-color="#274a6a"/>
+      <stop offset="79%" stop-color="#0d2136"/>
+      <stop offset="92%" stop-color="#386281"/>
+      <stop offset="100%" stop-color="#152e47"/>
+    </linearGradient>
+    <linearGradient id="reflect" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop stop-color="#091623"/>
+      <stop offset="20%" stop-color="#325d78"/>
+      <stop offset="42%" stop-color="#6294af"/>
+      <stop offset="51%" stop-color="#18364f"/>
+      <stop offset="84%" stop-color="#091d30"/>
+      <stop offset="100%" stop-color="#52758c"/>
+    </linearGradient>
+    <linearGradient id="scale" x2="0%" y2="100%">
+      <stop stop-color="#101f36"/>
+      <stop offset="48%" stop-color="#090d0f"/>
+      <stop offset="100%" stop-color="#0b192b"/>
+    </linearGradient>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="120" y1="40" x2="120" y2="120">
+      <stop stop-color="#00346e"/>
+      <stop offset="45%" stop-color="#0061b0"/>
+      <stop offset="100%" stop-color="#1599ed"/>
+    </linearGradient>
+    <linearGradient id="ground" gradientUnits="userSpaceOnUse" x1="120" y1="120" x2="120" y2="204">
+      <stop stop-color="#89511a"/>
+      <stop offset="46%" stop-color="#623708"/>
+      <stop offset="83%" stop-color="#4e2a05"/>
+      <stop offset="100%" stop-color="#351b05"/>
+    </linearGradient>
+    <radialGradient id="glass-shade">
+      <stop offset="35%" stop-color="#000810" stop-opacity="0"/>
+      <stop offset="72%" stop-color="#000810" stop-opacity=".04"/>
+      <stop offset="88%" stop-color="#00070e" stop-opacity=".32"/>
+      <stop offset="100%" stop-color="#00060b" stop-opacity=".83"/>
+    </radialGradient>
+    <g id="pitch-ladder">
+      <g fill="none" stroke="#f4f6f4" stroke-width="1.15" stroke-linecap="round">
+        <path d="M103 70.5h34m-25 16.5h16m-20 16.5h24M108 136.5h24m-20 16.5h16m-25 16.5h34"/>
+        <path d="M115 62.25h10m-10 16.5h10m-10 16.5h10m-10 16.5h10m-10 16.5h10m-10 16.5h10m-10 16.5h10m-10 16.5h10" opacity=".83"/>
+      </g>
+      <g fill="#f7f8f6" font-family="D-DIN, Arial, sans-serif" font-size="9" font-weight="bold" text-anchor="middle">
+        <text x="96" y="73.7">30</text><text x="144" y="73.7">30</text>
+        <text x="96" y="106.7">10</text><text x="144" y="106.7">10</text>
+        <text x="96" y="139.7">-10</text><text x="144" y="139.7">-10</text>
+        <text x="96" y="172.7">-30</text><text x="144" y="172.7">-30</text>
+      </g>
+    </g>
+    <!-- Qt 单独绘制此组，背景留足平移余量，再用圆形视窗裁切。 -->
+    <g id="horizon">
+      <rect x="-40" y="-40" width="320" height="160" fill="url(#sky)"/>
+      <rect x="-40" y="120" width="320" height="160" fill="url(#ground)"/>
+      <path d="M-40 120h320" stroke="#eece9f" stroke-width="1.15"/>
+      <use xlink:href="#pitch-ladder"/>
+    </g>
+  </defs>
+
+  <!-- 固定表壳和刻度，暗色底也是运行时的待接收表面。 -->
+  <g id="bezel">
+    <circle cx="120" cy="121" r="109" fill="#050804" opacity=".72"/>
+    <circle cx="120" cy="120" r="106" fill="url(#surround)" stroke="#3c4030" stroke-width="1"/>
+    <circle cx="120" cy="120" r="99" fill="#0a1c30" stroke="#4b503f" stroke-width="1.2"/>
+    <circle cx="120" cy="120" r="96" fill="url(#rim)"/>
+    <circle cx="120" cy="120" r="92.6" fill="url(#reflect)" stroke="#050805" stroke-width=".8"/>
+    <circle cx="120" cy="120" r="89.5" fill="url(#scale)" stroke="#8b9081" stroke-width=".9"/>
+    <path d="M49 64A91 91 0 0 1 175 48" fill="none" stroke="#f4f1d6" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M191 177A91 91 0 0 1 65 192" fill="none" stroke="#c5c5a9" stroke-opacity=".54" stroke-width="1.4" stroke-linecap="round"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M129.51 29.50l-0.31 2.98 M138.92 30.99l-0.62 2.93 M148.12 33.45l-0.93 2.85 M157.01 36.87l-1.22 2.74 M173.49 46.38l-1.76 2.43 M180.89 52.37l-2.01 2.23 M187.63 59.11l-2.23 2.01 M193.62 66.51l-2.43 1.76 M203.13 82.99l-2.74 1.22 M206.55 91.88l-2.85 0.93 M209.01 101.08l-2.93 0.62 M210.50 110.49l-2.98 0.31 M210.50 129.51l-2.98 -0.31 M209.01 138.92l-2.93 -0.62 M206.55 148.12l-2.85 -0.93 M203.13 157.01l-2.74 -1.22 M193.62 173.49l-2.43 -1.76 M187.63 180.89l-2.23 -2.01 M180.89 187.63l-2.01 -2.23 M173.49 193.62l-1.76 -2.43 M157.01 203.13l-1.22 -2.74 M148.12 206.55l-0.93 -2.85 M138.92 209.01l-0.62 -2.93 M129.51 210.50l-0.31 -2.98 M110.49 210.50l0.31 -2.98 M101.08 209.01l0.62 -2.93 M91.88 206.55l0.93 -2.85 M82.99 203.13l1.22 -2.74 M66.51 193.62l1.76 -2.43 M59.11 187.63l2.01 -2.23 M52.37 180.89l2.23 -2.01 M46.38 173.49l2.43 -1.76 M36.87 157.01l2.74 -1.22 M33.45 148.12l2.85 -0.93 M30.99 138.92l2.93 -0.62 M29.50 129.51l2.98 -0.31 M29.50 110.49l2.98 0.31 M30.99 101.08l2.93 0.62 M33.45 91.88l2.85 0.93 M36.87 82.99l2.74 1.22 M46.38 66.51l2.43 1.76 M52.37 59.11l2.23 2.01 M59.11 52.37l2.01 2.23 M66.51 46.38l1.76 2.43 M82.99 36.87l1.22 2.74 M91.88 33.45l0.93 2.85 M101.08 30.99l0.62 2.93 M110.49 29.50l0.31 2.98" stroke="#5690b0" stroke-width=".85"/>
+      <path d="M120.00 29.00l0.00 7.00 M165.50 41.19l-3.50 6.06 M198.81 74.50l-6.06 3.50 M211.00 120.00l-7.00 0.00 M198.81 165.50l-6.06 -3.50 M165.50 198.81l-3.50 -6.06 M120.00 211.00l-0.00 -7.00 M74.50 198.81l3.50 -6.06 M41.19 165.50l6.06 -3.50 M29.00 120.00l7.00 -0.00 M41.19 74.50l6.06 3.50 M74.50 41.19l3.50 6.06" stroke="#dfedf7" stroke-width="1.55"/>
+    </g>
+    <circle cx="120" cy="120" r="76" fill="#121b16" stroke="#030706" stroke-width="2.4"/>
+    <circle cx="120" cy="120" r="74.6" fill="none" stroke="#71766a" stroke-width=".65"/>
+    <g fill="#f5f5ed" font-family="D-DIN, Arial, sans-serif" font-weight="bold" text-anchor="middle">
+      <text x="120" y="31" font-size="13">N</text>
+      <text x="25" y="125" font-size="16">W</text>
+      <text x="215" y="125" font-size="16">E</text>
+      <text x="120" y="17" font-size="16" fill="#ff3927">N</text>
+      <text x="120" y="222" font-size="16" fill="#ff3927">S</text>
+    </g>
+    <path d="M120 34l-3.2 8h6.4zM120 199l-3 6h6z" fill="#eeefe5"/>
+  </g>
+
+  <!-- 单独打开 SVG 时显示水平下的外观，用两个半圆保持外缘透明。 -->
+  <g>
+    <path d="M46 120a74 74 0 0 1 148 0z" fill="url(#sky)"/>
+    <path d="M46 120a74 74 0 0 0 148 0z" fill="url(#ground)"/>
+    <path d="M46.5 120h147" stroke="#eece9f" stroke-width="1.15"/>
+    <use xlink:href="#pitch-ladder"/>
+  </g>
+
+  <!-- 玻璃暗角与白色机身基准固定在表壳坐标中。 -->
+  <g id="glass">
+    <circle cx="120" cy="120" r="74" fill="url(#glass-shade)"/>
+    <path d="M82 119.8h25l5 2.2m46-2.2h-25l-5 2.2m-11 3.3h6" fill="none" stroke="#29231d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M82 119.8h25l5 2.2m46-2.2h-25l-5 2.2m-11 3.3h6" fill="none" stroke="#faf5e6" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="120" cy="120" r="2.15" fill="none" stroke="#fff8e4" stroke-width="1.15"/>
+  </g>
+</svg>

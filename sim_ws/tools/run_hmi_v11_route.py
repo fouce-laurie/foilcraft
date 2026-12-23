@@ -19,7 +19,7 @@ from PySide6.QtCore import QEvent, QEventLoop
 from PySide6.QtWidgets import QApplication
 
 ROOT = Path(__file__).resolve().parents[2]
-HMI = ROOT / 'auv_hmi - 副本 (2)'
+HMI = ROOT / 'auv_hmi'
 sys.path.insert(0, str(HMI))
 from hmi.application.console_state import ConsoleState
 from hmi.application.mission_plan import Route, Waypoint

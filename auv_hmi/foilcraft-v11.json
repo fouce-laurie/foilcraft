@@ -1,0 +1,244 @@
+{
+  "rx": {
+    "depth": {
+      "scale": 0.1
+    },
+    "target_depth": {
+      "scale": 0.1
+    },
+    "speed": {
+      "scale": 0.1
+    },
+    "target_speed": {
+      "scale": 0.1
+    },
+    "heading": {
+      "scale": 2
+    },
+    "pitch": {
+      "scale": 1,
+      "signed": true
+    },
+    "roll": {
+      "scale": 1,
+      "signed": true
+    },
+    "rpm_front": {
+      "scale": 1,
+      "signed": true
+    },
+    "rpm_rear": {
+      "scale": 1,
+      "signed": true
+    },
+    "target_rpm_front": {
+      "scale": 1,
+      "signed": true
+    },
+    "target_rpm_rear": {
+      "scale": 1,
+      "signed": true
+    },
+    "actual_servo_1": {
+      "scale": 1,
+      "signed": true
+    },
+    "actual_servo_2": {
+      "scale": 1,
+      "signed": true
+    },
+    "actual_servo_3": {
+      "scale": 1,
+      "signed": true
+    },
+    "actual_servo_4": {
+      "scale": 1,
+      "signed": true
+    },
+    "actual_servo_5": {
+      "scale": 1,
+      "signed": true
+    },
+    "actual_servo_6": {
+      "scale": 1,
+      "signed": true
+    },
+    "actual_servo_7": {
+      "scale": 1,
+      "signed": true
+    },
+    "actual_servo_8": {
+      "scale": 1,
+      "signed": true
+    },
+    "actual_servo_9": {
+      "scale": 1,
+      "signed": true
+    },
+    "actual_servo_10": {
+      "scale": 1,
+      "signed": true
+    },
+    "target_servo_1": {
+      "scale": 1,
+      "signed": true
+    },
+    "target_servo_2": {
+      "scale": 1,
+      "signed": true
+    },
+    "target_servo_3": {
+      "scale": 1,
+      "signed": true
+    },
+    "target_servo_4": {
+      "scale": 1,
+      "signed": true
+    },
+    "target_servo_5": {
+      "scale": 1,
+      "signed": true
+    },
+    "target_servo_6": {
+      "scale": 1,
+      "signed": true
+    },
+    "target_servo_7": {
+      "scale": 1,
+      "signed": true
+    },
+    "target_servo_8": {
+      "scale": 1,
+      "signed": true
+    },
+    "target_servo_9": {
+      "scale": 1,
+      "signed": true
+    },
+    "target_servo_10": {
+      "scale": 1,
+      "signed": true
+    },
+    "angular_x": {
+      "scale": 0.01,
+      "unit": "rad/s",
+      "signed": true
+    },
+    "angular_y": {
+      "scale": 0.01,
+      "unit": "rad/s",
+      "signed": true
+    },
+    "angular_z": {
+      "scale": 0.01,
+      "unit": "rad/s",
+      "signed": true
+    },
+    "start_n": {
+      "scale": 10,
+      "unit": "m",
+      "signed": true
+    },
+    "start_e": {
+      "scale": 10,
+      "unit": "m",
+      "signed": true
+    },
+    "end_n": {
+      "scale": 10,
+      "unit": "m",
+      "signed": true
+    },
+    "end_e": {
+      "scale": 10,
+      "unit": "m",
+      "signed": true
+    },
+    "look_n": {
+      "scale": 10,
+      "unit": "m",
+      "signed": true
+    },
+    "look_e": {
+      "scale": 10,
+      "unit": "m",
+      "signed": true
+    },
+    "cross_track": {
+      "scale": 0.25,
+      "unit": "m",
+      "signed": true
+    },
+    "waypoint_distance": {
+      "scale": 5,
+      "unit": "m",
+      "signed": false
+    },
+    "look_distance": {
+      "scale": 5,
+      "unit": "m",
+      "signed": false
+    }
+  },
+  "tx": {
+    "waypoint.depth": {
+      "scale": 0.1
+    }
+  },
+  "modes": {
+    "1": "水下",
+    "2": "水翼"
+  },
+  "waypoint_types": {
+    "航行": 1
+  },
+  "missing_raw": {
+    "depth": 255,
+    "target_depth": 255,
+    "speed": 255,
+    "target_speed": 255,
+    "heading": 255,
+    "pitch": 128,
+    "roll": 128,
+    "rpm_front": 32768,
+    "rpm_rear": 32768,
+    "target_rpm_front": 32768,
+    "target_rpm_rear": 32768,
+    "actual_servo_1": 128,
+    "actual_servo_2": 128,
+    "actual_servo_3": 128,
+    "actual_servo_4": 128,
+    "actual_servo_5": 128,
+    "actual_servo_6": 128,
+    "actual_servo_7": 128,
+    "actual_servo_8": 128,
+    "actual_servo_9": 128,
+    "actual_servo_10": 128,
+    "target_servo_1": 128,
+    "target_servo_2": 128,
+    "target_servo_3": 128,
+    "target_servo_4": 128,
+    "target_servo_5": 128,
+    "target_servo_6": 128,
+    "target_servo_7": 128,
+    "target_servo_8": 128,
+    "target_servo_9": 128,
+    "target_servo_10": 128,
+    "angular_x": 128,
+    "angular_y": 128,
+    "angular_z": 128,
+    "start_n": 128,
+    "start_e": 128,
+    "end_n": 128,
+    "end_e": 128,
+    "look_n": 128,
+    "look_e": 128,
+    "cross_track": 128,
+    "waypoint_distance": 255,
+    "look_distance": 255
+  },
+  "foilcraft_v11": true,
+  "guidance_modes": {
+    "0": "LOS 直线"
+  }
+}

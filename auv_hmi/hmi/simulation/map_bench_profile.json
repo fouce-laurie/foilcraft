@@ -1,0 +1,18 @@
+{
+  "path_sequence_base": 1,
+  "guidance_modes": {"0": "LOS 直线", "1": "LOS 曲线", "2": "LOS 盘旋", "3": "其他"},
+  "rx": {
+    "start_n": {"scale": 10, "signed": true, "unit": "m"},
+    "start_e": {"scale": 10, "signed": true, "unit": "m"},
+    "end_n": {"scale": 10, "signed": true, "unit": "m"},
+    "end_e": {"scale": 10, "signed": true, "unit": "m"},
+    "look_n": {"scale": 10, "signed": true, "unit": "m"},
+    "look_e": {"scale": 10, "signed": true, "unit": "m"},
+    "cross_track": {"scale": 0.5, "signed": true, "unit": "m"},
+    "waypoint_distance": {"scale": 10, "unit": "m"},
+    "look_distance": {"scale": 10, "unit": "m"},
+    "path_n": {"scale": 1, "signed": true, "byteorder": "little", "unit": "m"},
+    "path_e": {"scale": 1, "signed": true, "byteorder": "little", "unit": "m"},
+    "path_d": {"scale": 1, "signed": true, "byteorder": "little", "unit": "m"}
+  }
+}

@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="icon" href="data:,"><style>
+:root { color-scheme: only light; }
+html, body, #map { margin: 0; width: 100%; height: 100%; background: #c7def3; overflow: hidden; }
+#map { touch-action: none; user-select: none; }
+#map.panning, #map.panning * { cursor: grabbing !important; }
+/* A colour/shape pair lets the execution report and the editor share one point. */
+.waypoint { position:relative; display:grid; place-items:center; cursor:pointer; width:26em; height:26em; filter:drop-shadow(0 1px 1px #17232f); }
+.waypoint::before,.waypoint::after { content:none; }
+.waypoint i,.waypoint b,.waypoint em { position:absolute; display:block; left:50%; top:50%; transform:translate(-50%,-50%); margin:0; box-sizing:border-box; pointer-events:none; }
+.waypoint i { border:1.7em solid var(--route); width:20em; height:20em; }
+.waypoint[data-state="plan"] i { width:15em; height:15em; }
+.waypoint[data-role="normal"] i { display:none; }
+.waypoint[data-role="start"] i { border-radius:50%; }
+.waypoint[data-role="both"] i { transform:translate(-50%,-50%) rotate(45deg); }
+.waypoint[data-role="end"] i { width:14em; height:14em; border-width:1.2em; }
+.waypoint[data-role="end"][data-state="plan"] i { width:10em; height:10em; }
+.waypoint[data-role="end"] b { font-size:.78em; }
+.waypoint b { width:6em;height:6em;border:1.4em solid var(--route);border-radius:50%;background:#152d42; }
+.waypoint[data-role="start"][data-state="plan"] b { width:5em;height:5em;background:var(--route); }
+.waypoint:is([data-role="end"],[data-role="both"])[data-state="plan"] b { display:none; }
+.waypoint[data-state="target"] b { width:11em;height:11em;border:1em solid #48351e;border-radius:0;transform:translate(-50%,-50%) rotate(45deg);background:#FFC46E; }
+.waypoint[data-state="pending"] b { width:12em; height:12em; border:2em solid #72B8FF; background:transparent;
+    box-shadow:0 0 0 .8em #102235, inset 0 0 0 .8em #102235; }
+.waypoint[data-state="reached"] b { width:14em; height:14em; border:1.2em solid #102235; background:#65E6B1; }
+.waypoint[data-state="reached"] b::after { content:""; position:absolute; left:50%; top:50%;
+    width:7em; height:4.5em; box-sizing:border-box; border:solid #102235; border-width:0 0 2em 2em;
+    transform:translate(-50%,-65%) rotate(-45deg); }
+.waypoint.selected em { width:28em;height:28em;border:1.6em solid white;border-radius:50%; }
+.leg-anchor { position:relative; width:0; height:0; pointer-events:none; }
+.leg-distance { position:absolute; top:0; left:0; transform:translate(-50%, -50%);
+    white-space:nowrap; color:#e4f0f8; font:600 var(--leg-font)/1.15 "D-DIN", "Segoe UI", sans-serif;
+    font-variant-numeric:tabular-nums; pointer-events:none; }
+#map[data-base="standard"] .leg-distance { color:#18364e; }
+.boat-arrow { width:30px;height:36px;display:grid;place-items:center;pointer-events:none; }
+.boat-arrow svg { width:100%;height:100%;overflow:visible; }
+.fix-dot { width:6px;height:6px;background:#51dee4;border-radius:50%;box-shadow:0 0 0 1px #112d3b;pointer-events:none; }
+.guide-end { position:relative; width:6em; height:6em; border-radius:50%; background:#82eda0; box-shadow:0 0 0 1px #173829; pointer-events:none; }
+.guide-end::after { content:''; position:absolute; width:7em; top:0; right:-5em; border-top:1px solid #244637; transform:rotate(-45deg); }
+.guide-state, .los-label { pointer-events:auto; cursor:pointer; white-space:nowrap; border:1px solid #263c40; }
+.guide-state { position:absolute; left:100%; bottom:100%; min-width:17px; height:17px; padding:0 3px; border-radius:50%;
+    background:#ffc46e; color:#102235; font:bold 13px/15px 'Segoe UI Symbol',sans-serif; }
+.guide-state[data-state="inside"] { background:#102b3e; color:#ffcf64; border:2px double #ffcf64; }
+.guide-state[data-state="reached"] { background:#65e6b1; }
+.guide-state[data-current="true"] { border-radius:4px; }
+.guide-state[data-state="waiting"] { background:#c0cbe8; }
+.guide-state[data-state="inactive"] { background:#bbc4cb; }
+.guide-state[data-state="fault"] { background:#ff9984; }
+.los-tip { position:relative; width:0; height:0; pointer-events:none; }
+.los-head { position:absolute; left:-5em; top:0; border-left:5em solid transparent; border-right:5em solid transparent;
+    border-bottom:12em solid #ffcf60; transform-origin:50% 0; filter:drop-shadow(0 0 1px #382913); }
+.los-label { position:absolute; left:10px; top:0; padding:1px 4px; border-radius:3px; background:#1b2a34ed;
+    color:#ffdc82; font:600 11px/15px 'Microsoft YaHei UI',sans-serif; }
+#guide-panel { position:absolute; z-index:9; top:8px; left:8px; max-width:54%; white-space:pre-line;
+    padding:5px 8px; border:1px solid #536e80; border-radius:4px; background:#10253bf2; color:#e4f2ff; font:12px/1.5 'Microsoft YaHei UI',sans-serif; }
+#guide-panel button { margin-left:6px; border:0; background:transparent; color:inherit; cursor:pointer; }
+#places:not([hidden]) ~ #guide-panel { display:none; }
+.place-pin { display: block; width: 20px; height: 28px; }
+.place-pin svg { display: block; width: 100%; height: 100%; }
+#places { position: absolute; z-index: 10; top: 8px; left: 8px; width: min(320px, 56%);
+    font: 13px/1.4 "Microsoft YaHei UI", sans-serif; color: #e4f2ff; background: #10253bf5;
+    border: 1px solid #496b85; border-radius: 5px; overflow: hidden; }
+#places:not([open]) { width: max-content; max-width: 56%; }
+#places summary { padding: 5px 9px; cursor: pointer; font-weight: 600; }
+#place-list { max-height: min(220px, 49vh); overflow-y: auto; }
+#place-list button { display: block; width: 100%; padding: 5px 10px; border: 0; border-top: 1px solid #344b60;
+    text-align: left; font: inherit; background: transparent; color: inherit; cursor: pointer; }
+#place-list button:hover, #place-list button:focus-visible, #place-list button[aria-current="true"] { background: #204058; }
+#place-list small { display: block; color: #b0c7da; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+</style></head>
+<body><div id="map"></div>
+<details id="places" hidden><summary></summary><div id="place-list"></div></details>
+<aside id="guide-panel" hidden><span></span><button type="button" aria-label="关闭引导详情">×</button></aside>
+<script>/* WEB_CHANNEL */</script>
+<script>
+'use strict';
+const settings = /* SETTINGS */;
+new QWebChannel(qt.webChannelTransport, ({objects: {mapBridge: bridge}}) => {
+    window._AMapSecurityConfig = settings.security;
+    window.onAmapReady = () => {
+        try { init(bridge); }
+        catch (_) { bridge.mapFailed('高德地图初始化失败'); }
+    };
+    const script = document.createElement('script');
+    script.src = settings.apiUrl;
+    script.onerror = () => bridge.mapFailed('无法连接高德地图服务');
+    document.head.appendChild(script);
+});
+
+function init(bridge) {
+    const surface = document.getElementById('map');
+    const homeZoom = () => Math.max(3, Math.min(20, Math.log2(surface.clientWidth * 360 / (256 * settings.longitudeSpan))));
+    const map = new AMap.Map('map', {viewMode: '2D', center: settings.center, zoom: homeZoom(),
+        zooms: [3, 20], resizeEnable: true, dragEnable: false, defaultCursor: 'grab',
+        zoomEnable: true, scrollWheel: true, touchZoom: true, mapStyle: 'amap://styles/normal'});
+    let routeLayers = [], boatPoint = null;
+    let scene = [], selectedRoute = '', selectedPoint = -1, symbolScale = 1, layoutZoom = 0;
+    let routeRevision = 0, layoutRevision = 0, expanded = false;
+    let lastNavigation = null;
+    const cache = new Map();
+    // 单指针平移使用地图当前的投影，覆盖物和触屏识别不会改变拖动距离。双指缩放仍由高德处理。
+    const mapLinks = 'a, button, .amap-copyright, .amap-logo';
+    const touches = new Set();
+    let press = null;
+
+    function endPress() {
+        const id = press?.id;
+        press = null;
+        surface.classList.remove('panning');
+        if (id != null && surface.hasPointerCapture(id)) surface.releasePointerCapture(id);
+    }
+    function pixelAt(event) {
+        const rect = surface.getBoundingClientRect();
+        return new AMap.Pixel(event.clientX - rect.left, event.clientY - rect.top);
+    }
+    function pan(event) {
+        if (!press || press.id !== event.pointerId) return;
+        if (!press.dragging) {
+            if (Math.hypot(event.clientX - press.x, event.clientY - press.y) <= 5) return;
+            press.dragging = true;
+            surface.classList.add('panning');
+            if (event.pointerType !== 'touch' && (event.buttons & 1)) surface.setPointerCapture(event.pointerId);
+        }
+        const cursor = pixelAt(event);
+        const anchor = map.lngLatToContainer(press.anchor);
+        const center = map.lngLatToContainer(map.getCenter());
+        const next = new AMap.Pixel(center.getX() + anchor.getX() - cursor.getX(),
+                                    center.getY() + anchor.getY() - cursor.getY());
+        map.setCenter(map.containerToLngLat(next), true);
+    }
+    surface.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'touch') touches.add(event.pointerId);
+        if (touches.size > 1) { endPress(); return; }
+        if (!event.isPrimary || event.button !== 0 || event.target.closest(mapLinks)) return;
+        press = {id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false,
+                 anchor: map.containerToLngLat(pixelAt(event))};
+    }, true);
+    window.addEventListener('pointermove', event => {
+        if (press?.id !== event.pointerId) return;
+        if (event.pointerType !== 'touch' && !(event.buttons & 1)) endPress();
+        else pan(event);
+    }, true);
+    window.addEventListener('pointerup', event => {
+        touches.delete(event.pointerId);
+        if (!press || press.id !== event.pointerId) return;
+        pan(event);
+        const wasDrag = press.dragging;
+        endPress();
+        if (wasDrag) return;
+        const target = document.elementFromPoint(event.clientX, event.clientY);
+        if (!target || !surface.contains(target) || target.closest(mapLinks)) return;
+        const marker = target.closest('[data-route-id]');
+        if (marker) bridge.select(marker.dataset.routeId, Number(marker.dataset.pointIndex));
+        else {
+            const onPlace = Boolean(target.closest('.place-pin'));
+            const point = onPlace ? placeMarker?.getPosition() : map.containerToLngLat(pixelAt(event));
+            if (point) bridge.pick(point.getLng(), point.getLat(), onPlace);
+        }
+    }, true);
+    window.addEventListener('pointercancel', event => {
+        touches.delete(event.pointerId);
+        if (press?.id === event.pointerId) endPress();
+    }, true);
+    surface.addEventListener('lostpointercapture', event => {
+        if (event.target === surface && press?.id === event.pointerId) endPress();
+    });
+    surface.addEventListener('dragstart', event => { if (press) event.preventDefault(); });
+    window.addEventListener('blur', () => { touches.clear(); endPress(); });
+
+    // Share in-flight conversions between the route editor and incoming fixes. Only display
+    // coordinates are rounded to the precision accepted by the SDK. The original stays in Qt.
+    const conversions = new Map();
+    const queue = [];
+    let pumpActive = false;
+    const delay = ms => new Promise(resolve=>setTimeout(resolve,ms));
+    async function pump() {
+        if (pumpActive) return;
+        pumpActive = true;
+        try {
+            while (queue.length) {
+                const batch = queue.splice(0,40);
+                const args = batch.map(item=>new AMap.LngLat(item.lon,item.lat));
+                let locations = null;
+                for (let attempt=0;attempt<2 && !locations;attempt++) {
+                    if (attempt) await delay(450);
+                    locations = await new Promise(resolve=>{
+                        AMap.convertFrom(args, 'gps', (status,result)=>resolve(
+                            status==='complete' && result.locations?.length===args.length ? result.locations : null));
+                    });
+                }
+                batch.forEach((item,index)=>{
+                    conversions.delete(item.key);
+                    if (!locations) { item.reject(new Error('坐标转换服务不可用')); return; }
+                    const point=[locations[index].getLng(),locations[index].getLat()];
+                    if(cache.size>=4096) cache.delete(cache.keys().next().value);
+                    cache.set(item.key,point); item.resolve(point);
+                });
+                if(queue.length) await delay(150);
+            }
+        } finally { pumpActive=false; }
+    }
+    function convert(points, retained) {
+        const results=points.map(([lng,lat,basis])=>{
+            if(basis==='GCJ-02') return [lng,lat];
+            const key=`${lng.toFixed(6)},${lat.toFixed(6)}`;
+            if (retained?.has(key)) return retained.get(key);
+            if (cache.has(key)) {
+                const point = cache.get(key);
+                retained?.set(key, point);
+                return point;
+            }
+            if(!conversions.has(key)) conversions.set(key,new Promise((resolve,reject)=>
+                queue.push({key,lon:+lng.toFixed(6),lat:+lat.toFixed(6),resolve,reject})));
+            const pending = conversions.get(key);
+            if (!retained) return pending;
+            return pending.then(point => {
+                retained.set(key, point);
+                return point;
+            });
+        });
+        if(queue.length && !pumpActive) queueMicrotask(pump);
+        return Promise.all(results);
+    }
+
+    const legProjectionZoom = 20;
+    function sizeLegLabels() {
+        const zoom = map.getZoom() - layoutZoom;
+        const [[lowZoom, small], [highZoom, large]] = settings.legFontStops;
+        const fraction = Math.max(0, Math.min(1, (zoom - lowZoom) / (highZoom - lowZoom)));
+        const size = (small + (large - small) * fraction) * symbolScale;
+        surface.style.setProperty('--leg-font', `${size}px`);
+    }
+    map.on('zoomchange', sizeLegLabels);
+
+    function addLegLabels(route, current) {
+        if (!route.legs.length) return;
+        // 用同一投影里的两个端点取中点，放大后仍紧贴地图上绘出的直线。
+        const pixels = route.points.map(point => map.lngLatToPixel(point, legProjectionZoom));
+        for (const leg of route.legs) {
+            const a = pixels[leg.start], b = pixels[leg.end];
+            const middle = new AMap.Pixel((a.getX() + b.getX()) / 2, (a.getY() + b.getY()) / 2);
+            const anchor = document.createElement('div');
+            anchor.className = 'leg-anchor';
+            const label = document.createElement('span');
+            label.className = 'leg-distance';
+            label.textContent = leg.label;
+            anchor.appendChild(label);
+            routeLayers.push(new AMap.Marker({position:map.pixelToLngLat(middle, legProjectionZoom), content:anchor,
+                anchor:'top-left', offset:new AMap.Pixel(0, 0), clickable:false, bubble:true, zIndex:current ? 73 : 72}));
+        }
+    }
+
+    function drawRoutes() {
+        if (routeLayers.length) map.remove(routeLayers);
+        routeLayers = [];
+        sizeLegLabels();
+        for (const route of scene) {
+            const current = route.id === selectedRoute;
+            for (const path of route.paths) routeLayers.push(new AMap.Polyline({path: path.map(i => route.points[i]),
+                strokeColor:route.color, strokeOpacity:1, isOutline:true, outlineColor:'#263c50', borderWeight:.7, strokeWeight:1.65 * symbolScale, strokeStyle:'dashed', strokeDasharray:[6,5],
+                lineJoin:'round', lineCap:'round', bubble:true, zIndex:current ? 51 : 50}));
+            addLegLabels(route, current);
+            for (const marker of route.markers) {
+                const {rows, role, radius} = marker;
+                const state = marker.state || 'plan';
+                const selected = current && rows.includes(selectedPoint);
+                const index = selected ? selectedPoint : rows[0];
+                const dot = document.createElement('div');
+                dot.className = selected ? 'waypoint selected' : 'waypoint';
+                Object.assign(dot.dataset,{routeId:route.id,pointIndex:String(index),role,state});
+                dot.style.fontSize = `${symbolScale}px`;
+                dot.style.setProperty('--route',route.color);
+                for (const layer of ['i','b','em']) dot.appendChild(document.createElement(layer));
+                const center = route.points[rows[0]];
+                if (Number.isFinite(radius) && radius > 0) {
+                    routeLayers.push(new AMap.Circle({center, radius, strokeColor:'#FFC46E', strokeOpacity:1,
+                        strokeWeight:1.6 * symbolScale, strokeStyle:'dashed', strokeDasharray:[5,4],
+                        fillOpacity:0, bubble:true, zIndex:52}));
+                }
+                routeLayers.push(new AMap.Marker({position:center,content:dot,anchor:'center',
+                    offset:new AMap.Pixel(0,0),bubble:true,cursor:'pointer',zIndex:state==='target'?102:selected?100:80}));
+            }
+        }
+        if (routeLayers.length) map.add(routeLayers);
+    }
+
+    // Keep the boat's path separate from locally edited routes and from the measured track.
+    let targetRevision = 0, targetPaths = [], targetLayers = [], pathNotice = '';
+    function drawTargets() {
+        if (targetLayers.length) map.remove(targetLayers);
+        targetLayers = targetPaths.map(path => new AMap.Polyline({path, strokeColor:'#82eda0', strokeWeight:3 * symbolScale,
+            strokeOpacity:1, isOutline:true, outlineColor:'#214439', borderWeight:.6, strokeStyle:'dashed',
+            strokeDasharray:[10,6], lineJoin:'round', lineCap:'round', bubble:true, zIndex:59}));
+        if (targetLayers.length) map.add(targetLayers);
+    }
+    async function setTargetLines(lines) {
+        const revision = ++targetRevision;
+        targetPaths = [];
+        drawTargets();
+        pathNotice = '';
+        try {
+            // convert() treats untagged WGS84 pairs the same as GPS fixes, batching and caching them.
+            const paths = await Promise.all(lines.map(line => convert(line)));
+            if (revision !== targetRevision) return;
+            targetPaths = paths;
+            drawTargets();
+        } catch (_) {
+            if (revision === targetRevision) pathNotice = '目标航迹坐标转换暂不可用';
+        }
+        updateGuidePanel();
+    }
+
+    const guidePanel = document.getElementById('guide-panel');
+    const closeDetail = guidePanel.querySelector('button');
+    let inspected = null, dismissed = '', guideKey = '';
+    function updateGuidePanel() {
+        const guide = lastNavigation?.guidance;
+        const pin = guide?.markers.find(m => m.id === inspected);
+        const detail = inspected === 'los' ? guide?.tip : pin && (pin.tip || guide.tip);
+        const notice = guide?.notice || pathNotice;
+        if (!notice) dismissed = '';
+        const text = detail || (notice !== dismissed ? notice : '');
+        guidePanel.hidden = !text;
+        guidePanel.querySelector('span').textContent = text || '';
+    }
+    closeDetail.onclick = () => {
+        inspected = null;
+        dismissed = lastNavigation?.guidance?.notice || pathNotice;
+        updateGuidePanel();
+    };
+    function detailButton(className, id) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = className;
+        button.onclick = () => { inspected = id; updateGuidePanel(); };
+        return button;
+    }
+
+    const glyph = {target:'◆', inside:'◎', reached:'✓', waiting:'Ⅱ', inactive:'–', fault:'!'};
+    const guidePins = new Map();
+    let los = null;
+    function guideMarker(position, content, zIndex, anchor = 'center') {
+        return new AMap.Marker({position, content, anchor, offset:new AMap.Pixel(0,0), bubble:true, zIndex});
+    }
+    function clearLos() {
+        if (los) map.remove([los.line, los.tip]);
+        los = null;
+    }
+    function syncGuidePins(guide, points) {
+        const keep = new Set();
+        (guide?.markers || []).forEach((data, i) => {
+            keep.add(data.id);
+            let pin = guidePins.get(data.id);
+            if (!pin) {
+                const root = document.createElement('div');
+                root.className = 'guide-end';
+                const button = detailButton('guide-state', data.id);
+                root.appendChild(button);
+                const marker = guideMarker(points[i], root, 106);
+                map.add(marker);
+                pin = {marker, root, button};
+                guidePins.set(data.id, pin);
+            } else pin.marker.setPosition(points[i]);
+            pin.root.style.fontSize = `${symbolScale}px`;
+            pin.button.dataset.state = data.state;
+            const current = data.id === guide.leg?.[1];
+            pin.button.dataset.current = String(current);
+            pin.button.textContent = current ? `${glyph[data.state]} WP${data.id}` : glyph[data.state];
+            pin.button.title = data.tip || guide.tip;
+            pin.button.setAttribute('aria-label', pin.button.title);
+        });
+        for (const [id, pin] of guidePins) {
+            if (!keep.has(id)) { map.remove(pin.marker); guidePins.delete(id); }
+        }
+    }
+    function drawLos(guide, boat, aim) {
+        if (!boat || !aim) { clearLos(); return; }
+        // The arrow tip is at the look-ahead point. Its rotation uses the displayed map projection.
+        const start = map.lngLatToContainer(boat), end = map.lngLatToContainer(aim);
+        if (boat[0] === aim[0] && boat[1] === aim[1]) { clearLos(); return; }
+        let dx = end.getX() - start.getX(), dy = start.getY() - end.getY();
+        if (!dx && !dy) {
+            const a = map.lngLatToPixel(boat, legProjectionZoom), b = map.lngLatToPixel(aim, legProjectionZoom);
+            dx = b.getX() - a.getX(); dy = a.getY() - b.getY();
+        }
+        const angle = Math.atan2(dx, dy) * 180 / Math.PI;
+        const path = [boat, aim];
+        if (!los) {
+            const root = document.createElement('div');
+            root.className = 'los-tip';
+            const head = document.createElement('i');
+            head.className = 'los-head';
+            const label = detailButton('los-label', 'los');
+            root.append(head, label);
+            const tip = guideMarker(aim, root, 111, 'top-left');
+            const line = new AMap.Polyline({path, strokeColor:'#ffcf60', isOutline:true, outlineColor:'#4a3a21',
+                borderWeight:.7, strokeWeight:2.5 * symbolScale, lineCap:'round', bubble:true, zIndex:70});
+            los = {tip, line, root, head, label};
+            map.add([line, tip]);
+        } else {
+            los.line.setPath(path);
+            los.tip.setPosition(aim);
+        }
+        los.root.style.fontSize = `${symbolScale}px`;
+        los.head.style.transform = `rotate(${angle}deg)`;
+        los.label.textContent = guide.mode;
+        los.label.title = guide.tip;
+    }
+
+    let navigationLayers=[], navigationRequest=null, converting=false;
+    let projectedTask, trackCache = new Map();
+    async function setNavigation(frame) {
+        const guide = frame.guidance;
+        const key = JSON.stringify([guide?.scope, guide?.leg]);
+        if (key !== guideKey) {
+            clearLos();
+            syncGuidePins(null, []);
+            inspected = null;
+            guideKey = key;
+        }
+        if (!guide?.aim || !frame.position) clearLos();
+        lastNavigation = frame;
+        updateGuidePanel();
+        navigationRequest=frame;
+        if (converting) return;
+        converting=true;
+        try {
+            while (navigationRequest) {
+                const nav=navigationRequest; navigationRequest=null;
+                if (projectedTask !== nav.task_id) {
+                    projectedTask = nav.task_id;
+                    trackCache = new Map();
+                }
+                const fixes = nav.segments.flat();
+                const lastFix = fixes.at(-1);
+                const atTrackEnd = nav.position && lastFix && lastFix.every((value, i) => value === nav.position[i]);
+                const coords = [];
+                if (nav.position && !atTrackEnd) coords.push(nav.position);
+                const guide = nav.guidance;
+                if (guide?.aim) coords.push(guide.aim);
+                coords.push(...(guide?.markers || []).map(m => m.point));
+                // Retain measured-point projections for the current task, including long tracks.
+                const [track, projected] = await Promise.all([convert(fixes, trackCache), convert(coords)]);
+                // A delayed projection must not restore an arrow after loss of guidance or a leg change.
+                if (navigationRequest && (JSON.stringify([guide?.scope, guide?.leg]) !== guideKey ||
+                    Boolean(guide?.aim) !== Boolean(navigationRequest.guidance?.aim) ||
+                    Boolean(nav.position) !== Boolean(navigationRequest.position))) continue;
+                const next=[]; let start=0;
+                for (const segment of nav.segments) {
+                    const path=track.slice(start,start+segment.length); start+=segment.length;
+                    if (path.length>1) next.push(new AMap.Polyline({path,strokeColor:'#51DEE4',strokeOpacity:1,isOutline:true,outlineColor:'#223d48',borderWeight:.65,strokeWeight:2.6*symbolScale,
+                        lineJoin:'round',lineCap:'round',bubble:true,zIndex:64}));
+                }
+                start = 0;
+                boatPoint = nav.position ? (atTrackEnd ? track.at(-1) : projected[start++]) : null;
+                const aim = guide?.aim ? projected[start++] : null;
+                syncGuidePins(guide, projected.slice(start));
+                drawLos(guide, boatPoint, aim);
+                if (boatPoint) {
+                    const icon=document.createElement('div');
+                    icon.className=nav.heading==null?'fix-dot':'boat-arrow';
+                    if (nav.heading!=null) {
+                        icon.style.transform=`rotate(${nav.heading}deg) scale(${symbolScale})`;
+                        icon.innerHTML='<svg viewBox="-15 -18 30 36" aria-hidden="true"><path d="M0 -17 V-7" stroke="#A0D3FF" stroke-width="1.5"/><path d="M0 -9 L6 7 0 3 -6 7 Z" fill="#A0D3FF" stroke="#173246"/></svg>';
+                    }
+                    next.push(new AMap.Marker({position:boatPoint,content:icon,anchor:'center',offset:new AMap.Pixel(0,0),bubble:true,zIndex:78}));
+                }
+                if (navigationLayers.length) map.remove(navigationLayers);
+                navigationLayers=next;
+                if (next.length) map.add(next);
+            }
+        } catch (_) { clearLos(); bridge.mapFailed('航迹坐标转换失败'); }
+        finally { converting=false; }
+    }
+
+    function projectedMarkers(markers, points, sourcePoints) {
+        // 起终可能分别通过 GPS 和高德拾点录入，转换到同一底图后才能识别这种重合。
+        const start = markers.find(m => m.role === 'start');
+        const end = markers.find(m => m.role === 'end');
+        if (!start || !end) return markers;
+        if (sourcePoints[start.rows[0]][2] === sourcePoints[end.rows[0]][2]) return markers;
+        const a = points[start.rows[0]], b = points[end.rows[0]];
+        if (a[0].toFixed(6) !== b[0].toFixed(6) || a[1].toFixed(6) !== b[1].toFixed(6)) return markers;
+        const state = settings.markerStatePriority.find(s => s === start.state || s === end.state);
+        const target = [start, end].find(marker => marker.state === 'target');
+        const radius = target ? target.radius : (start.radius ?? end.radius);
+        return [...markers.filter(m => m !== start && m !== end), {rows: [...start.rows, ...end.rows], role:'both', radius, state}];
+    }
+
+    const places = document.getElementById('places');
+    const summary = places.querySelector('summary');
+    const placeList = document.getElementById('place-list');
+    let placeSearch = null, placeMarker = null, searchRevision = 0, searchTimeout = 0;
+
+    function clearSearch() {
+        ++searchRevision;
+        clearTimeout(searchTimeout);
+        places.hidden = true;
+        places.open = false;
+        placeList.replaceChildren();
+        if (placeMarker) {
+            map.remove(placeMarker);
+            placeMarker = null;
+        }
+    }
+
+    function locate(place, row) {
+        if (placeMarker) map.remove(placeMarker);
+        const pin = document.createElement('div');
+        pin.className = 'place-pin';
+        pin.title = place.name;
+        pin.innerHTML = '<svg viewBox="0 0 20 28"><path fill="#cf492e" stroke="#fff" stroke-width="1.4" d="M10 27C8 23 1 16 1 10a9 9 0 1 1 18 0c0 6-7 13-9 17Z"/><circle cx="10" cy="10" r="3.2" fill="#fff"/></svg>';
+        // POI 坐标已在高德底图坐标系。针尖和视野中心使用同一个原始位置。
+        placeMarker = new AMap.Marker({position: place.location, content: pin, anchor: 'bottom-center',
+            offset: new AMap.Pixel(0, 0), zIndex: 75, bubble: true});
+        map.add(placeMarker);
+        let zoom = 17;
+        if (/省级地名/.test(place.type)) zoom = place.name.endsWith('市') ? 11 : 8;
+        else if (/市级地名/.test(place.type)) zoom = 11;
+        else if (/区县级地名/.test(place.type)) zoom = 13;
+        map.setZoomAndCenter(zoom + layoutZoom, place.location, true);
+        for (const button of placeList.children) button.setAttribute('aria-current', String(button === row));
+        places.open = false;
+        bridge.searchFinished(`已定位至${place.name} · ${place.location.getLng().toFixed(6)}, ${place.location.getLat().toFixed(6)}（GCJ-02）`);
+    }
+
+    function offerPlaces(keyword, candidates) {
+        const exact = candidates.filter(place => place.name === keyword);
+        const automatic = candidates.length === 1 ? candidates[0] : exact.length === 1 ? exact[0] : null;
+        const rows = candidates.map(place => {
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.textContent = place.name;
+            const address = document.createElement('small');
+            const area = place.district || [place.pname, place.cityname, place.adname].filter(Boolean).join(' ');
+            address.textContent = [...new Set([area, place.address, place.type?.split(';').pop()].filter(Boolean))].join(' · ');
+            row.title = `${place.name}　${address.textContent}`;
+            row.appendChild(address);
+            row.addEventListener('click', () => locate(place, row));
+            return row;
+        });
+        placeList.replaceChildren(...rows);
+        summary.textContent = `搜索结果（${rows.length}）`;
+        places.hidden = rows.length === 1;
+        if (automatic) locate(automatic, rows[candidates.indexOf(automatic)]);
+        else {
+            places.open = true;
+            bridge.searchFinished(`「${keyword}」有多个匹配地点，请按名称和地址选择`);
+        }
+    }
+
+    function searchPlace(keyword) {
+        clearSearch();
+        const revision = searchRevision;
+        searchTimeout = setTimeout(() => {
+            ++searchRevision;
+            bridge.searchFinished('地名搜索超时，请重试');
+        }, 12000);
+        AMap.plugin('AMap.PlaceSearch', () => {
+            if (revision !== searchRevision) return;
+            placeSearch ??= new AMap.PlaceSearch({city: '青岛市', citylimit: false, pageSize: 8, extensions: 'all'});
+            placeSearch.search(keyword, (status, result) => {
+                if (revision !== searchRevision) return;
+                clearTimeout(searchTimeout);
+                const candidates = (result?.poiList?.pois || []).filter(p => p.name &&
+                    Number.isFinite(p.location?.getLng()) && Number.isFinite(p.location?.getLat()));
+                if (status === 'complete' && candidates.length) offerPlaces(keyword, candidates);
+                else if (status === 'no_data' || status === 'complete') bridge.searchFinished(`未找到「${keyword}」，可加上城市名再搜索`);
+                else bridge.searchFinished('地名搜索暂不可用，请检查网络或高德地点搜索权限后重试');
+            });
+        });
+    }
+
+    // Capture the SDK's normal base layers once. setLayers leaves overlays and the camera in place.
+    const standard = map.getLayers().slice();
+    let satellite = null, base = '', initialReady = false, tileWarning = false;
+    function reportBase() {
+        const message = tileWarning ? '卫星影像加载失败，已保留当前底图。可点击「卫星」重试。' : '';
+        bridge.baseChanged(base, message);
+    }
+    function satelliteError() {
+        // 拖动时旧请求可能取消，单张影像缺失也不代表整层不可用。
+        if (base !== 'satellite' || tileWarning) return;
+        tileWarning = true;
+        reportBase();
+    }
+    function satelliteComplete() {
+        if (base === 'satellite' && tileWarning) {
+            tileWarning = false;
+            reportBase();
+        }
+    }
+    let satelliteTemplate = '', tileAttemptStart = 0, peerObserver = null;
+    function stopWaitingForPeer() {
+        peerObserver?.disconnect();
+        peerObserver = null;
+    }
+    function servedTile(entry) {
+        if (entry.startTime < tileAttemptStart || !(entry.responseStatus === 200 || entry.decodedBodySize > 0)) return false;
+        const url = new URL(entry.name);
+        return url.protocol === 'https:' && /^webst0[1-4]\.is\.autonavi\.com$/.test(url.host)
+            && url.pathname === '/appmaptile' && url.searchParams.get('style') === '6';
+    }
+    function reloadSatellite(peer) {
+        stopWaitingForPeer();
+        if (base !== 'satellite' || !satellite) return;
+        try {
+            // Keep the SDK's tile-coordinate placeholders, style and version.
+            const template = peer ? satelliteTemplate.replace(/^(?:https?:)?\/\/[^/]+(?=\/appmaptile\?)/i,
+                new URL(peer.name).origin) : satelliteTemplate;
+            tileAttemptStart = performance.now();
+            satellite.setTileUrl(template);
+            satellite.reload();
+        } catch (_) { satelliteError(); }
+    }
+    function retrySatellite(automatic = false) {
+        if (base !== 'satellite' || !satellite) return;
+        const peer = performance.getEntriesByType('resource').find(servedTile);
+        if (peer || !automatic) { reloadSatellite(peer); return; }
+        // A slow proxy can deliver its first good tile after the early retry timer.
+        // Wait for that response within Qt's existing deadline, without issuing more requests.
+        if (!peerObserver) {
+            peerObserver = new PerformanceObserver(list => {
+                const peer = list.getEntries().find(servedTile);
+                if (peer) reloadSatellite(peer);
+            });
+            peerObserver.observe({entryTypes: ['resource']});
+        }
+    }
+    function setBase(which, retry = false) {
+        if (which !== 'standard' && which !== 'satellite') return;
+        if (which === base) {
+            if (retry && which === 'satellite') retrySatellite();
+            reportBase();
+            return;
+        }
+        stopWaitingForPeer();
+        base = which;
+        tileWarning = false;
+        try {
+            if (which === 'satellite' && !satellite) {
+                satellite = new AMap.TileLayer.Satellite();
+                satelliteTemplate = satellite.getTileUrl();
+                satellite.on('complete', satelliteComplete);
+                satellite.on('error', satelliteError);
+                satellite.on('tileerror', satelliteError);
+            }
+            if (which === 'satellite') {
+                tileAttemptStart = performance.now();
+                if (satellite.getTileUrl() !== satelliteTemplate) satellite.setTileUrl(satelliteTemplate);
+            }
+            map.setLayers(which === 'satellite' ? [satellite] : standard);
+            surface.dataset.base = which;
+            reportBase();
+        } catch (_) {
+            bridge.mapFailed(which === 'satellite' ? '卫星底图初始化失败' : '标准底图初始化失败');
+        }
+    }
+    const isSatelliteTile=url=>/(?:style=6(?:&|$)|[\/.](?:satellite|sate?tile)[\/.])/i.test(url||'');
+    window.addEventListener('error',e=>{if(isSatelliteTile(e.target?.currentSrc||e.target?.src)) satelliteError();},true);
+
+    window.consoleMap = {
+        searchPlace, clearSearch,
+        async setRoutes(routes, active, selected) {
+            const revision = ++routeRevision;
+            try {
+                const allPoints = await convert(routes.flatMap(r => r.points));
+                if (revision !== routeRevision) return;
+                let start = 0;
+                scene = routes.map(route => {
+                    const end = start + route.points.length;
+                    const points = allPoints.slice(start, end);
+                    start = end;
+                    return {...route, points, markers: projectedMarkers(route.markers, points, route.points)};
+                });
+                selectedRoute = active;
+                selectedPoint = selected;
+                drawRoutes();
+            } catch (error) { if (revision === routeRevision) bridge.mapFailed(error.message==='坐标转换服务不可用' ? error.message : '航点图层绘制失败'); }
+        },
+        setBase, retrySatellite, setTargetLines, setNavigation,
+        setExpanded(value) {
+            // 等 Qt 完成左栏布局后，围绕当时中心施加可撤销的附加缩放。
+            const revision = ++layoutRevision;
+            requestAnimationFrame(() => {
+                if (revision !== layoutRevision || value === expanded) return;
+                const oldZoom = map.getZoom(), center = map.getCenter();
+                const baseline = oldZoom - layoutZoom;
+                const target = Math.max(3, Math.min(20, baseline + (value ? Math.log2(settings.expandedScale) : 0)));
+                map.setZoomAndCenter(target, center, true);
+                layoutZoom = value ? target - baseline : 0;
+                symbolScale = value ? settings.expandedScale : 1;
+                expanded = value;
+                drawRoutes();
+                drawTargets();
+                clearLos();
+                if (lastNavigation) setNavigation(lastNavigation);
+            });
+        },
+        scale(factor) {
+            if (factor) map.setZoom(map.getZoom() + (factor > 1 ? 1 : -1), true);
+            else {
+                if (targetLayers.length || los) {
+                    const focus = targetLayers.slice();
+                    if (los) focus.push(los.line);
+                    if (boatPoint && navigationLayers.length) focus.push(navigationLayers[navigationLayers.length - 1]);
+                    map.setFitView(focus, true, [40, 50, 65, 45], 19);
+                } else if (boatPoint) map.setCenter(boatPoint, true);
+                else if (routeLayers.length) map.setFitView(routeLayers, true, [28, 28, 28, 28]);
+                else map.setZoomAndCenter(homeZoom() + layoutZoom, settings.center, true);
+            }
+        }
+    };
+    map.on('complete', () => {
+        stopWaitingForPeer();
+        if (!initialReady) { initialReady = true; bridge.mapReady(); }
+    });
+    map.on('error', () => {
+        if (base === 'satellite') satelliteError();
+        else if (!initialReady) bridge.mapFailed('高德底图加载失败');
+    });
+    setBase(settings.base);
+
+}
+</script></body></html>

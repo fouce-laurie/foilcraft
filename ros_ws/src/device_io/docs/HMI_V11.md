@@ -1,6 +1,6 @@
 # 惊鲨地面站接入水翼艇
 
-地面站运行更新后的 `auv_hmi - 副本 (2)` 目录，使用其中的 `foilcraft-v11.json`。旧压缩包不含本次修改。
+地面站运行更新后的 `auv_hmi` 目录，使用其中的 `foilcraft-v11.json`。旧压缩包不含本次修改。
 
 地面站作为 TCP 客户端，通过交换机或透明 IP 网关连接艇端 `device_io/io_gateway`。同一个节点支持仿真和硬件。艇端 `onboard_system/ground_link_gateway` 经 DDS 接收请求并交给现有任务管理器和安全状态机。上位机不获取电机或舵面的直接控制权。ROS_LOCALHOST_ONLY 仅限制艇内 DDS，不限制 TCP 监听地址。
 

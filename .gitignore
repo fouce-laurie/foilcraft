@@ -138,3 +138,17 @@ Thumbs.db
 !/sim_ws/verification/20261221_recovery/verify_run.py
 !/sim_ws/verification/20261221_recovery/check_coast.py
 !/sim_ws/verification/20261221_recovery/verify_standby.py
+
+# Only the selected project decks and required bundled font license.
+!/docs/slides/
+/docs/slides/*
+!/docs/slides/水翼艇_口头汇报_三屏联调版.pptx
+!/docs/slides/水翼艇控制系统_仿真图解增强版.pptx
+!/auv_hmi/assets/fonts/MiSans-LICENSE.pdf
+/auv_hmi/recordings/
+/auv_hmi/screenshots/
+/auv_hmi/assets/models/*.glb
+!/auv_hmi/assets/models/vehicle_jingsha_v4_faired.glb
+!/auv_hmi/assets/models/buoyancy.glb
+!/auv_hmi/assets/models/buoyancy_articulated.glb
+/auv_hmi/regard/

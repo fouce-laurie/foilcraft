@@ -1,0 +1,4265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SecondWindow</class>
+ <widget class="QMainWindow" name="second">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1600</width>
+    <height>930</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>惊鲨 · 遥控与调参</string>
+  </property>
+  <widget class="TechCanvas" name="centralWidget">
+   <layout class="QVBoxLayout" name="pageLayout" stretch="0,1,0">
+    <item>
+     <widget class="ConsoleBar" name="headerBar">
+      <layout class="QHBoxLayout" name="headerLayout">
+       <property name="spacing">
+        <number>14</number>
+       </property>
+       <property name="leftMargin">
+        <number>70</number>
+       </property>
+       <property name="topMargin">
+        <number>10</number>
+       </property>
+       <property name="rightMargin">
+        <number>16</number>
+       </property>
+       <property name="bottomMargin">
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="pageTitle">
+         <property name="text">
+          <string>惊鲨 · 多模态航行器上位机监控系统</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="headerMode">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>遥控与调参</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="headerSpace">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>16</width>
+           <height>12</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="connectionStatus">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>通信未连接</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblSystemTime">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>-</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="columnsLayout" stretch="30,40,30">
+      <property name="spacing">
+       <number>10</number>
+      </property>
+      <item>
+       <widget class="TechGroupPanel" name="switchGroup">
+        <property name="minimumSize">
+         <size>
+          <width>285</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="title">
+         <string>开关指令</string>
+        </property>
+        <layout class="QVBoxLayout" name="switchLayout" stretch="0,0">
+         <property name="bottomMargin"><number>5</number></property>
+         <item>
+          <widget class="TechGroupPanel" name="taskGroup">
+           <property name="title">
+            <string>任务控制类</string>
+           </property>
+           <layout class="QGridLayout" name="taskLayout" columnstretch="1,1">
+            <property name="horizontalSpacing">
+             <number>14</number>
+            </property>
+            <property name="verticalSpacing">
+             <number>2</number>
+            </property>
+            <item row="0" column="0" colspan="2">
+             <widget class="QPushButton" name="btnPrepareCommand">
+              <property name="minimumSize">
+               <size>
+                <width>106</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>预指令</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QPushButton" name="btnCleanData">
+              <property name="minimumSize">
+               <size>
+                <width>106</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>数据清洗</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QPushButton" name="btnEmergencySurface">
+              <property name="minimumSize">
+               <size>
+                <width>106</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>紧急上浮</string>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="0">
+             <widget class="QPushButton" name="btnStartMission">
+              <property name="minimumSize">
+               <size>
+                <width>106</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>任务开始</string>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="1">
+             <widget class="QPushButton" name="btnEndMission">
+              <property name="minimumSize">
+               <size>
+                <width>106</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>任务结束</string>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="0">
+             <widget class="QPushButton" name="btnEnableBoundaryProtection">
+              <property name="minimumSize">
+               <size>
+                <width>106</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>超界保护开启</string>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="1">
+             <widget class="QPushButton" name="btnDisableBoundaryProtection">
+              <property name="minimumSize">
+               <size>
+                <width>106</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>超界保护禁用</string>
+              </property>
+             </widget>
+            </item>
+            <item row="4" column="0">
+             <widget class="QPushButton" name="btnEnableManualControl">
+              <property name="minimumSize">
+               <size>
+                <width>106</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>手遥控开启</string>
+              </property>
+             </widget>
+            </item>
+            <item row="4" column="1">
+             <widget class="QPushButton" name="btnDisableManualControl">
+              <property name="minimumSize">
+               <size>
+                <width>106</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>手遥控禁用</string>
+              </property>
+             </widget>
+            </item>
+            <item row="5" column="0">
+             <widget name="btnRaiseMast" class="QPushButton">
+              <property name="minimumSize">
+               <size>
+                <width>106</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>折倒桅杆升起</string>
+              </property>
+             </widget>
+            </item>
+            <item row="5" column="1">
+             <widget name="btnLowerMast" class="QPushButton">
+              <property name="minimumSize">
+               <size>
+                <width>106</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>折倒桅杆放下</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="TechGroupPanel" name="powerGroup">
+           <property name="title">
+            <string>设备供电类</string>
+           </property>
+           <layout class="QGridLayout" name="powerLayout" columnstretch="2,1,1">
+            <property name="horizontalSpacing">
+             <number>7</number>
+            </property>
+            <property name="verticalSpacing">
+             <number>2</number>
+            </property>
+            <item row="0" column="0">
+             <widget class="QLabel" name="labelIns">
+              <property name="text">
+               <string>惯导</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QPushButton" name="btnInsPowerOn">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>惯导 · 上电</string>
+              </property>
+              <property name="text">
+               <string>上电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="2">
+             <widget class="QPushButton" name="btnInsPowerOff">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>惯导 · 下电</string>
+              </property>
+              <property name="text">
+               <string>下电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="labelDvl">
+              <property name="text">
+               <string>DVL</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QPushButton" name="btnDvlPowerOn">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>DVL · 上电</string>
+              </property>
+              <property name="text">
+               <string>上电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="2">
+             <widget class="QPushButton" name="btnDvlPowerOff">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>DVL · 下电</string>
+              </property>
+              <property name="text">
+               <string>下电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="0">
+             <widget class="QLabel" name="labelFrontDrive">
+              <property name="text">
+               <string>前驱动舱</string>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="1">
+             <widget class="QPushButton" name="btnFrontDrivePowerOn">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>前驱动舱 · 上电</string>
+              </property>
+              <property name="text">
+               <string>上电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="2">
+             <widget class="QPushButton" name="btnFrontDrivePowerOff">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>前驱动舱 · 下电</string>
+              </property>
+              <property name="text">
+               <string>下电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="0">
+             <widget class="QLabel" name="labelRearDrive">
+              <property name="text">
+               <string>后驱动舱</string>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="1">
+             <widget class="QPushButton" name="btnRearDrivePowerOn">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>后驱动舱 · 上电</string>
+              </property>
+              <property name="text">
+               <string>上电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="2">
+             <widget class="QPushButton" name="btnRearDrivePowerOff">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>后驱动舱 · 下电</string>
+              </property>
+              <property name="text">
+               <string>下电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="4" column="0">
+             <widget class="QLabel" name="labelFrontServoDrive">
+              <property name="text">
+               <string>前舵机驱动</string>
+              </property>
+             </widget>
+            </item>
+            <item row="4" column="1">
+             <widget class="QPushButton" name="btnFrontServoDrivePowerOn">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>前舵机驱动 · 上电</string>
+              </property>
+              <property name="text">
+               <string>上电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="4" column="2">
+             <widget class="QPushButton" name="btnFrontServoDrivePowerOff">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>前舵机驱动 · 下电</string>
+              </property>
+              <property name="text">
+               <string>下电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="5" column="0">
+             <widget class="QLabel" name="labelRearServoDrive">
+              <property name="text">
+               <string>后舵机驱动</string>
+              </property>
+             </widget>
+            </item>
+            <item row="5" column="1">
+             <widget class="QPushButton" name="btnRearServoDrivePowerOn">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>后舵机驱动 · 上电</string>
+              </property>
+              <property name="text">
+               <string>上电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="5" column="2">
+             <widget class="QPushButton" name="btnRearServoDrivePowerOff">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>后舵机驱动 · 下电</string>
+              </property>
+              <property name="text">
+               <string>下电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="6" column="0">
+             <widget class="QLabel" name="labelPropulsor1">
+              <property name="text">
+               <string>推进器 1</string>
+              </property>
+             </widget>
+            </item>
+            <item row="6" column="1">
+             <widget class="QPushButton" name="btnPropulsor1PowerOn">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>推进器 1 · 上电</string>
+              </property>
+              <property name="text">
+               <string>上电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="6" column="2">
+             <widget class="QPushButton" name="btnPropulsor1PowerOff">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>推进器 1 · 下电</string>
+              </property>
+              <property name="text">
+               <string>下电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="7" column="0">
+             <widget class="QLabel" name="labelPropulsor2">
+              <property name="text">
+               <string>推进器 2</string>
+              </property>
+             </widget>
+            </item>
+            <item row="7" column="1">
+             <widget class="QPushButton" name="btnPropulsor2PowerOn">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>推进器 2 · 上电</string>
+              </property>
+              <property name="text">
+               <string>上电</string>
+              </property>
+             </widget>
+            </item>
+            <item row="7" column="2">
+             <widget class="QPushButton" name="btnPropulsor2PowerOff">
+              <property name="minimumSize">
+               <size>
+                <width>77</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>160</width>
+                <height>29</height>
+               </size>
+              </property>
+              <property name="accessibleName">
+               <string>推进器 2 · 下电</string>
+              </property>
+              <property name="text">
+               <string>下电</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="TechGroupPanel" name="trendsGroup">
+        <property name="title">
+         <string>实时曲线</string>
+        </property>
+        <layout class="QVBoxLayout" name="trendLayout">
+         <property name="bottomMargin">
+          <number>6</number>
+         </property>
+         <property name="rightMargin">
+          <number>7</number>
+         </property>
+         <property name="topMargin">
+          <number>5</number>
+         </property>
+         <property name="leftMargin">
+          <number>7</number>
+         </property>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="TechGroupPanel" name="commandsPanel">
+        <property name="title">
+         <string>组合指令（遥控指令）</string>
+        </property>
+        <layout class="QVBoxLayout" name="commandsColumn" stretch="1,0">
+         <property name="spacing">
+          <number>6</number>
+         </property>
+         <property name="bottomMargin">
+          <number>6</number>
+         </property>
+         <property name="rightMargin">
+          <number>5</number>
+         </property>
+         <property name="topMargin">
+          <number>3</number>
+         </property>
+         <property name="leftMargin">
+          <number>5</number>
+         </property>
+         <item>
+          <widget class="QScrollArea" name="commandScroll">
+           <property name="frameShape">
+            <enum>QFrame::NoFrame</enum>
+           </property>
+           <property name="horizontalScrollBarPolicy">
+            <enum>Qt::ScrollBarAlwaysOff</enum>
+           </property>
+           <property name="widgetResizable">
+            <bool>true</bool>
+           </property>
+           <widget class="QWidget" name="commandContents">
+            <layout class="QVBoxLayout" name="commandStack" stretch="1,0">
+             <property name="spacing">
+              <number>4</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="TechGroupPanel" name="combinedGroup">
+               <property name="title">
+                <string></string>
+               </property>
+               <layout class="QGridLayout" name="combinedLayout" columnstretch="0,1,0,0" rowstretch="0,1,1,1,1,1,1,1,1,0,0,1,1,1,1,0,0,4,1" rowminimumheight="0,0,0,0,0,0,0,0,0,7,0,0,0,0,0,7,0,0,0">
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="leftMargin">
+                 <number>8</number>
+                </property>
+                <property name="rightMargin">
+                 <number>8</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>7</number>
+                </property>
+                <property name="horizontalSpacing">
+                 <number>3</number>
+                </property>
+                <property name="verticalSpacing">
+                 <number>3</number>
+                </property>
+                <item row="0" column="0" colspan="4">
+                 <widget class="QLabel" name="lblCommandVehicle">
+                  <property name="commandSection" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="text">
+                   <string>航行器控制</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QPushButton" name="btnDepthSend">
+                  <property name="combinationSend" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="toolTip">
+                   <string>编辑并保存本行参数后，先按预指令，再点击此处下发</string>
+                  </property>
+                  <property name="text">
+                   <string>航深给定</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <layout class="QVBoxLayout" name="paramsDepth">
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <layout class="QHBoxLayout" name="paramsDepthLine1">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="labelDepthSetpoint">
+                      <property name="commandParameterLead" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>航深指令</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editDepthSetpoint">
+                      <property name="minimumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>m</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="paramsDepthLine1Space">
+                      <property name="orientation">
+                       <enum>Qt::Orientation::Horizontal</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>0</width>
+                        <height>0</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item row="1" column="2">
+                 <widget class="QPushButton" name="btnDepthSet">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>航深给定 · 编辑</string>
+                  </property>
+                  <property name="text">
+                   <string>编辑</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="3">
+                 <widget class="QPushButton" name="btnDepthQuery">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>航深给定 · 查询</string>
+                  </property>
+                  <property name="text">
+                   <string>查询</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="QPushButton" name="btnSpeedSend">
+                  <property name="combinationSend" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="toolTip">
+                   <string>编辑并保存本行参数后，先按预指令，再点击此处下发</string>
+                  </property>
+                  <property name="text">
+                   <string>航速给定</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="1">
+                 <layout class="QVBoxLayout" name="paramsSpeed">
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <layout class="QHBoxLayout" name="paramsSpeedLine1">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="labelSpeedLongitudinal">
+                      <property name="commandParameterLead" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>纵向</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editSpeedLongitudinal">
+                      <property name="minimumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>m/s</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="paramsSpeedLine1Space">
+                      <property name="orientation">
+                       <enum>Qt::Orientation::Horizontal</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>0</width>
+                        <height>0</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item row="2" column="2">
+                 <widget class="QPushButton" name="btnSpeedSet">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>航速给定 · 编辑</string>
+                  </property>
+                  <property name="text">
+                   <string>编辑</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="3">
+                 <widget class="QPushButton" name="btnSpeedQuery">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>航速给定 · 查询</string>
+                  </property>
+                  <property name="text">
+                   <string>查询</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="0">
+                 <widget class="QPushButton" name="btnHeadingSend">
+                  <property name="combinationSend" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="toolTip">
+                   <string>编辑并保存本行参数后，先按预指令，再点击此处下发</string>
+                  </property>
+                  <property name="text">
+                   <string>航向给定</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="1">
+                 <layout class="QVBoxLayout" name="paramsHeading">
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <layout class="QHBoxLayout" name="paramsHeadingLine1">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="labelHeadingSetpoint">
+                      <property name="commandParameterLead" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>航向指令</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editHeadingSetpoint">
+                      <property name="minimumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="paramsHeadingLine1Space">
+                      <property name="orientation">
+                       <enum>Qt::Orientation::Horizontal</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>0</width>
+                        <height>0</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item row="3" column="2">
+                 <widget class="QPushButton" name="btnHeadingSet">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>航向给定 · 编辑</string>
+                  </property>
+                  <property name="text">
+                   <string>编辑</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="3">
+                 <widget class="QPushButton" name="btnHeadingQuery">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>航向给定 · 查询</string>
+                  </property>
+                  <property name="text">
+                   <string>查询</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="0">
+                 <widget class="QPushButton" name="btnDrainageSend">
+                  <property name="combinationSend" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="toolTip">
+                   <string>编辑并保存本行参数后，先按预指令，再点击此处下发</string>
+                  </property>
+                  <property name="text">
+                   <string>排水系统控制</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="1">
+                 <layout class="QVBoxLayout" name="paramsDrainage">
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <layout class="QHBoxLayout" name="paramsDrainageLine1">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="labelDrainageDirection">
+                      <property name="commandParameterLead" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>方向</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QComboBox" name="comboDrainageDirection">
+                      <property name="minimumSize">
+                       <size>
+                        <width>88</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>88</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="currentIndex">
+                       <number>-1</number>
+                      </property>
+                      <property name="placeholderText">
+                       <string>请选择</string>
+                      </property>
+                      <item>
+                       <property name="text">
+                        <string>排水</string>
+                       </property>
+                      </item>
+                      <item>
+                       <property name="text">
+                        <string>进水</string>
+                       </property>
+                      </item>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="labelDrainageTargetLevel">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>目标液位</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editDrainageTargetLevel">
+                      <property name="minimumSize">
+                       <size>
+                        <width>72</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>72</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>m</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="labelDrainageSpeed">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>排水速度</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editDrainageSpeed">
+                      <property name="minimumSize">
+                       <size>
+                        <width>66</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>66</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>m/s</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="paramsDrainageLine1Space">
+                      <property name="orientation">
+                       <enum>Qt::Orientation::Horizontal</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>0</width>
+                        <height>0</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item row="4" column="2">
+                 <widget class="QPushButton" name="btnDrainageSet">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>排水系统控制 · 编辑</string>
+                  </property>
+                  <property name="text">
+                   <string>编辑</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="3">
+                 <widget class="QPushButton" name="btnDrainageQuery">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>排水系统控制 · 查询</string>
+                  </property>
+                  <property name="text">
+                   <string>查询</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="5" column="0">
+                 <widget class="QPushButton" name="btnBuoyancySend">
+                  <property name="combinationSend" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="toolTip">
+                   <string>编辑并保存本行参数后，先按预指令，再点击此处下发</string>
+                  </property>
+                  <property name="text">
+                   <string>浮力调节系统控制</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="5" column="1">
+                 <layout class="QVBoxLayout" name="paramsBuoyancy">
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <layout class="QHBoxLayout" name="paramsBuoyancyLine1">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="labelBuoyancyParam1">
+                      <property name="commandParameterLead" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>前浮力调节</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editBuoyancyParam1">
+                      <property name="minimumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>ml</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="labelBuoyancyParam2">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>后浮力调节</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editBuoyancyParam2">
+                      <property name="minimumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>ml</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="paramsBuoyancyLine1Space">
+                      <property name="orientation">
+                       <enum>Qt::Orientation::Horizontal</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>0</width>
+                        <height>0</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item row="5" column="2">
+                 <widget class="QPushButton" name="btnBuoyancySet">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>浮力调节系统控制 · 编辑</string>
+                  </property>
+                  <property name="text">
+                   <string>编辑</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="5" column="3">
+                 <widget class="QPushButton" name="btnBuoyancyQuery">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>浮力调节系统控制 · 查询</string>
+                  </property>
+                  <property name="text">
+                   <string>查询</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="6" column="0">
+                 <widget class="QPushButton" name="btnDeploymentSend">
+                  <property name="combinationSend" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="toolTip">
+                   <string>编辑并保存本行参数后，先按预指令，再点击此处下发</string>
+                  </property>
+                  <property name="text">
+                   <string>收放系统控制</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="6" column="1">
+                 <layout class="QVBoxLayout" name="paramsDeployment">
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <layout class="QHBoxLayout" name="paramsDeploymentLine1">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="labelDeploymentMode">
+                      <property name="commandParameterLead" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>模式</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QComboBox" name="comboDeploymentMode">
+                      <property name="minimumSize">
+                       <size>
+                        <width>102</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>102</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="currentIndex">
+                       <number>0</number>
+                      </property>
+                      <item>
+                       <property name="text">
+                        <string>自动</string>
+                       </property>
+                      </item>
+                      <item>
+                       <property name="text">
+                        <string>手动</string>
+                       </property>
+                      </item>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QStackedWidget" name="stackDeploymentParameter">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="currentIndex">
+                       <number>0</number>
+                      </property>
+                      <widget class="QWidget" name="pageDeploymentAuto">
+                       <layout class="QHBoxLayout" name="layoutpageDeploymentAuto">
+                        <property name="spacing">
+                         <number>5</number>
+                        </property>
+                        <property name="leftMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                         <number>0</number>
+                        </property>
+                        <item>
+                         <widget class="QLabel" name="labelDeploymentAngle">
+                          <property name="sizePolicy">
+                           <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                           </sizepolicy>
+                          </property>
+                          <property name="text">
+                           <string>收放角度</string>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QLineEdit" name="editDeploymentAngle">
+                          <property name="minimumSize">
+                           <size>
+                            <width>134</width>
+                            <height>24</height>
+                           </size>
+                          </property>
+                          <property name="maximumSize">
+                           <size>
+                            <width>134</width>
+                            <height>24</height>
+                           </size>
+                          </property>
+                          <property name="placeholderText">
+                           <string>°</string>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QLabel" name="labelDeploymentAngleUnit">
+                          <property name="visible">
+                           <bool>false</bool>
+                          </property>
+                          <property name="sizePolicy">
+                           <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                           </sizepolicy>
+                          </property>
+                          <property name="text">
+                           <string>°</string>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <spacer name="layoutpageDeploymentAutoSpace">
+                          <property name="orientation">
+                           <enum>Qt::Orientation::Horizontal</enum>
+                          </property>
+                          <property name="sizeHint" stdset="0">
+                           <size>
+                            <width>0</width>
+                            <height>0</height>
+                           </size>
+                          </property>
+                         </spacer>
+                        </item>
+                       </layout>
+                      </widget>
+                      <widget class="QWidget" name="pageDeploymentManual">
+                       <layout class="QHBoxLayout" name="layoutpageDeploymentManual">
+                        <property name="spacing">
+                         <number>5</number>
+                        </property>
+                        <property name="leftMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                         <number>0</number>
+                        </property>
+                        <item>
+                         <widget class="QLabel" name="labelDeploymentDirection">
+                          <property name="sizePolicy">
+                           <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                           </sizepolicy>
+                          </property>
+                          <property name="text">
+                           <string>方向</string>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QComboBox" name="comboDeploymentDirection">
+                          <property name="minimumSize">
+                           <size>
+                            <width>134</width>
+                            <height>24</height>
+                           </size>
+                          </property>
+                          <property name="maximumSize">
+                           <size>
+                            <width>134</width>
+                            <height>24</height>
+                           </size>
+                          </property>
+                          <property name="currentIndex">
+                           <number>-1</number>
+                          </property>
+                          <property name="placeholderText">
+                           <string>请选择</string>
+                          </property>
+                          <item>
+                           <property name="text">
+                            <string>正转</string>
+                           </property>
+                          </item>
+                          <item>
+                           <property name="text">
+                            <string>反转</string>
+                           </property>
+                          </item>
+                         </widget>
+                        </item>
+                        <item>
+                         <spacer name="layoutpageDeploymentManualSpace">
+                          <property name="orientation">
+                           <enum>Qt::Orientation::Horizontal</enum>
+                          </property>
+                          <property name="sizeHint" stdset="0">
+                           <size>
+                            <width>0</width>
+                            <height>0</height>
+                           </size>
+                          </property>
+                         </spacer>
+                        </item>
+                       </layout>
+                      </widget>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item row="6" column="2">
+                 <widget class="QPushButton" name="btnDeploymentSet">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>收放系统控制 · 编辑</string>
+                  </property>
+                  <property name="text">
+                   <string>编辑</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="6" column="3">
+                 <widget class="QPushButton" name="btnDeploymentQuery">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>收放系统控制 · 查询</string>
+                  </property>
+                  <property name="text">
+                   <string>查询</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="7" column="0">
+                 <widget class="QPushButton" name="btnConfigurationChangeSend">
+                  <property name="combinationSend" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="toolTip">
+                   <string>编辑并保存本行参数后，先按预指令，再点击此处下发</string>
+                  </property>
+                  <property name="text">
+                   <string>构型变换</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="7" column="1">
+                 <layout class="QVBoxLayout" name="paramsConfigurationChange">
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <layout class="QHBoxLayout" name="paramsConfigurationChangeLine1">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="labelConfigurationChangeTransition">
+                      <property name="commandParameterLead" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>A–B 模式</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QComboBox" name="comboConfigurationChangeTransition">
+                      <property name="minimumSize">
+                       <size>
+                        <width>150</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>150</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="currentIndex">
+                       <number>-1</number>
+                      </property>
+                      <property name="placeholderText">
+                       <string>请选择</string>
+                      </property>
+                      <item>
+                       <property name="text">
+                        <string>水翼 → 滑翔</string>
+                       </property>
+                      </item>
+                      <item>
+                       <property name="text">
+                        <string>水翼 → 水下</string>
+                       </property>
+                      </item>
+                      <item>
+                       <property name="text">
+                        <string>水下 → 滑翔</string>
+                       </property>
+                      </item>
+                      <item>
+                       <property name="text">
+                        <string>水下 → 水翼</string>
+                       </property>
+                      </item>
+                      <item>
+                       <property name="text">
+                        <string>滑翔 → 水下</string>
+                       </property>
+                      </item>
+                      <item>
+                       <property name="text">
+                        <string>滑翔 → 水翼</string>
+                       </property>
+                      </item>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="paramsConfigurationChangeLine1Space">
+                      <property name="orientation">
+                       <enum>Qt::Orientation::Horizontal</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>0</width>
+                        <height>0</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item row="7" column="2">
+                 <widget class="QPushButton" name="btnConfigurationChangeSet">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>构型变换 · 编辑</string>
+                  </property>
+                  <property name="text">
+                   <string>编辑</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="7" column="3">
+                 <widget class="QPushButton" name="btnConfigurationChangeQuery">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>构型变换 · 查询</string>
+                  </property>
+                  <property name="text">
+                   <string>查询</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="8" column="0">
+                 <widget class="QPushButton" name="btnDriveModeSend">
+                  <property name="combinationSend" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="toolTip">
+                   <string>编辑并保存本行参数后，先按预指令，再点击此处下发</string>
+                  </property>
+                  <property name="text">
+                   <string>主从动参数配置</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="8" column="1">
+                 <layout class="QVBoxLayout" name="paramsDriveMode">
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <layout class="QHBoxLayout" name="paramsDriveModeLine1">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="labelDriveModeMode">
+                      <property name="commandParameterLead" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>状态</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QComboBox" name="comboDriveModeMode">
+                      <property name="minimumSize">
+                       <size>
+                        <width>112</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>112</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="currentIndex">
+                       <number>-1</number>
+                      </property>
+                      <property name="placeholderText">
+                       <string>请选择</string>
+                      </property>
+                      <item>
+                       <property name="text">
+                        <string>固定翼</string>
+                       </property>
+                      </item>
+                      <item>
+                       <property name="text">
+                        <string>摆翼</string>
+                       </property>
+                      </item>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="paramsDriveModeLine1Space">
+                      <property name="orientation">
+                       <enum>Qt::Orientation::Horizontal</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>0</width>
+                        <height>0</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item row="8" column="2">
+                 <widget class="QPushButton" name="btnDriveModeSet">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>主从动参数配置 · 编辑</string>
+                  </property>
+                  <property name="text">
+                   <string>编辑</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="8" column="3">
+                 <widget class="QPushButton" name="btnDriveModeQuery">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>主从动参数配置 · 查询</string>
+                  </property>
+                  <property name="text">
+                   <string>查询</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="10" column="0" colspan="4">
+                 <widget class="QLabel" name="lblCommandProtection">
+                  <property name="commandSection" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="text">
+                   <string>阈值与导航</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="11" column="0">
+                 <widget class="QPushButton" name="btnDepthProtectionSend">
+                  <property name="combinationSend" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="toolTip">
+                   <string>编辑并保存本行参数后，先按预指令，再点击此处下发</string>
+                  </property>
+                  <property name="text">
+                   <string>超深保护配置</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="11" column="1">
+                 <layout class="QVBoxLayout" name="paramsDepthProtection">
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <layout class="QHBoxLayout" name="paramsDepthProtectionLine1">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="labelDepthProtectionEnabled">
+                      <property name="commandParameterLead" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>使能</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QComboBox" name="comboDepthProtectionEnabled">
+                      <property name="minimumSize">
+                       <size>
+                        <width>82</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>82</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="currentIndex">
+                       <number>-1</number>
+                      </property>
+                      <property name="placeholderText">
+                       <string>请选择</string>
+                      </property>
+                      <item>
+                       <property name="text">
+                        <string>禁用</string>
+                       </property>
+                      </item>
+                      <item>
+                       <property name="text">
+                        <string>启用</string>
+                       </property>
+                      </item>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="labelDepthProtectionLevel1">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>一级阈值</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editDepthProtectionLevel1">
+                      <property name="minimumSize">
+                       <size>
+                        <width>66</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>66</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>m</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="labelDepthProtectionLevel2">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>二级阈值</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editDepthProtectionLevel2">
+                      <property name="minimumSize">
+                       <size>
+                        <width>66</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>66</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>m</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="paramsDepthProtectionLine1Space">
+                      <property name="orientation">
+                       <enum>Qt::Orientation::Horizontal</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>0</width>
+                        <height>0</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item row="11" column="2">
+                 <widget class="QPushButton" name="btnDepthProtectionSet">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>超深保护配置 · 编辑</string>
+                  </property>
+                  <property name="text">
+                   <string>编辑</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="11" column="3">
+                 <widget class="QPushButton" name="btnDepthProtectionQuery">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>超深保护配置 · 查询</string>
+                  </property>
+                  <property name="text">
+                   <string>查询</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="12" column="0">
+                 <widget class="QPushButton" name="btnTimeoutProtectionSend">
+                  <property name="combinationSend" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="toolTip">
+                   <string>编辑并保存本行参数后，先按预指令，再点击此处下发</string>
+                  </property>
+                  <property name="text">
+                   <string>超时保护配置</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="12" column="1">
+                 <layout class="QVBoxLayout" name="paramsTimeoutProtection">
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <layout class="QHBoxLayout" name="paramsTimeoutProtectionLine1">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="labelTimeoutProtectionEnabled">
+                      <property name="commandParameterLead" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>使能</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QComboBox" name="comboTimeoutProtectionEnabled">
+                      <property name="minimumSize">
+                       <size>
+                        <width>102</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>102</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="currentIndex">
+                       <number>-1</number>
+                      </property>
+                      <property name="placeholderText">
+                       <string>请选择</string>
+                      </property>
+                      <item>
+                       <property name="text">
+                        <string>禁用</string>
+                       </property>
+                      </item>
+                      <item>
+                       <property name="text">
+                        <string>启用</string>
+                       </property>
+                      </item>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="labelTimeoutProtectionThreshold">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>超时阈值</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editTimeoutProtectionThreshold">
+                      <property name="minimumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>s</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="paramsTimeoutProtectionLine1Space">
+                      <property name="orientation">
+                       <enum>Qt::Orientation::Horizontal</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>0</width>
+                        <height>0</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item row="12" column="2">
+                 <widget class="QPushButton" name="btnTimeoutProtectionSet">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>超时保护配置 · 编辑</string>
+                  </property>
+                  <property name="text">
+                   <string>编辑</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="12" column="3">
+                 <widget class="QPushButton" name="btnTimeoutProtectionQuery">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>超时保护配置 · 查询</string>
+                  </property>
+                  <property name="text">
+                   <string>查询</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="13" column="0">
+                 <widget class="QPushButton" name="btnAttitudeProtectionSend">
+                  <property name="combinationSend" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="toolTip">
+                   <string>编辑并保存本行参数后，先按预指令，再点击此处下发</string>
+                  </property>
+                  <property name="text">
+                   <string>纵横倾保护配置</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="13" column="1">
+                 <layout class="QVBoxLayout" name="paramsAttitudeProtection">
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <layout class="QHBoxLayout" name="paramsAttitudeProtectionLine1">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="labelAttitudeProtectionEnabled">
+                      <property name="commandParameterLead" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>使能</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QComboBox" name="comboAttitudeProtectionEnabled">
+                      <property name="minimumSize">
+                       <size>
+                        <width>82</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>82</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="currentIndex">
+                       <number>-1</number>
+                      </property>
+                      <property name="placeholderText">
+                       <string>请选择</string>
+                      </property>
+                      <item>
+                       <property name="text">
+                        <string>禁用</string>
+                       </property>
+                      </item>
+                      <item>
+                       <property name="text">
+                        <string>启用</string>
+                       </property>
+                      </item>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="labelAttitudeProtectionPitch">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>纵倾阈值</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editAttitudeProtectionPitch">
+                      <property name="minimumSize">
+                       <size>
+                        <width>66</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>66</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="labelAttitudeProtectionRoll">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>横倾阈值</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editAttitudeProtectionRoll">
+                      <property name="minimumSize">
+                       <size>
+                        <width>66</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>66</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="paramsAttitudeProtectionLine1Space">
+                      <property name="orientation">
+                       <enum>Qt::Orientation::Horizontal</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>0</width>
+                        <height>0</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item row="13" column="2">
+                 <widget class="QPushButton" name="btnAttitudeProtectionSet">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>纵横倾保护配置 · 编辑</string>
+                  </property>
+                  <property name="text">
+                   <string>编辑</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="13" column="3">
+                 <widget class="QPushButton" name="btnAttitudeProtectionQuery">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>纵横倾保护配置 · 查询</string>
+                  </property>
+                  <property name="text">
+                   <string>查询</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="14" column="0">
+                 <widget class="QPushButton" name="btnNavigationModeSend">
+                  <property name="combinationSend" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="toolTip">
+                   <string>编辑并保存本行参数后，先按预指令，再点击此处下发</string>
+                  </property>
+                  <property name="text">
+                   <string>导航初始化</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="14" column="1">
+                 <layout class="QVBoxLayout" name="paramsNavigationMode">
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <layout class="QHBoxLayout" name="paramsNavigationModeLine1">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="labelNavigationModeMode">
+                      <property name="commandParameterLead" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>模式</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QComboBox" name="comboNavigationModeMode">
+                      <property name="minimumSize">
+                       <size>
+                        <width>106</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>106</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="currentIndex">
+                       <number>-1</number>
+                      </property>
+                      <property name="placeholderText">
+                       <string>请选择</string>
+                      </property>
+                      <item>
+                       <property name="text">
+                        <string>水下导航</string>
+                       </property>
+                      </item>
+                      <item>
+                       <property name="text">
+                        <string>水面导航</string>
+                       </property>
+                      </item>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="labelNavigationModeLongitude">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>经度</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editNavigationModeLongitude">
+                      <property name="minimumSize">
+                       <size>
+                        <width>105</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>105</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="labelNavigationModeLatitude">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>纬度</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editNavigationModeLatitude">
+                      <property name="minimumSize">
+                       <size>
+                        <width>105</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>105</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="paramsNavigationModeLine1Space">
+                      <property name="orientation">
+                       <enum>Qt::Orientation::Horizontal</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>0</width>
+                        <height>0</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item row="14" column="2">
+                 <widget class="QPushButton" name="btnNavigationModeSet">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>导航初始化 · 编辑</string>
+                  </property>
+                  <property name="text">
+                   <string>编辑</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="14" column="3">
+                 <widget class="QPushButton" name="btnNavigationModeQuery">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>导航初始化 · 查询</string>
+                  </property>
+                  <property name="text">
+                   <string>查询</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="16" column="0" colspan="4">
+                 <widget class="QLabel" name="lblCommandActuators">
+                  <property name="commandSection" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="text">
+                   <string>执行机构</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="17" column="0">
+                 <widget class="QPushButton" name="btnServoAnglesSend">
+                  <property name="combinationSend" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="toolTip">
+                   <string>编辑并保存本行参数后，先按预指令，再点击此处下发</string>
+                  </property>
+                  <property name="text">
+                   <string>舵机舵角给定</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="17" column="1">
+                 <layout class="QVBoxLayout" name="paramsServoAngles">
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <layout class="QGridLayout" name="servoGrid" columnstretch="0,0,0,0,1">
+                    <property name="verticalSpacing">
+                     <number>4</number>
+                    </property>
+                    <property name="horizontalSpacing">
+                     <number>3</number>
+                    </property>
+                    <item row="0" column="0">
+                     <widget class="QLabel" name="labelServoAnglesServo1">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>垂直转向舵</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="1">
+                     <widget class="QLineEdit" name="editServoAnglesServo1">
+                      <property name="minimumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="2">
+                     <widget class="QLabel" name="labelServoAnglesServo2">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>垂直尾翼</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="3">
+                     <widget class="QLineEdit" name="editServoAnglesServo2">
+                      <property name="minimumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="0">
+                     <widget class="QLabel" name="labelServoAnglesServo3">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>前主从动</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="1">
+                     <widget class="QLineEdit" name="editServoAnglesServo3">
+                      <property name="minimumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="2">
+                     <widget class="QLabel" name="labelServoAnglesServo4">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>后主从动</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="3">
+                     <widget class="QLineEdit" name="editServoAnglesServo4">
+                      <property name="minimumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="0">
+                     <widget class="QLabel" name="labelServoAnglesServo5">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>前水翼</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="1">
+                     <widget class="QLineEdit" name="editServoAnglesServo5">
+                      <property name="minimumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="2">
+                     <widget class="QLabel" name="labelServoAnglesServo6">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>后水翼</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="3">
+                     <widget class="QLineEdit" name="editServoAnglesServo6">
+                      <property name="minimumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="3" column="0">
+                     <widget class="QLabel" name="labelServoAnglesServo7">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>左水翼</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="3" column="1">
+                     <widget class="QLineEdit" name="editServoAnglesServo7">
+                      <property name="minimumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="3" column="2">
+                     <widget class="QLabel" name="labelServoAnglesServo8">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>右水翼</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="3" column="3">
+                     <widget class="QLineEdit" name="editServoAnglesServo8">
+                      <property name="minimumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="4" column="0">
+                     <widget class="QLabel" name="labelServoAnglesServo9">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>左辅助翼</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="4" column="1">
+                     <widget class="QLineEdit" name="editServoAnglesServo9">
+                      <property name="minimumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="4" column="2">
+                     <widget class="QLabel" name="labelServoAnglesServo10">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>右辅助翼</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="4" column="3">
+                     <widget class="QLineEdit" name="editServoAnglesServo10">
+                      <property name="minimumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>47</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>°</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item row="17" column="2">
+                 <widget class="QPushButton" name="btnServoAnglesSet">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>舵机舵角给定 · 编辑</string>
+                  </property>
+                  <property name="text">
+                   <string>编辑</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="17" column="3">
+                 <widget class="QPushButton" name="btnServoAnglesQuery">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>舵机舵角给定 · 查询</string>
+                  </property>
+                  <property name="text">
+                   <string>查询</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="18" column="0">
+                 <widget class="QPushButton" name="btnPropulsorSpeedSend">
+                  <property name="combinationSend" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="toolTip">
+                   <string>编辑并保存本行参数后，先按预指令，再点击此处下发</string>
+                  </property>
+                  <property name="text">
+                   <string>推进器转速给定</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="18" column="1">
+                 <layout class="QVBoxLayout" name="paramsPropulsorSpeed">
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <layout class="QHBoxLayout" name="paramsPropulsorSpeedLine1">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="labelPropulsorSpeedPropulsor1">
+                      <property name="commandParameterLead" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>推进器 1</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editPropulsorSpeedPropulsor1">
+                      <property name="minimumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>r/min</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="labelPropulsorSpeedPropulsor2">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="text">
+                       <string>推进器 2</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="editPropulsorSpeedPropulsor2">
+                      <property name="minimumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>94</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="placeholderText">
+                       <string>r/min</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="paramsPropulsorSpeedLine1Space">
+                      <property name="orientation">
+                       <enum>Qt::Orientation::Horizontal</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>0</width>
+                        <height>0</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item row="18" column="2">
+                 <widget class="QPushButton" name="btnPropulsorSpeedSet">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>推进器转速给定 · 编辑</string>
+                  </property>
+                  <property name="text">
+                   <string>编辑</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="18" column="3">
+                 <widget class="QPushButton" name="btnPropulsorSpeedQuery">
+                  <property name="minimumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>52</width>
+                    <height>25</height>
+                   </size>
+                  </property>
+                  <property name="accessibleName">
+                   <string>推进器转速给定 · 查询</string>
+                  </property>
+                  <property name="text">
+                   <string>查询</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QFrame" name="controllerGroup">
+               <property name="visible"><bool>false</bool></property>
+               <layout class="QVBoxLayout" name="controllerPanelLayout">
+                <property name="spacing"><number>0</number></property>
+                <property name="leftMargin"><number>1</number></property>
+                <property name="topMargin"><number>1</number></property>
+                <property name="rightMargin"><number>1</number></property>
+                <property name="bottomMargin"><number>1</number></property>
+                <item>
+                 <widget class="QFrame" name="controllerHeader">
+                  <layout class="QHBoxLayout" name="controllerHeaderLayout" stretch="0,1,0">
+                   <property name="spacing"><number>7</number></property>
+                   <property name="leftMargin"><number>9</number></property>
+                   <property name="topMargin"><number>3</number></property>
+                   <property name="rightMargin"><number>6</number></property>
+                   <property name="bottomMargin"><number>3</number></property>
+                   <item>
+                    <widget class="QLabel" name="controllerTitle">
+                     <property name="text"><string>控制器参数配置</string></property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="controllerContext">
+                     <property name="sizePolicy"><sizepolicy hsizetype="Ignored" vsizetype="Preferred"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+                     <property name="textFormat"><enum>Qt::PlainText</enum></property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPushButton" name="btnControllerFold">
+                     <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                     <property name="text"><string>收起 ∧</string></property>
+                     <property name="checkable"><bool>true</bool></property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QWidget" name="controllerBody">
+                  <layout class="QVBoxLayout" name="controllerLayout" stretch="1,0">
+                   <property name="leftMargin"><number>10</number></property>
+                   <property name="rightMargin"><number>10</number></property>
+                   <property name="bottomMargin"><number>7</number></property>
+                   <property name="topMargin">
+                    <number>5</number>
+                   </property>
+                   <item>
+                    <layout class="QGridLayout" name="controllerFields" columnstretch="0,1">
+                     <property name="verticalSpacing">
+                      <number>4</number>
+                     </property>
+                     <item row="0" column="0">
+                      <widget class="QLabel" name="labelControllerParameter1">
+                       <property name="text">
+                        <string>配置参数 1</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="0" column="1">
+                      <widget class="QLineEdit" name="editControllerParameter1">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="placeholderText">
+                        <string>输入值</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="1" column="0">
+                      <widget class="QLabel" name="labelControllerParameter2">
+                       <property name="text">
+                        <string>配置参数 2</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="1" column="1">
+                      <widget class="QLineEdit" name="editControllerParameter2">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="placeholderText">
+                        <string>输入值</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="2" column="0">
+                      <widget class="QLabel" name="labelControllerParameter3">
+                       <property name="text">
+                        <string>配置参数 3</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="2" column="1">
+                      <widget class="QLineEdit" name="editControllerParameter3">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="placeholderText">
+                        <string>输入值</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="3" column="0">
+                      <widget class="QLabel" name="labelControllerParameter4">
+                       <property name="text">
+                        <string>配置参数 4</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="3" column="1">
+                      <widget class="QLineEdit" name="editControllerParameter4">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="placeholderText">
+                        <string>输入值</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="4" column="0">
+                      <widget class="QLabel" name="labelControllerParameter5">
+                       <property name="text">
+                        <string>配置参数 5</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="4" column="1">
+                      <widget class="QLineEdit" name="editControllerParameter5">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="placeholderText">
+                        <string>输入值</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="5" column="0">
+                      <widget class="QLabel" name="labelControllerParameter6">
+                       <property name="text">
+                        <string>配置参数 6</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="5" column="1">
+                      <widget class="QLineEdit" name="editControllerParameter6">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="placeholderText">
+                        <string>输入值</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="6" column="0">
+                      <widget class="QLabel" name="labelControllerParameter7">
+                       <property name="text">
+                        <string>配置参数 7</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="6" column="1">
+                      <widget class="QLineEdit" name="editControllerParameter7">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="placeholderText">
+                        <string>输入值</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="7" column="0">
+                      <widget class="QLabel" name="labelControllerParameter8">
+                       <property name="text">
+                        <string>配置参数 8</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="7" column="1">
+                      <widget class="QLineEdit" name="editControllerParameter8">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="placeholderText">
+                        <string>输入值</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="8" column="0">
+                      <widget class="QLabel" name="labelControllerParameter9">
+                       <property name="text">
+                        <string>配置参数 9</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="8" column="1">
+                      <widget class="QLineEdit" name="editControllerParameter9">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="placeholderText">
+                        <string>输入值</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="9" column="0">
+                      <widget class="QLabel" name="labelControllerParameter10">
+                       <property name="text">
+                        <string>配置参数 10</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="9" column="1">
+                      <widget class="QLineEdit" name="editControllerParameter10">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="placeholderText">
+                        <string>输入值</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="10" column="0">
+                      <widget class="QLabel" name="labelControllerParameter11">
+                       <property name="text">
+                        <string>配置参数 11</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="10" column="1">
+                      <widget class="QLineEdit" name="editControllerParameter11">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="placeholderText">
+                        <string>输入值</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="11" column="0">
+                      <widget class="QLabel" name="labelControllerParameter12">
+                       <property name="text">
+                        <string>配置参数 12</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="11" column="1">
+                      <widget class="QLineEdit" name="editControllerParameter12">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="placeholderText">
+                        <string>输入值</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="12" column="0">
+                      <widget class="QLabel" name="labelControllerParameter13">
+                       <property name="text">
+                        <string>配置参数 13</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="12" column="1">
+                      <widget class="QLineEdit" name="editControllerParameter13">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>27</height>
+                        </size>
+                       </property>
+                       <property name="placeholderText">
+                        <string>输入值</string>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </item>
+                   <item>
+                    <layout class="QHBoxLayout" name="controllerActions">
+                     <property name="spacing">
+                      <number>16</number>
+                     </property>
+                     <item>
+                      <widget class="QPushButton" name="btnControllerSet">
+                       <property name="minimumSize">
+                        <size>
+                         <width>106</width>
+                         <height>37</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>37</height>
+                        </size>
+                       </property>
+                       <property name="accessibleName">
+                        <string>控制器参数配置 · 装订</string>
+                       </property>
+                       <property name="text">
+                        <string>装订</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QPushButton" name="btnControllerQuery">
+                       <property name="minimumSize">
+                        <size>
+                         <width>106</width>
+                         <height>37</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>37</height>
+                        </size>
+                       </property>
+                       <property name="accessibleName">
+                        <string>控制器参数配置 · 查询</string>
+                       </property>
+                       <property name="text">
+                        <string>查询</string>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="controllerSelectorRow">
+           <item>
+            <widget class="TechGroupPanel" name="controllerSelectorGroup">
+             <property name="title">
+              <string>控制器配置</string>
+             </property>
+             <layout class="QGridLayout" name="controllerSelectorLayout" columnstretch="0,0,3,0,2">
+              <property name="horizontalSpacing">
+               <number>4</number>
+              </property>
+              <property name="bottomMargin">
+               <number>6</number>
+              </property>
+              <property name="rightMargin">
+               <number>7</number>
+              </property>
+              <property name="topMargin">
+               <number>4</number>
+              </property>
+              <property name="leftMargin">
+               <number>7</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QPushButton" name="btnControllerPanel">
+                <property name="text">
+                 <string>控制器参数配置</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLabel" name="labelControllerFunction">
+                <property name="text">
+                 <string>功能选择</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="2">
+               <widget class="QComboBox" name="comboControllerFunction">
+                <property name="sizeAdjustPolicy">
+                 <enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>27</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>16777215</width>
+                  <height>27</height>
+                 </size>
+                </property>
+                <property name="currentIndex">
+                 <number>-1</number>
+                </property>
+                <property name="placeholderText">
+                 <string>请选择</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="3">
+               <widget class="QLabel" name="labelControllerPage">
+                <property name="text">
+                 <string>页数</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="4">
+               <widget class="QComboBox" name="comboControllerPage">
+                <property name="sizeAdjustPolicy">
+                 <enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>27</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>16777215</width>
+                  <height>27</height>
+                 </size>
+                </property>
+                <property name="currentIndex">
+                 <number>-1</number>
+                </property>
+                <property name="placeholderText">
+                 <string>请选择</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="ConsoleBar" name="footerBar">
+      <layout class="QHBoxLayout" name="footerLayout">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>46</number>
+       </property>
+       <property name="topMargin">
+        <number>10</number>
+       </property>
+       <property name="rightMargin">
+        <number>16</number>
+       </property>
+       <property name="bottomMargin">
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="recentActionCaption">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>系统消息</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="StatusLamp" name="selectionLamp">
+         <property name="minimumSize">
+          <size>
+           <width>14</width>
+           <height>14</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>14</width>
+           <height>14</height>
+          </size>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblRecentAction">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>未选择操作</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>245</width>
+           <height>0</height>
+          </size>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="StatusLamp" name="operationLamp">
+         <property name="minimumSize">
+          <size>
+           <width>14</width>
+           <height>14</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>14</width>
+           <height>14</height>
+          </size>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblOperationStatus">
+         <property name="text">
+          <string>等待操作</string>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="StatusLamp" name="transmissionLamp">
+         <property name="minimumSize">
+          <size>
+           <width>14</width>
+           <height>14</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>14</width>
+           <height>14</height>
+          </size>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblTransmissionStatus">
+         <property name="text">
+          <string>指令未发送</string>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="footerSpace">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>16</width>
+           <height>12</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>TechCanvas</class>
+   <extends>QWidget</extends>
+   <header>hmi.ui.components.tech_panel</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ConsoleBar</class>
+   <extends>QFrame</extends>
+   <header>hmi.ui.components.console_chrome</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>TechGroupPanel</class>
+   <extends>QGroupBox</extends>
+   <header>hmi.ui.components.tech_panel</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>StatusLamp</class>
+   <extends>QWidget</extends>
+   <header>hmi.ui.components.console_chrome</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>comboDeploymentMode</sender>
+   <signal>currentIndexChanged(int)</signal>
+   <receiver>stackDeploymentParameter</receiver>
+   <slot>setCurrentIndex(int)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

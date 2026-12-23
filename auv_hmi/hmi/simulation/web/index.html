@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="simulator-token" content="__SESSION_TOKEN__">
+  <title>模拟艇端 · 多模态航行器</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/frames.js" defer></script>
+  <script src="/console.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="identity"><span class="mark" aria-hidden="true"></span><h1>模拟艇端</h1><span class="subtitle">多模态航行器</span></div>
+      <p class="connection" id="connection" data-state="waiting">连接上位机中</p>
+    </div>
+  </header>
+  <main>
+    <section class="mode-panel" aria-labelledby="mode-title">
+      <div class="mode-status">
+        <h2 id="mode-title">航行模态</h2>
+        <output id="active-mode">待回报</output>
+        <small id="wire-control" hidden></small>
+      </div>
+      <div class="mode-body">
+        <div class="mode-inputs">
+          <label>当前模态<select id="mode-current"><option value="">请选择</option></select></label>
+          <label>切换目标<select id="mode-target" disabled><option value="">稳定模态</option></select></label>
+        </div>
+        <div class="mode-actions">
+          <button type="button" id="send-mode" class="accent">发送模态</button>
+          <button type="button" id="complete-mode" disabled>完成切换</button>
+        </div>
+      </div>
+    </section>
+    <nav class="tabs" aria-label="模拟艇端页面">
+      <button type="button" data-panel="telemetry" aria-controls="telemetry" aria-pressed="true">第一屏遥测</button>
+      <button type="button" data-panel="commands" aria-controls="commands" aria-pressed="false">第二屏组合指令</button>
+      <button type="button" data-panel="mission" aria-controls="mission" aria-pressed="false">第三屏任务反馈</button>
+      <button type="button" data-panel="history" aria-controls="history" aria-pressed="false">收发记录</button>
+    </nav>
+    <div class="feedback" id="feedback" role="status" aria-live="polite">正在装载参数</div>
+    <section id="telemetry" class="tab-panel" aria-label="第一屏遥测">
+      <div id="wire-fields" hidden></div>
+      <div class="toolbar">
+        <div class="toolbar-group"><button id="example" type="button">载入演示值</button><button id="clear" type="button">清空草稿</button></div>
+        <div class="toolbar-group"><label class="interval" for="interval">周期<select id="interval"><option value="1000">1 秒</option><option value="2000">2 秒</option><option value="5000">5 秒</option><option value="10000">10 秒</option></select></label><button id="cycle" type="button" aria-pressed="false">开始周期发送</button><button id="send-all" class="accent" type="button">发送全部</button></div>
+      </div>
+      <div class="telemetry-grid" id="telemetry-groups"></div>
+    </section>
+    <section id="commands" class="tab-panel" hidden aria-label="第二屏组合指令">
+      <div class="toolbar"><p>这里显示第二屏已下发的目标和配置。要模拟实测偏差，可在「第一屏遥测」单独改值。</p><button id="example-commands" type="button">载入组合示例</button></div>
+      <div id="command-groups"></div>
+    </section>
+    <section id="mission" class="tab-panel" hidden aria-label="第三屏任务执行反馈">
+      <div class="mode-body"><div><h2>任务执行反馈</h2>
+        <p>航点号对应第三屏已装订的航线。经纬度、航向和定位有效性在「第一屏遥测 → 导航与姿态」发送。</p>
+        <div class="mode-inputs">
+          <label>任务标识<input id="mission-task" value="演练01" maxlength="80"></label>
+          <label>航线号<input id="mission-route" value="01"></label>
+          <label>当前航点<input id="mission-target" placeholder="例如 04"></label>
+          <label>已到达航点<input id="mission-reached" placeholder="01, 02, 03"></label>
+          <label>待到达航点<input id="mission-pending" placeholder="05"></label>
+          <label>艇端到达半径（m）<input id="mission-radius" type="number" min="0" step="any" placeholder="留空使用航点配置"></label>
+        </div><div class="mode-actions"><button id="send-mission" class="accent" type="button">发送执行反馈</button>
+        <button id="clear-mission" type="button">结束执行反馈</button></div>
+        <div class="mode-actions"><button id="send-los-sample" type="button">发送曲线路径与 LOS 示例</button>
+        <button id="send-arrival-sample" type="button">模拟到点</button></div>
+      </div></div>
+    </section>
+    <section id="history" class="tab-panel" hidden aria-label="收发记录">
+      <div class="toolbar"><p>显示最近 80 条模拟收发及参数修改记录。</p><button id="refresh" type="button">刷新记录</button></div>
+      <ol id="history-list" class="history-list"></ol>
+    </section>
+  </main>
+</body>
+</html>

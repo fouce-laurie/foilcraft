@@ -12,7 +12,7 @@ from nav_msgs.msg import Odometry
 from vehicle_interfaces.msg import NavigationStatus, ActuatorFeedback
 
 SRC = Path(__file__).resolve().parents[2]
-HMI = SRC.parents[1] / 'auv_hmi - 副本 (2)'
+HMI = SRC.parents[1] / 'auv_hmi'
 if not HMI.is_dir():
     pytest.skip('requires ground station checkout', allow_module_level=True)
 pytest.importorskip('PySide6')

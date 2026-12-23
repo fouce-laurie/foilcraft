@@ -1,0 +1,505 @@
+{
+  "vehicle": {
+    "camera": [
+      -8,
+      86
+    ],
+    "framing": {
+      "center": [
+        0,
+        0,
+        -0.008
+      ],
+      "distance": 2.65,
+      "aspect": 1.55
+    },
+    "parts": {
+      "mast": {
+        "node": "mast_pivot",
+        "kind": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "scale": 89.77,
+        "zero": 1
+      },
+      "forward_deployment": {
+        "node": "forward_deployment_arm",
+        "kind": "rotate",
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "forward_link": {
+        "feedback": "forward_deployment",
+        "node": "forward_deployment_link",
+        "kind": "rotate",
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "forward_pod": {
+        "feedback": "forward_deployment",
+        "node": "forward_deployment_pod",
+        "kind": "orbit_translation",
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "lever": [
+          0,
+          -0.739294,
+          0.673383
+        ],
+        "scale": 1
+      },
+      "aft_deployment": {
+        "node": "aft_deployment_arm",
+        "kind": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "aft_link": {
+        "feedback": "aft_deployment",
+        "node": "aft_deployment_link",
+        "kind": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "aft_pod": {
+        "feedback": "aft_deployment",
+        "node": "aft_deployment_pod",
+        "kind": "orbit_translation",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "lever": [
+          0,
+          -0.739294,
+          -0.673383
+        ],
+        "scale": 1
+      },
+      "servo_5": {
+        "node": "forward_foil_pivot",
+        "kind": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "servo_6": {
+        "node": "aft_foil_pivot",
+        "kind": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "servo_7": {
+        "node": "port_foil_pivot",
+        "kind": "rotate",
+        "axis": [
+          0.93969,
+          -0.34202,
+          0
+        ],
+        "scale": 1
+      },
+      "servo_8": {
+        "node": "starboard_foil_pivot",
+        "kind": "rotate",
+        "axis": [
+          -0.93969,
+          -0.34202,
+          0
+        ],
+        "scale": 1
+      }
+    }
+  },
+  "forward_buoyancy": {
+    "camera": [
+      -8,
+      82
+    ],
+    "framing": {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "distance": 0.26,
+      "aspect": 3.0
+    },
+    "parts": {
+      "forward_piston": {
+        "node": "buoyancy_piston",
+        "kind": "translate",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "scale": 0.001
+      }
+    },
+    "selectable": {
+      "buoyancy_piston": "前浮力活塞"
+    }
+  },
+  "aft_buoyancy": {
+    "camera": [
+      -8,
+      82
+    ],
+    "framing": {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "distance": 0.26,
+      "aspect": 3.0
+    },
+    "parts": {
+      "aft_piston": {
+        "node": "buoyancy_piston",
+        "kind": "translate",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "scale": 0.001
+      }
+    },
+    "selectable": {
+      "buoyancy_piston": "后浮力活塞"
+    }
+  },
+  "vehicle_v2": {
+    "camera": [
+      -8,
+      86
+    ],
+    "framing": {
+      "center": [
+        0,
+        0,
+        -0.008
+      ],
+      "distance": 2.65,
+      "aspect": 1.55
+    },
+    "parts": {
+      "mast": {
+        "node": "mast_pivot",
+        "kind": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "scale": 89.77,
+        "zero": 1
+      },
+      "forward_deployment": {
+        "node": "forward_deployment_arm",
+        "kind": "rotate",
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "scale": -1,
+        "zero": 47.88922,
+        "limits": [
+          0,
+          47.89
+        ]
+      },
+      "forward_link": {
+        "feedback": "forward_deployment",
+        "node": "forward_deployment_link",
+        "kind": "rotate",
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "scale": -1,
+        "zero": 47.88922,
+        "limits": [
+          0,
+          47.89
+        ]
+      },
+      "forward_pod": {
+        "feedback": "forward_deployment",
+        "node": "forward_deployment_pod",
+        "kind": "orbit_translation",
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "lever": [
+          0,
+          -0.739294,
+          0.673383
+        ],
+        "scale": -1,
+        "zero": 47.88922,
+        "limits": [
+          0,
+          47.89
+        ]
+      },
+      "aft_deployment": {
+        "node": "aft_deployment_arm",
+        "kind": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "scale": -1,
+        "zero": 47.88922,
+        "limits": [
+          0,
+          47.89
+        ]
+      },
+      "aft_link": {
+        "feedback": "aft_deployment",
+        "node": "aft_deployment_link",
+        "kind": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "scale": -1,
+        "zero": 47.88922,
+        "limits": [
+          0,
+          47.89
+        ]
+      },
+      "aft_pod": {
+        "feedback": "aft_deployment",
+        "node": "aft_deployment_pod",
+        "kind": "orbit_translation",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "lever": [
+          0,
+          -0.739294,
+          -0.673383
+        ],
+        "scale": -1,
+        "zero": 47.88922,
+        "limits": [
+          0,
+          47.89
+        ]
+      },
+      "forward_port_foil": {
+        "node": "forward_port_foil",
+        "kind": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "forward_starboard_foil": {
+        "node": "forward_starboard_foil",
+        "kind": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "aft_port_foil": {
+        "node": "aft_port_foil",
+        "kind": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "aft_starboard_foil": {
+        "node": "aft_starboard_foil",
+        "kind": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "servo_9": {
+        "node": "port_aux_foil",
+        "kind": "rotate",
+        "axis": [
+          0.93969,
+          -0.34202,
+          0
+        ],
+        "scale": 1
+      },
+      "servo_10": {
+        "node": "starboard_aux_foil",
+        "kind": "rotate",
+        "axis": [
+          -0.93969,
+          -0.34202,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    "selectable": {
+      "mast_pivot": "桅杆",
+      "forward_deployment_arm": "前收放支架",
+      "forward_deployment_link": "前收放连杆",
+      "aft_deployment_arm": "后收放支架",
+      "aft_deployment_link": "后收放连杆",
+      "forward_port_foil": "前左水翼",
+      "forward_starboard_foil": "前右水翼",
+      "aft_port_foil": "后左水翼",
+      "aft_starboard_foil": "后右水翼",
+      "port_aux_foil": "左辅助翼",
+      "starboard_aux_foil": "右辅助翼",
+      "vertical_tail": "垂直尾翼 · 轴线待确认",
+      "aft_rudder_candidate": "垂直转向舵候选 · 待确认",
+      "forward_foot_housing": "前脚部外壳 · 输出侧待确认",
+      "aft_foot_housing": "后脚部外壳 · 输出侧待确认",
+      "forward_deployment_pod": "前收放下端总成",
+      "aft_deployment_pod": "后收放下端总成"
+    }
+  },
+  "vehicle_v3_preview": {
+    "parts": {
+      "sim_servo_1": {
+        "node": "aft_rudder_candidate",
+        "kind": "rotate",
+        "axis": [
+          0,
+          0.234897,
+          0.215007
+        ],
+        "scale": 1,
+        "simulationOnly": true
+      },
+      "sim_servo_2": {
+        "node": "vertical_tail",
+        "kind": "rotate",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "scale": 1,
+        "simulationOnly": true
+      },
+      "sim_servo_3": {
+        "node": "forward_switch_output_candidate",
+        "kind": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1,
+        "simulationOnly": true
+      },
+      "sim_servo_4": {
+        "node": "aft_switch_output_candidate",
+        "kind": "rotate",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1,
+        "simulationOnly": true
+      }
+    },
+    "selectable": {
+      "aft_rudder_candidate": "垂直转向舵候选 · 模拟",
+      "vertical_tail": "垂直尾翼 · 模拟转轴",
+      "forward_switch_output_candidate": "前主从动切换候选 · 模拟",
+      "aft_switch_output_candidate": "后主从动切换候选 · 模拟"
+    },
+    "inspectionCovers": {
+      "forward_switch_output_candidate": "forward_foot_housing",
+      "aft_switch_output_candidate": "aft_foot_housing"
+    }
+  },
+  "vehicle_v4": {
+    "camera": [
+      -34.3,
+      70.5
+    ],
+    "framing": {
+      "center": [
+        -0.03248032,
+        -0.09487633,
+        0.28560689
+      ],
+      "distance": 2.44,
+      "aspect": 1.2913,
+      "verticalFov": 64.06
+    },
+    "parts": {
+      "sim_servo_1": {
+        "node": "aft_vertical_rudder",
+        "kind": "rotate",
+        "axis": [
+          0.0,
+          0.243711054,
+          0.221982598
+        ],
+        "scale": 1,
+        "simulationOnly": true
+      }
+    },
+    "selectable": {
+      "aft_vertical_rudder": "后支架垂直转向舵 · 模拟转轴"
+    }
+  }
+}

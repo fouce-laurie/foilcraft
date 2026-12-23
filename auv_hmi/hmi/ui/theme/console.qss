@@ -1,0 +1,368 @@
+/* 这里统一控件的文字、间距和状态颜色。折角、背景网格和装饰线见 console_chrome.py。 */
+QMainWindow#second { background-color: #09101c; }
+QLabel { color: #e4f2ff; }
+
+QLabel#pageTitle { font-weight: 700; }
+QFrame#headerModePanel {
+    background: #0c2136; border: 1px solid #284b65; border-radius: 4px;
+}
+QFrame#headerModePanel[modePhase="stable"] { background: #0b273a; border-color: #346475; }
+QFrame#headerModePanel[modePhase="transition"] { background: #222631; border-color: #736446; }
+QMainWindow#second QLabel#headerMode, QMainWindow#third QLabel#headerMode {
+    color: #bcd8ef; background: #223d57; border: 1px solid #325a81; border-radius: 5px;
+    padding: 3px 10px; font-size: @compact@; font-weight: 600;
+}
+QFrame#headerModePanel QLabel#headerMode {
+    font-family: "$number_bold$", "$cn$"; font-weight: 700; font-size: @mode@; color: #bbf5ff;
+}
+QFrame#headerModePanel[modePhase="transition"] QLabel#headerMode { color: #ffe2a4; }
+QFrame#headerModePanel[modePhase="waiting"] QLabel#headerMode { color: #96b1c6; }
+QLabel#connectionStatus, QLabel#lblSystemTime {
+    color: #8dcae1;
+    min-width: 170px;
+}
+QMainWindow#first QLabel#lblSystemTime { min-width: 19ex; }
+QMainWindow#third QLabel#lblSystemTime { min-width: 0; }
+
+/* QGroupBox 的透明边框和上边距为 QPainter 标题带留出布局空间。 */
+QGroupBox {
+    color: #c3dcf1;
+    font-weight: 700;
+    border: 1px solid transparent;
+    margin-top: 26px;
+    padding-top: 5px;
+}
+
+QGroupBox#combinedGroup QLabel { padding-right: 2px; }
+QGroupBox#combinedGroup QLabel[commandSection="true"] {
+    padding-left: 19px;
+    color: #cfebf8;
+    font-size: @label@;
+    font-weight: 600;
+}
+
+QLineEdit, QComboBox {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #0a121f, stop:1 #121f36);
+    border: 1px solid #325a81;
+    border-top-color: #274766;
+    border-radius: 4px;
+    font-size: 14px;
+    padding-left: 5px;
+    selection-background-color: #3e809f;
+    selection-color: @ink.data@;
+}
+QLineEdit:hover, QComboBox:hover { border-color: #4f99bb; }
+QLineEdit:focus, QComboBox:focus { border-color: #7fc4dd; }
+QLineEdit:read-only, QLineEdit:disabled, QComboBox:disabled {
+    background: #111f36;
+    border-color: #274563;
+}
+QComboBox QAbstractItemView {
+    color: @ink.button@;
+    background: #14233e;
+    border: 1px solid #4084a3;
+    selection-background-color: #2c4f72;
+    selection-color: @ink.button@;
+}
+
+/* 左侧开关指令按下时沿用默认外观，提交后由 recentAction 点亮。 */
+QPushButton, QGroupBox#switchGroup QPushButton:pressed,
+QGroupBox#combinedGroup QPushButton[combinationSend="true"]:pressed {
+    color: @ink.button@;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #174165, stop:0.07 #133153,
+                                stop:0.55 #162642, stop:1 #122039);
+    border: 1px solid #265a82;
+    border-top-color: #5199bb;
+    border-bottom-color: #294a6a;
+    border-radius: 3px;
+    padding: 0 5px;
+}
+
+QGroupBox#combinedGroup QPushButton {
+    border-radius: 3px;
+    text-align: center;
+    padding: 0 3px;
+}
+QGroupBox#combinedGroup QPushButton[combinationSend="true"] {
+    font-size: @button@;
+    text-align: center;
+    padding: 0 7px;
+}
+
+/* recentAction 由 Python 在点击之后设置，其余按钮使用默认色。 */
+QPushButton:pressed, QPushButton[recentAction="true"]:enabled,
+QGroupBox#switchGroup QPushButton[recentAction="true"]:enabled {
+    color: @ink.button@;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #3e809e, stop:0.12 #37738f,
+                                stop:0.58 #2b4d6e, stop:1 #203a54);
+    border-color: #8ecbe1;
+    border-top-color: #bdd8ef;
+}
+QPushButton:disabled {
+    color: #58b1d2;
+}
+
+QLabel#recentActionCaption {
+    color: #d5e6f5;
+    border-right: 1px solid #31587f;
+    padding-right: 15px;
+    font-size: 15px;
+    font-weight: 600;
+}
+QLabel#lblRecentAction { color: #d2e5f4; font-size: 13px; }
+QLabel#lblOperationStatus, QLabel#lblTransmissionStatus { color: #aad8e9; font-size: 13px; }
+
+/* 总览和任务屏共用这套表头、表格及读数外观。 */
+QLabel[displayRole="quiet"] {
+    color: #82c5de;
+    font-size: 13px;
+}
+QLabel[displayRole="value"] {
+    color: #d3e5f4;
+    background-color: #122039;
+    border: 1px solid #2c4f72;
+    border-radius: 4px;
+    padding: 3px 6px;
+}
+TelemetryReadout[displayRole="value"] {
+    color: #ddebf7;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #274665, stop:1 #14243f);
+    border-color: #6ebcd8;
+}
+/* 第一屏主框里的安全条和回报表共享标题列，不再叠加各自的外框。 */
+
+QLabel#safetyStripTitle, QLabel#exchangeStripTitle {
+    color: #b1d1ec;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 104px;
+    padding-left: 4px;
+}
+QLabel#safetyStripTitle {
+    color: #dfcf9b;
+    border-right: 1px solid #325980;
+}
+QLabel#exchangeStripTitle { padding-top: 7px; }
+#navigationPanel QLabel[displayRole="value"], #buoyancyPanel QLabel[displayRole="value"] {
+    padding-left: 4px;
+    padding-right: 4px;
+}
+#propulsorPanel TelemetryReadout {
+    background: transparent; font-family: "$number_bold$"; font-size: @gauge@; font-weight: 700;
+}
+QLabel#controlBatteryPercent, QLabel#powerBatteryPercent {
+    color: #70d6f1; font-family: "$number_bold$"; font-size: @label@; font-weight: 700;
+    min-width: 6ex;
+}
+#batteryPanel QLabel[displayRole="quiet"] { font-size: 15px; }
+QFrame#batteryGroupDivider { background: rgba(77, 134, 173, 85); }
+#navigationPanel QLabel[navigationCaption="true"] { font-size: @compact@; }
+#navigationPanel TelemetryReadout[displayRole="value"] { min-height: 26px; padding: 1px 3px; }
+#navigationPanel QLabel#lblSpeed { font-size: @data@; }
+#navigationPanel QLabel#lblSpeed[missingReading="true"] { font-size: @unit@; }
+QTableWidget, QListWidget {
+    color: #d8e8f5;
+    background: rgba(5, 16, 36, 170);
+    alternate-background-color: rgba(15, 40, 68, 180);
+    border: 1px solid #2c4f71;
+    border-radius: 4px;
+    font-size: 13px;
+    selection-background-color: #294969;
+    selection-color: #e7f1f9;
+}
+QHeaderView::section {
+    color: #cce1f3;
+    background: #102642;
+    border: 0;
+    border-right: 1px solid #2a4b6c;
+    border-bottom: 1px solid #3b7996;
+    padding: 5px 3px;
+}
+QTableWidget#exchangeLog QHeaderView::section:horizontal { padding: 0px 3px; }
+QListWidget::item {
+    min-height: 25px;
+    padding-left: 8px;
+    border-bottom: 1px solid #1b3044;
+}
+
+QLabel[linkState="online"] { color: #91dea6; }
+QLabel[linkState="waiting"] { color: #ebc77b; }
+QLabel[linkState="error"] { color: #ff9a91; }
+QLabel[linkState="offline"] { color: #9eb3c7; }
+QLabel[linkBadge="true"] {
+    color: #e4d5ad;
+    background-color: #383221;
+    border: 1px solid #6b5f40;
+    border-radius: 3px;
+    padding: 3px 10px;
+    font-size: 13px;
+}
+QLabel[linkBadge="true"] {
+    padding: 3px 5px; color: #8299ac; background: #0c1d2c; border-color: #31495c;
+}
+QLabel[linkBadge="true"][linkState="online"] {
+    color: #a8f3c6; background: #123b32; border-color: #48966e;
+}
+QLabel[linkBadge="true"][primaryLink="true"] {
+    color: #e1fcff; background: #0b4c60; border-color: #62eaff;
+}
+#systemStatusPanel QLabel[systemSeverity="normal"] { color: #45ee89; }
+#systemStatusPanel QLabel[systemSeverity="warning"] { color: #f1c16a; }
+#systemStatusPanel QLabel[systemSeverity="fault"] { color: #ff5965; }
+#systemStatusPanel QLabel[systemSeverity="pending"], #systemStatusPanel QLabel[systemSeverity="unknown"] { color: #8fa6bc; }
+
+QWidget { font-family: "$cn$"; }
+QLabel#pageTitle { @text.system@; color: @ink.button@; min-height: @slot.title_height@; min-width: @slot.title_width@; }
+QGroupBox { @text.panel@; color: @ink.title@; }
+QGroupBox QGroupBox, QLabel#controlBatteryCaption, QLabel#powerBatteryCaption { font-weight: 600; }
+QLabel[displayRole="value"], TelemetryReadout { color: #70d6f1; background: rgba(7, 24, 47, 140); }
+QLabel#lblSystemTime { font-family: "$number_bold$"; font-size: @time@; font-weight: 700; }
+QPushButton:focus { border-color: #66badd; }
+QTableWidget { gridline-color: #193451; }
+
+QScrollArea#consoleViewport, QScrollArea#consoleViewport > QWidget { background: #02040d; }
+QScrollBar:horizontal, QScrollBar:vertical { background: #08152b; border: none; }
+QScrollBar::handle { background: #254969; min-width: 20px; min-height: 20px; }
+QLabel { font-size: @label@; font-weight: 500; }
+QPushButton { font-size: @button@; font-weight: 600; }
+QTableWidget, QListWidget { font-size: @table@; }
+QLabel#overviewFooter, QLabel#lblOperationStatus, QLabel#lblRecentAction { font-size: @footer@; }
+QScrollBar::add-page, QScrollBar::sub-page { background: #08152b; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; width: 0; }
+QAbstractScrollArea::corner { background: #08152b; }
+
+QLabel[missingReading="true"] { color: #96adc3; }
+TelemetryReadout[displayRole="value"][missingReading="true"] {
+    color: #91b4ca; background: rgba(6, 19, 38, 100); border-color: #264563;
+}
+
+QLabel[fontRole="unit"] { @text.unit@; color: @ink.unit@; }
+QLineEdit, QComboBox, QAbstractSpinBox { @text.input@; }
+QComboBox { font-size: @combo_input_size@; }
+QComboBox QAbstractItemView { @text.input@; }
+QLineEdit, QLineEdit:read-only, QLineEdit:disabled, QComboBox, QComboBox:disabled,
+QAbstractSpinBox, QAbstractSpinBox:disabled, QAbstractSpinBox QLineEdit {
+    color: @ink.data@; selection-color: @ink.data@; selection-background-color: #164665;
+    placeholder-text-color: @ink.placeholder@;
+}
+QComboBox[emptyChoice="true"], QComboBox[emptyChoice="true"]:disabled { color: @ink.placeholder@; }
+QLabel[fontRole="number"] { font-family: "$number_bold$"; font-size: @data@; font-weight: 700; }
+QLabel[fontRole="critical"] { font-family: "$number_bold$"; font-size: @readout@; font-weight: 700; }
+QLabel[fontRole="number"][missingReading="true"], QLabel[fontRole="critical"][missingReading="true"] { font-size: @unit@; font-weight: 400; }
+QLabel#safetyStripTitle { color: #ffc857; }
+QPushButton#btnEmergencySurface { color: @ink.emergency@; border-color: #916c3a; }
+QTableWidget QHeaderView::section { font-family: "$cn$"; font-size: @table@; font-weight: 500; }
+QLabel#lblTransmissionStatus, QLabel#lblModelStatus { font-size: @footer@; }
+
+QMenu { font-size: @label@; color: #e4f2ff; background: #102642; border: 1px solid #3b7996; }
+QMenu::item { padding: 3px 24px; }
+QMenu::item:selected { background: #285270; }
+
+/* Second screen only. The task group gets the most visual weight on the page. */
+#taskGroup QPushButton { @text.task@; color: @ink.button@; background: #173950; border-color: #396885; }
+#taskGroup QPushButton#btnPrepareCommand { background: #1a4e68; border-color: #5697ad; }
+#taskGroup QPushButton#btnEmergencySurface { color: @ink.emergency@; border-color: #997642; }
+#powerGroup QPushButton { @text.power_button@; color: @ink.button@; }
+#powerGroup QLabel { @text.device@; color: @ink.device@; }
+#taskGroup QPushButton:hover { background: #21516b; border-color: #73bad1; }
+#taskGroup QPushButton:focus, #powerGroup QPushButton:focus { border: 2px solid #85d8ed; }
+#taskGroup QPushButton#btnPrepareCommand[recentAction="true"] { background: #296780; border-color: #a2e8f6; }
+#combinedGroup QPushButton[parameterAction="true"] {
+    color: @ink.button@; background: rgba(10, 28, 47, 152); border: 1px solid #31506a;
+    padding: 0 1px; text-align: center;
+}
+#combinedGroup QPushButton[parameterAction="true"]:hover { background: #193a50; border-color: #51859b; }
+#combinedGroup QPushButton[parameterAction="true"]:focus, #combinedGroup QPushButton[combinationSend="true"]:focus {
+    border: 2px solid #8bd8e9;
+}
+#combinedGroup QPushButton[parameterAction="true"]:disabled { background: #101d2e; border: 1px dashed #304353; }
+#combinedGroup QPushButton[combinationSend="true"][editingRow="true"] { border-left: 3px solid #6ed9e9; background: #19384e; }
+QFrame#controllerGroup { background: #0b1c2f; border: 1px solid #28536c; border-left: 2px solid #399cb8; }
+QFrame#controllerHeader { background: #14344b; border: none; border-bottom: 1px solid #28536c; }
+QLabel#controllerTitle { @text.section@; color: @ink.title@; }
+QLabel#controllerContext { @text.parameter@; color: @ink.parameter@; }
+QPushButton#btnControllerFold { @text.action@; background: transparent; border: 1px solid transparent; color: @ink.button@; }
+QPushButton#btnControllerFold:hover, QPushButton#btnControllerFold:focus { background: #1a405a; border-color: #4c829c; }
+
+/* The command catalogue draws its three title bands in TechGroupPanel. */
+QGroupBox#combinedGroup { margin: 0; padding: 0; border: none; }
+#combinedGroup QLabel[commandParameterLead="true"], #combinedGroup QLabel#labelDeploymentAngle,
+#combinedGroup QLabel#labelDeploymentDirection { padding: 0; }
+#commandsPanel #combinedGroup QPushButton[combinationSend="true"] { @text.action@; padding: 0 2px; }
+#commandsPanel QPushButton, #commandsPanel QPushButton:disabled { @text.action@; color: @ink.button@; }
+#commandsPanel QLabel { @text.parameter@; color: @ink.parameter@; }
+#commandsPanel QLabel[fontRole="unit"] { @text.unit@; color: @ink.unit@; }
+#commandsPanel #combinedGroup QLabel[commandSection="true"], #commandsPanel QLabel#controllerTitle,
+#taskGroup, #powerGroup, #controllerSelectorGroup, #pidOutputsGroup { @text.section@; color: @ink.title@; }
+#combinedGroup QComboBox { padding-left: 3px; }
+#combinedGroup QComboBox::drop-down { width: 13px; }
+#commandScroll, #commandContents, #trendScroll, #trendContents { background: transparent; border: none; }
+#commandScroll QScrollBar:vertical, #trendScroll QScrollBar:vertical { width: 9px; }
+
+#pidOutputsGroup QLabel[pidCaption="true"] { @text.parameter@; color: @ink.parameter@; }
+#pidOutputsGroup QLabel[fontRole="number"] { @text.live@; color: @ink.data@; }
+#pidOutputsGroup QLabel[fontRole="unit"] { @text.unit@; color: @ink.unit@; }
+#pidOutputsGroup QLabel[missingReading="true"] { color: @ink.placeholder@; }
+#second #footerBar { min-height: 41px; }
+TrendClock { min-height: @slot.clock_height@; }
+#controllerSelectorGroup #btnControllerPanel { min-height: @slot.selector_button@; }
+#controllerSelectorGroup #labelControllerFunction { min-width: @slot.function_caption@; }
+#exchangeLog, #second QLabel#lblRecentAction, #second QLabel#lblOperationStatus,
+#second QLabel#lblTransmissionStatus { @text.log@; color: @ink.parameter@; }
+
+/* 第一屏。Qt 自绘读数沿用同一套色值，三维区透出全局粒子球。 */
+#first #pageTitle { font-size: 25px; color: @ink.button@; }
+#first QGroupBox { font-size: 18px; font-weight: 600; }
+#first #headerModePanel { background: #00213a; border: 1px solid #125071; border-radius: 6px; }
+#first #headerModePanel[modePhase="waiting"] #headerMode { color: #9fefff; }
+#first #lblSystemTime { color: @ink.button@; font-size: 14px; min-width: 0; }
+#first QFrame#safetyStrip {
+    background: rgba(1, 17, 33, 213); border: 1px solid #286384; border-radius: 5px;
+}
+#first #safetyStripTitle {
+    color: @ink.safety@; font-size: 24px; font-weight: 700;
+    min-width: 117px; padding: 0 6px; background: #17232b;
+    border: 1px solid #806e47; border-left: 4px solid @ink.safety@; border-radius: 3px;
+}
+#first #vehiclePanel QLabel[displayRole="quiet"], #first #navigationPanel QLabel[navigationCaption="true"] {
+    color: @ink.parameter@; font-size: 14px; font-weight: 500;
+}
+#first #vehiclePanel TelemetryReadout[displayRole="value"], #first #navigationPanel TelemetryReadout[displayRole="value"] {
+    font-family: "$number_bold$", "$cn$"; font-size: 17px; font-weight: 700;
+    background: rgba(0,24,45,165); border: 1px solid #13405c; padding: 1px 3px; color: @ink.data@;
+}
+#first #vehiclePanel TelemetryReadout[displayRole="value"] { min-height: 26px; }
+#first #navigationPanel TelemetryReadout[displayRole="value"] { min-height: 20px; }
+#first #vehiclePanel TelemetryReadout[missingReading="true"], #first #navigationPanel TelemetryReadout[missingReading="true"] {
+    color: #cfdeec; border-color: #103049;
+}
+#first #attitudeHeading { font-size: 14px; color: @ink.parameter@; }
+#first #lblPropulsorTemp { color: @ink.data@; border-color: #0e344c; font-weight: 600; }
+#first #overviewMessages { background: transparent; color: @ink.parameter@; font-size: 14px; font-weight: 500; }
+#first #controlBatteryPercent, #first #powerBatteryPercent {
+    font-family: "$number_bold$"; font-size: 23px; font-weight: 700; min-width: 4ex; color: @ink.axis@;
+}
+#first #batteryPanel QLabel[displayRole="quiet"] { font-size: 14px; color: @ink.data@; }
+#first #systemStatusPanel QLabel { color: @ink.parameter@; font-size: 14px; }
+#first #systemStatusPanel SystemStatusValue { font-size: 17px; font-weight: 600; }
+#first #systemStatusPanel QLabel[systemSeverity="normal"] { color: @ink.normal@; }
+#first #systemStatusPanel QLabel[systemSeverity="warning"], #first #systemStatusPanel QLabel[systemSeverity="pending"] { color: @ink.attention@; }
+#first #systemStatusPanel QLabel[systemSeverity="unknown"] { color: @ink.axis@; }
+#first #systemStatusPanel QLabel[systemSeverity="fault"] { color: @ink.fault@; }
+#first #exchangeLog QHeaderView::section {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #052e4b,stop:1 #001b31);
+    border-right: 1px solid #13425c; border-bottom: 1px solid #145277; color: @ink.button@;
+}
+
+/* Each caption shares one blue outline with its readout, including while waiting for telemetry. */
+#first #safetyStrip QLabel[displayRole="quiet"] {
+    background: #09283e; min-height: @data@; border: 1px solid #337795; border-bottom: 0;
+    border-top-left-radius: 4px; border-top-right-radius: 4px; padding: 1px 2px;
+}
+#first #safetyStrip TelemetryReadout[displayRole="value"], #first #safetyStrip TelemetryReadout[missingReading="true"] {
+    background: #031a2c; border: 1px solid #337795; border-top-color: #1c475f;
+    border-radius: 0; border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; min-height: 24px;
+}

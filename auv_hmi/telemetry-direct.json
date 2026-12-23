@@ -1,0 +1,29 @@
+{
+  "rx": {
+    "speed":            { "scale": 1, "unit": "m/s" },
+    "depth":            { "scale": 1, "unit": "m" },
+    "heading":          { "scale": 1, "unit": "°" },
+    "pitch":            { "scale": 1, "unit": "°" },
+    "roll":             { "scale": 1, "unit": "°" },
+    "angular_x":        { "scale": 1, "unit": "rad/s" },
+    "angular_y":        { "scale": 1, "unit": "rad/s" },
+    "angular_z":        { "scale": 1, "unit": "rad/s" },
+    "rpm_front":        { "scale": 1, "unit": "r/min" },
+    "rpm_rear":         { "scale": 1, "unit": "r/min" },
+    "volume_forward":   { "scale": 1, "unit": "mL" },
+    "volume_aft":       { "scale": 1, "unit": "mL" },
+    "actual_level":     { "scale": 1, "unit": "mm" },
+    "forward_current":  { "scale": 1, "unit": "A" },
+    "forward_power":    { "scale": 1, "unit": "W" },
+    "aft_current":      { "scale": 1, "unit": "A" },
+    "aft_power":        { "scale": 1, "unit": "W" },
+    "control_capacity": { "scale": 1, "unit": "%" },
+    "control_amps":     { "scale": 1, "unit": "A" },
+    "control_temp":     { "scale": 1, "unit": "°C" },
+    "control_power":    { "scale": 1, "unit": "W" },
+    "power_capacity":   { "scale": 1, "unit": "%" },
+    "power_amps":       { "scale": 1, "unit": "A" },
+    "power_temp":       { "scale": 1, "unit": "°C" },
+    "power_power":      { "scale": 1, "unit": "W" }
+  }
+}

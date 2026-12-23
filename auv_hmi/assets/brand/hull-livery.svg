@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 472" width="2400" height="472">
+  <!-- Bow at left. Top edge is the deck centreline, bottom edge the keel. -->
+  <defs>
+    <linearGradient id="pearl" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#e0e8e6"/><stop offset=".48" stop-color="#edf1e9"/><stop offset="1" stop-color="#a6bbc2"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#182f3b"/><stop offset=".48" stop-color="#203e4b"/><stop offset="1" stop-color="#405963"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#pearl)" d="M0 0h2400v472H0z"/>
+  <!-- The forward shoulder and the long, rising back of the shark. -->
+  <path fill="url(#ink)" d="M0 146C208 138 365 166 546 211C431 202 331 212 271 220C471 217 618 289 844 304C1138 325 1528 302 1757 242C1916 202 2046 142 2115 85C2092 124 2070 151 2052 167C2171 121 2282 69 2400 52V472H0Z"/>
+  <!-- A pointed eye and a broken wake picked up by the stern chevron. -->
+  <path fill="#4bc5c4" d="M106 170Q217 161 340 182Q236 177 175 190Z"/>
+  <path fill="#7dd8d2" d="M305 229C468 232 644 301 902 317C682 310 489 259 380 245Z"/>
+  <path fill="#38beba" d="M1147 324C1450 317 1679 286 1884 206Q2018 153 2115 85C2042 158 1952 202 1870 235C1639 312 1390 325 1147 324Z"/>
+  <path fill="#c6d9d6" d="M1948 221C2077 177 2221 86 2380 77C2247 101 2115 177 1948 221Z"/>
+  <!-- Three curved gill cuts, each tapering independently like the source emblem. -->
+  <g fill="#172e39">
+    <path d="M550 238C554 200 598 132 679 89C635 127 609 175 605 207Z"/>
+    <path d="M637 255C642 216 686 150 763 112C719 154 696 197 691 224Z"/>
+    <path d="M723 271C731 232 772 176 840 145C800 180 777 220 775 244Z"/>
+  </g>
+  <!-- A second, quieter plane breaks up the belly, including at a low viewing angle. -->
+  <path fill="#385460" d="M0 369C433 340 837 393 1210 383C1675 371 2116 262 2400 155V472H0Z"/>
+  <path fill="#45606a" d="M765 450C1285 434 1725 416 2179 306C1782 426 1399 455 1078 472H765Z"/>
+</svg>

@@ -1,0 +1,1288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ThirdWindow</class>
+ <widget class="QMainWindow" name="third">
+  <property name="windowTitle">
+   <string>惊鲨 · 地图与任务</string>
+  </property>
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1600</width>
+    <height>930</height>
+   </rect>
+  </property>
+  <widget class="ConsoleCanvas" name="centralWidget">
+   <layout class="QVBoxLayout" name="pageLayout" stretch="0,1,0">
+    <property name="leftMargin">
+     <number>9</number>
+    </property>
+    <property name="topMargin">
+     <number>9</number>
+    </property>
+    <property name="rightMargin">
+     <number>9</number>
+    </property>
+    <property name="bottomMargin">
+     <number>9</number>
+    </property>
+    <property name="spacing">
+     <number>8</number>
+    </property>
+    <item>
+     <widget class="ConsoleBar" name="headerBar">
+      <layout class="QHBoxLayout" name="headerBarLayout">
+       <property name="leftMargin">
+        <number>70</number>
+       </property>
+       <property name="topMargin">
+        <number>10</number>
+       </property>
+       <property name="rightMargin">
+        <number>16</number>
+       </property>
+       <property name="bottomMargin">
+        <number>10</number>
+       </property>
+       <property name="spacing">
+        <number>8</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="pageTitle">
+         <property name="text">
+          <string>惊鲨 · 多模态航行器上位机监控系统</string>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="headerMode">
+         <property name="text">
+          <string>地图与任务</string>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="headerSpace">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>5</width>
+           <height>5</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="headerLinkBadges">
+         <property name="spacing"><number>6</number></property>
+         <item alignment="Qt::AlignVCenter">
+          <widget class="QLabel" name="lblHeaderSatelliteLink">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="text">
+            <string>卫星通信 未连接</string>
+           </property>
+           <property name="linkBadge" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item alignment="Qt::AlignVCenter">
+          <widget class="QLabel" name="lblHeaderLoraLink">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="text">
+            <string>LoRa 通信 未连接</string>
+           </property>
+           <property name="linkBadge" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item alignment="Qt::AlignVCenter">
+          <widget class="QLabel" name="lblHeaderFiberLink">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="text">
+            <string>光纤通信 未连接</string>
+           </property>
+           <property name="linkBadge" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblSystemTime">
+         <property name="text">
+          <string>-</string>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="missionColumns" stretch="51,49">
+      <item>
+       <layout class="QVBoxLayout" name="mapColumn" stretch="58,42">
+        <item>
+         <widget class="ConsolePanel" name="mapPanel">
+          <property name="title">
+           <string>GPS 地图监控</string>
+          </property>
+          <layout class="QVBoxLayout" name="mapPanelLayout" stretch="0,1">
+           <item>
+            <layout class="QHBoxLayout" name="mapControls" stretch="3,0,1,0,0,0">
+             <item>
+              <widget class="QLineEdit" name="editMapSearch">
+               <property name="placeholderText"><string>搜索地名，如青岛栈桥</string></property>
+               <property name="accessibleName"><string>搜索地名</string></property>
+               <property name="clearButtonEnabled"><bool>true</bool></property>
+               <property name="maxLength"><number>100</number></property>
+               <property name="minimumSize"><size><width>100</width><height>29</height></size></property>
+               <property name="maximumSize"><size><width>360</width><height>16777215</height></size></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnPlaceSearch">
+               <property name="text"><string>搜索</string></property>
+               <property name="minimumSize"><size><width>54</width><height>29</height></size></property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="mapControlSpace">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>5</width>
+                 <height>5</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnZoomIn">
+               <property name="text">
+                <string>＋</string>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>29</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>64</width>
+                 <height>16777215</height>
+                </size>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnZoomOut">
+               <property name="text">
+                <string>－</string>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>29</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>64</width>
+                 <height>16777215</height>
+                </size>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnResetMap">
+               <property name="text">
+                <string>复位</string>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>29</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>64</width>
+                 <height>16777215</height>
+                </size>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="RouteMap" name="routeMap"/>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="ConsolePanel" name="cameraPanel">
+          <property name="title">
+           <string>艇载摄像头画面</string>
+          </property>
+          <layout class="QVBoxLayout" name="cameraPanelLayout">
+           <item>
+            <widget class="CameraViewport" name="cameraViewport"/>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="ConsolePanel" name="missionPanel">
+        <property name="title">
+         <string>航线装订与编辑</string>
+        </property>
+        <layout class="QVBoxLayout" name="missionPanelLayout">
+         <item>
+          <layout class="QHBoxLayout" name="missionActions" stretch="1,1,1,1,1">
+           <item>
+            <widget class="QPushButton" name="btnAppend">
+             <property name="text">
+              <string>航点装订</string>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>32</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnApply">
+             <property name="text">
+              <string>航点修改</string>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>32</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnInsert">
+             <property name="text">
+              <string>航点插入</string>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>32</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnDelete">
+             <property name="text">
+              <string>删除航点</string>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>32</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnSend">
+             <property name="text">
+              <string>下发任务</string>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>32</height>
+              </size>
+             </property>
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="missionLists" stretch="25,75">
+           <item>
+            <widget class="ConsolePanel" name="routePanel">
+             <property name="title">
+              <string>航线列表</string>
+             </property>
+             <layout class="QVBoxLayout" name="routePanelLayout">
+              <item>
+               <widget class="QListWidget" name="routesList"/>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnNewRoute">
+                <property name="text">
+                 <string>＋ 新建航线</string>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>28</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="ConsolePanel" name="waypointPanel">
+             <property name="title">
+              <string>航点列表</string>
+             </property>
+             <layout class="QVBoxLayout" name="waypointPanelLayout">
+              <item>
+               <widget class="QTableWidget" name="waypointsTable">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>132</height>
+                 </size>
+                </property>
+                <property name="selectionBehavior">
+                 <enum>QAbstractItemView::SelectRows</enum>
+                </property>
+                <property name="selectionMode">
+                 <enum>QAbstractItemView::SingleSelection</enum>
+                </property>
+                <property name="editTriggers">
+                 <set>QAbstractItemView::NoEditTriggers</set>
+                </property>
+                <property name="alternatingRowColors">
+                 <bool>true</bool>
+                </property>
+                <property name="horizontalScrollBarPolicy">
+                 <enum>Qt::ScrollBarAsNeeded</enum>
+                </property>
+                <property name="showGrid">
+                 <bool>false</bool>
+                </property>
+                <attribute name="verticalHeaderVisible">
+                 <bool>false</bool>
+                </attribute>
+                <column>
+                 <property name="text">
+                  <string>编号</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text"><string>下一号</string></property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>类型</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>经度</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>纬度</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>深度</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>速度</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>航向</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>模态</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text"><string>坐标系</string></property>
+                </column>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="ConsolePanel" name="waypointFields">
+           <property name="title">
+            <string>航点参数编辑</string>
+           </property>
+           <layout class="QGridLayout" name="waypointFieldsLayout" columnstretch="0,1,0,0,1,0">
+            <item row="6" column="0">
+             <widget class="QLabel" name="captionCoordinateSystem">
+              <property name="text"><string>坐标系</string></property>
+             </widget>
+            </item>
+            <item row="6" column="1">
+             <widget class="QComboBox" name="comboCoordinateSystem">
+              <property name="toolTip"><string>手输或离线拾点使用 WGS84，高德拾点使用 GCJ-02。更改此项只会改变坐标标记。</string></property>
+              <item><property name="text"><string>WGS84</string></property></item>
+              <item><property name="text"><string>GCJ-02</string></property></item>
+             </widget>
+            </item>
+            <item row="0" column="0">
+             <widget class="QLabel" name="captionRouteName">
+              <property name="text">
+               <string>航线号</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QLabel" name="lblRouteName">
+              <property name="text">
+               <string>-</string>
+              </property>
+              <property name="displayRole" stdset="0">
+               <string>value</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="captionWaypointNumber">
+              <property name="text">
+               <string>航点号</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QLineEdit" name="editWaypointNumber">
+              <property name="placeholderText"><string>-</string></property>
+             </widget>
+            </item>
+            <item row="2" column="0">
+             <widget class="QLabel" name="captionNextWaypoint">
+              <property name="text">
+               <string>下一航点号</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="1">
+             <widget class="QLineEdit" name="editNextWaypoint">
+              <property name="placeholderText"><string>-</string></property>
+             </widget>
+            </item>
+            <item row="3" column="0">
+             <widget class="QLabel" name="captionWaypointType">
+              <property name="text">
+               <string>航点类型</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="1">
+             <widget class="QComboBox" name="comboWaypointType"/>
+            </item>
+            <item row="4" column="0">
+             <widget class="QLabel" name="captionHoldingRadius">
+              <property name="text">
+               <string>待机半径</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="4" column="1">
+             <widget class="QLineEdit" name="editHoldingRadius">
+              <property name="placeholderText">
+               <string>-</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>54</width>
+                <height>25</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item row="4" column="2">
+             <widget class="QLabel" name="unitHoldingRadius">
+              <property name="text">
+               <string>m</string>
+              </property>
+              <property name="displayRole" stdset="0">
+               <string>quiet</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="5" column="0">
+             <widget class="QLabel" name="captionHeading">
+              <property name="text">
+               <string>航点航向</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="5" column="1">
+             <widget class="QLineEdit" name="editHeading">
+              <property name="placeholderText">
+               <string>-</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>54</width>
+                <height>25</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item row="5" column="2">
+             <widget class="QLabel" name="unitHeading">
+              <property name="text">
+               <string>°</string>
+              </property>
+              <property name="displayRole" stdset="0">
+               <string>quiet</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="3">
+             <widget class="QLabel" name="captionLongitude">
+              <property name="text">
+               <string>航点经度 *</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="4">
+             <widget class="QLineEdit" name="editLongitude">
+              <property name="placeholderText">
+               <string>-</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>54</width>
+                <height>25</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="5">
+             <widget class="QLabel" name="unitLongitude">
+              <property name="text">
+               <string>°</string>
+              </property>
+              <property name="displayRole" stdset="0">
+               <string>quiet</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="3">
+             <widget class="QLabel" name="captionLatitude">
+              <property name="text">
+               <string>航点纬度 *</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="4">
+             <widget class="QLineEdit" name="editLatitude">
+              <property name="placeholderText">
+               <string>-</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>54</width>
+                <height>25</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="5">
+             <widget class="QLabel" name="unitLatitude">
+              <property name="text">
+               <string>°</string>
+              </property>
+              <property name="displayRole" stdset="0">
+               <string>quiet</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="3">
+             <widget class="QLabel" name="captionDepth">
+              <property name="text">
+               <string>航点深度</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="4">
+             <widget class="QLineEdit" name="editDepth">
+              <property name="placeholderText">
+               <string>-</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>54</width>
+                <height>25</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="5">
+             <widget class="QLabel" name="unitDepth">
+              <property name="text">
+               <string>m</string>
+              </property>
+              <property name="displayRole" stdset="0">
+               <string>quiet</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="3">
+             <widget class="QLabel" name="captionSpeed">
+              <property name="text">
+               <string>航点速度</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="4">
+             <widget class="QLineEdit" name="editSpeed">
+              <property name="placeholderText">
+               <string>-</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>54</width>
+                <height>25</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="5">
+             <widget class="QLabel" name="unitSpeed">
+              <property name="text">
+               <string>m/s</string>
+              </property>
+              <property name="displayRole" stdset="0">
+               <string>quiet</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="4" column="3">
+             <widget class="QLabel" name="captionHold">
+              <property name="text">
+               <string>待机时间</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="4" column="4">
+             <widget class="QLineEdit" name="editHold">
+              <property name="placeholderText">
+               <string>-</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>54</width>
+                <height>25</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item row="4" column="5">
+             <widget class="QLabel" name="unitHold">
+              <property name="text">
+               <string>s</string>
+              </property>
+              <property name="displayRole" stdset="0">
+               <string>quiet</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="5" column="3">
+             <widget class="QLabel" name="captionWaypointMode">
+              <property name="text">
+               <string>航行模态</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item row="5" column="4">
+             <widget class="QComboBox" name="comboWaypointMode"/>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="missionAdditional" stretch="1,1">
+           <item>
+            <widget class="ConsolePanel" name="typePanel">
+             <property name="title">
+              <string>航点类型参数</string>
+             </property>
+             <layout class="QGridLayout" name="typePanelLayout" columnstretch="0,1,0">
+              <item row="0" column="0">
+               <widget class="QLabel" name="captionEntryDepth">
+                <property name="text">
+                 <string>入水深度</string>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="editEntryDepth">
+                <property name="placeholderText">
+                 <string>-</string>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>54</width>
+                  <height>25</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="2">
+               <widget class="QLabel" name="unitEntryDepth">
+                <property name="text">
+                 <string>m</string>
+                </property>
+                <property name="displayRole" stdset="0">
+                 <string>quiet</string>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="captionAccelerationDistance">
+                <property name="text">
+                 <string>加速距离</string>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QLineEdit" name="editAccelerationDistance">
+                <property name="placeholderText">
+                 <string>-</string>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>54</width>
+                  <height>25</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="2">
+               <widget class="QLabel" name="unitAccelerationDistance">
+                <property name="text">
+                 <string>m</string>
+                </property>
+                <property name="displayRole" stdset="0">
+                 <string>quiet</string>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="captionAccelerationSpeed">
+                <property name="text">
+                 <string>加速速度</string>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QLineEdit" name="editAccelerationSpeed">
+                <property name="placeholderText">
+                 <string>-</string>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>54</width>
+                  <height>25</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="2">
+               <widget class="QLabel" name="unitAccelerationSpeed">
+                <property name="text">
+                 <string>m/s</string>
+                </property>
+                <property name="displayRole" stdset="0">
+                 <string>quiet</string>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="ConsolePanel" name="radiusPanel">
+             <property name="title">
+              <string>航点半径配置</string>
+             </property>
+             <layout class="QGridLayout" name="radiusPanelLayout" columnstretch="0,1,0">
+              <item row="0" column="0">
+               <widget class="QLabel" name="captionArrivalRadius">
+                <property name="text">
+                 <string>到达半径</string>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="editArrivalRadius">
+                <property name="placeholderText">
+                 <string>-</string>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>54</width>
+                  <height>25</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="2">
+               <widget class="QLabel" name="unitArrivalRadius">
+                <property name="text">
+                 <string>m</string>
+                </property>
+                <property name="displayRole" stdset="0">
+                 <string>quiet</string>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="captionTaskRadius">
+                <property name="text">
+                 <string>作业半径</string>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QLineEdit" name="editTaskRadius">
+                <property name="toolTip">
+                 <string>填 0 并装订后隐藏该航点的黄色到达半径圈。留空时按到达半径显示。</string>
+                </property>
+                <property name="placeholderText">
+                 <string>-</string>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>54</width>
+                  <height>25</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="2">
+               <widget class="QLabel" name="unitTaskRadius">
+                <property name="text">
+                 <string>m</string>
+                </property>
+                <property name="displayRole" stdset="0">
+                 <string>quiet</string>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="captionSafetyRadius">
+                <property name="text">
+                 <string>安全半径</string>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QLineEdit" name="editSafetyRadius">
+                <property name="placeholderText">
+                 <string>-</string>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>54</width>
+                  <height>25</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="2">
+               <widget class="QLabel" name="unitSafetyRadius">
+                <property name="text">
+                 <string>m</string>
+                </property>
+                <property name="displayRole" stdset="0">
+                 <string>quiet</string>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="missionBottomActions" stretch="1,1,1">
+           <item>
+            <widget class="QPushButton" name="btnAppendBottom">
+             <property name="text">
+              <string>装订</string>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>34</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnQuery">
+             <property name="text">
+              <string>查询</string>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>34</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnClear">
+             <property name="text">
+              <string>清空编辑</string>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>34</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="ConsoleBar" name="footerBar">
+      <layout class="QHBoxLayout" name="footerBarLayout">
+       <property name="leftMargin">
+        <number>46</number>
+       </property>
+       <property name="topMargin">
+        <number>8</number>
+       </property>
+       <property name="rightMargin">
+        <number>15</number>
+       </property>
+       <property name="bottomMargin">
+        <number>8</number>
+       </property>
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblMissionMessage">
+         <property name="text">
+          <string>本地航线编辑　·　点击地图可填写经纬度</string>
+         </property>
+         <property name="displayRole" stdset="0">
+          <string>quiet</string>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="missionFooterSpace">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>5</width>
+           <height>5</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ConsoleCanvas</class>
+   <extends>QWidget</extends>
+   <header>hmi.ui.components.console_chrome</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ConsoleBar</class>
+   <extends>QFrame</extends>
+   <header>hmi.ui.components.console_chrome</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ConsolePanel</class>
+   <extends>QGroupBox</extends>
+   <header>hmi.ui.components.console_chrome</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>RouteMap</class>
+   <extends>QWidget</extends>
+   <header>hmi.ui.components.mission_views</header>
+  </customwidget>
+  <customwidget>
+   <class>CameraViewport</class>
+   <extends>QWidget</extends>
+   <header>hmi.ui.components.mission_views</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
