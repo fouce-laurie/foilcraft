@@ -1,0 +1,417 @@
+[
+  {
+    "fold_deg": 20.0,
+    "fold_rates_rad_s": [
+      0.05,
+      0.05
+    ],
+    "fold_accelerations_rad_s2": [
+      4.0,
+      4.0
+    ],
+    "state": [
+      0.0,
+      0.0,
+      -0.08,
+      0.005,
+      0.015,
+      0.1,
+      4.0,
+      0.05,
+      0.0,
+      0.01,
+      0.02,
+      0.03,
+      0.0,
+      0.21825664889621121
+    ],
+    "command": {
+      "fold_front_deg": 20.0,
+      "fold_rear_deg": 20.0,
+      "folding_prop_rpm": 2200.0,
+      "rudder_deg": 0.0,
+      "foil_incidence_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed_prop_rpm": 2200.0,
+      "glide_deploy": 0.0,
+      "glide_rudder_deg": 0.0,
+      "piston_front_m": 0.0,
+      "piston_rear_m": 0.0,
+      "main_flap_deg": [
+        -8.0,
+        -7.0,
+        -4.0,
+        -3.0
+      ],
+      "side_wing_rotation_deg": [
+        0.0,
+        0.0
+      ],
+      "pump_front": 0.0,
+      "pump_rear": 0.0,
+      "pump_front_enable": 1.0,
+      "pump_rear_enable": 1.0,
+      "mode": "surface"
+    },
+    "original_body_acceleration": [
+      0.9584235773091346,
+      -0.1088797684684938,
+      0.9750844205246733,
+      -0.12438085722654456,
+      -0.3587540980088905,
+      -0.033534130177047886
+    ],
+    "without_acceleration_difference": [
+      0.03298505854825695,
+      -8.118505867571457e-15,
+      0.28111286186949924,
+      -7.946421298754558e-14,
+      0.157811874992924,
+      -3.2404634531246757e-15
+    ],
+    "with_acceleration_difference": [
+      0.0,
+      -2.7755575615628914e-17,
+      -1.1102230246251565e-16,
+      1.2073675392798577e-15,
+      5.551115123125783e-17,
+      -9.020562075079397e-17
+    ]
+  },
+  {
+    "fold_deg": 20.0,
+    "fold_rates_rad_s": [
+      0.05,
+      0.05
+    ],
+    "fold_accelerations_rad_s2": [
+      -4.0,
+      -4.0
+    ],
+    "state": [
+      0.0,
+      0.0,
+      -0.08,
+      0.005,
+      0.015,
+      0.1,
+      4.0,
+      0.05,
+      0.0,
+      0.01,
+      0.02,
+      0.03,
+      0.0,
+      0.21825664889621121
+    ],
+    "command": {
+      "fold_front_deg": 20.0,
+      "fold_rear_deg": 20.0,
+      "folding_prop_rpm": 2200.0,
+      "rudder_deg": 0.0,
+      "foil_incidence_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed_prop_rpm": 2200.0,
+      "glide_deploy": 0.0,
+      "glide_rudder_deg": 0.0,
+      "piston_front_m": 0.0,
+      "piston_rear_m": 0.0,
+      "main_flap_deg": [
+        -8.0,
+        -7.0,
+        -4.0,
+        -3.0
+      ],
+      "side_wing_rotation_deg": [
+        0.0,
+        0.0
+      ],
+      "pump_front": 0.0,
+      "pump_rear": 0.0,
+      "pump_front_enable": 1.0,
+      "pump_rear_enable": 1.0,
+      "mode": "surface"
+    },
+    "original_body_acceleration": [
+      1.0243936943456668,
+      -0.10887976846884477,
+      1.5373101443120187,
+      -0.1243808572257072,
+      -0.04313034801870929,
+      -0.033534130177927494
+    ],
+    "without_acceleration_difference": [
+      -0.032985058488275265,
+      3.4285074779205615e-13,
+      -0.28111286191784624,
+      -9.168221737354543e-13,
+      -0.1578118749972572,
+      8.763684222756751e-13
+    ],
+    "with_acceleration_difference": [
+      2.220446049250313e-16,
+      -2.7755575615628914e-17,
+      2.220446049250313e-16,
+      1.2073675392798577e-15,
+      0.0,
+      -8.326672684688674e-17
+    ]
+  },
+  {
+    "fold_deg": 35.0,
+    "fold_rates_rad_s": [
+      0.05,
+      0.05
+    ],
+    "fold_accelerations_rad_s2": [
+      4.0,
+      4.0
+    ],
+    "state": [
+      0.0,
+      0.0,
+      -0.08,
+      0.005,
+      0.015,
+      0.1,
+      4.0,
+      0.05,
+      0.0,
+      0.01,
+      0.02,
+      0.03,
+      0.0,
+      0.21825664889621121
+    ],
+    "command": {
+      "fold_front_deg": 35.0,
+      "fold_rear_deg": 35.0,
+      "folding_prop_rpm": 2200.0,
+      "rudder_deg": 0.0,
+      "foil_incidence_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed_prop_rpm": 2200.0,
+      "glide_deploy": 0.0,
+      "glide_rudder_deg": 0.0,
+      "piston_front_m": 0.0,
+      "piston_rear_m": 0.0,
+      "main_flap_deg": [
+        -8.0,
+        -7.0,
+        -4.0,
+        -3.0
+      ],
+      "side_wing_rotation_deg": [
+        0.0,
+        0.0
+      ],
+      "pump_front": 0.0,
+      "pump_rear": 0.0,
+      "pump_front_enable": 1.0,
+      "pump_rear_enable": 1.0,
+      "mode": "surface"
+    },
+    "original_body_acceleration": [
+      0.6619374939200485,
+      -0.10846832325682737,
+      1.0938238267511302,
+      -0.09347784463311036,
+      -0.4815117689048751,
+      -0.03822982626697437
+    ],
+    "without_acceleration_difference": [
+      0.06411907110629167,
+      2.358391260059989e-13,
+      0.23606769973976727,
+      1.0426243202132923e-12,
+      0.1592597614132676,
+      -2.588901315547787e-14
+    ],
+    "with_acceleration_difference": [
+      1.1102230246251565e-16,
+      -1.3877787807814457e-17,
+      4.440892098500626e-16,
+      7.216449660063518e-16,
+      -1.1102230246251565e-16,
+      -6.938893903907228e-17
+    ]
+  },
+  {
+    "fold_deg": 35.0,
+    "fold_rates_rad_s": [
+      0.05,
+      0.05
+    ],
+    "fold_accelerations_rad_s2": [
+      -4.0,
+      -4.0
+    ],
+    "state": [
+      0.0,
+      0.0,
+      -0.08,
+      0.005,
+      0.015,
+      0.1,
+      4.0,
+      0.05,
+      0.0,
+      0.01,
+      0.02,
+      0.03,
+      0.0,
+      0.21825664889621121
+    ],
+    "command": {
+      "fold_front_deg": 35.0,
+      "fold_rear_deg": 35.0,
+      "folding_prop_rpm": 2200.0,
+      "rudder_deg": 0.0,
+      "foil_incidence_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed_prop_rpm": 2200.0,
+      "glide_deploy": 0.0,
+      "glide_rudder_deg": 0.0,
+      "piston_front_m": 0.0,
+      "piston_rear_m": 0.0,
+      "main_flap_deg": [
+        -8.0,
+        -7.0,
+        -4.0,
+        -3.0
+      ],
+      "side_wing_rotation_deg": [
+        0.0,
+        0.0
+      ],
+      "pump_front": 0.0,
+      "pump_rear": 0.0,
+      "pump_front_enable": 1.0,
+      "pump_rear_enable": 1.0,
+      "mode": "surface"
+    },
+    "original_body_acceleration": [
+      0.790175636077332,
+      -0.10846832325645207,
+      1.565959226306109,
+      -0.09347784463301363,
+      -0.16299224605719898,
+      -0.03822982626668645
+    ],
+    "without_acceleration_difference": [
+      -0.0641190710509918,
+      -1.3945788968072748e-13,
+      -0.23606769981521158,
+      9.458961391928256e-13,
+      -0.15925976143440856,
+      -3.138045379103005e-13
+    ],
+    "with_acceleration_difference": [
+      0.0,
+      -1.3877787807814457e-17,
+      4.440892098500626e-16,
+      7.216449660063518e-16,
+      -2.220446049250313e-16,
+      -7.632783294297951e-17
+    ]
+  },
+  {
+    "fold_deg": 50.0,
+    "fold_rates_rad_s": [
+      0.0,
+      0.0
+    ],
+    "fold_accelerations_rad_s2": [
+      0.0,
+      0.0
+    ],
+    "state": [
+      0.0,
+      0.0,
+      -0.08,
+      0.005,
+      0.015,
+      0.1,
+      4.0,
+      0.05,
+      0.0,
+      0.01,
+      0.02,
+      0.03,
+      0.0,
+      0.21825664889621121
+    ],
+    "command": {
+      "fold_front_deg": 50.0,
+      "fold_rear_deg": 50.0,
+      "folding_prop_rpm": 2200.0,
+      "rudder_deg": 0.0,
+      "foil_incidence_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed_prop_rpm": 2200.0,
+      "glide_deploy": 0.0,
+      "glide_rudder_deg": 0.0,
+      "piston_front_m": 0.0,
+      "piston_rear_m": 0.0,
+      "main_flap_deg": [
+        -8.0,
+        -7.0,
+        -4.0,
+        -3.0
+      ],
+      "side_wing_rotation_deg": [
+        0.0,
+        0.0
+      ],
+      "pump_front": 0.0,
+      "pump_rear": 0.0,
+      "pump_front_enable": 1.0,
+      "pump_rear_enable": 1.0,
+      "mode": "surface"
+    },
+    "original_body_acceleration": [
+      0.16203594705328805,
+      -0.10964044573817383,
+      1.6691044242884634,
+      -0.07099178170075802,
+      -0.5463332197487726,
+      -0.04415493306713619
+    ],
+    "without_acceleration_difference": [
+      2.7755575615628914e-17,
+      -1.3877787807814457e-17,
+      4.440892098500626e-16,
+      5.273559366969494e-16,
+      -2.220446049250313e-16,
+      -8.326672684688674e-17
+    ],
+    "with_acceleration_difference": [
+      2.7755575615628914e-17,
+      -1.3877787807814457e-17,
+      4.440892098500626e-16,
+      5.273559366969494e-16,
+      -2.220446049250313e-16,
+      -8.326672684688674e-17
+    ]
+  }
+]

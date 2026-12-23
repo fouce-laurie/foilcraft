@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>onboard_bringup</name>
+  <version>0.1.0</version>
+  <description>Hardware-independent onboard stack and hardware deployment profiles.</description>
+  <maintainer email="foilcraft@example.invalid">Foilcraft team</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>ros2launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>device_io</exec_depend>
+  <exec_depend>navigation</exec_depend>
+  <exec_depend>mission</exec_depend>
+  <exec_depend>control</exec_depend>
+  <exec_depend>onboard_system</exec_depend>
+  <exec_depend>vehicle_interfaces</exec_depend>
+  <exec_depend>ground_station_web</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

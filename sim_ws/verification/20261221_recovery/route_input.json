@@ -1,0 +1,4 @@
+[
+  {"north_m": 700.0, "east_m": 0.0, "down_m": 1.0, "acceptance_radius_m": 8.0, "required_mode": "FOIL"},
+  {"north_m": 850.0, "east_m": 40.0, "down_m": 1.0, "acceptance_radius_m": 8.0, "required_mode": "FOIL"}
+]

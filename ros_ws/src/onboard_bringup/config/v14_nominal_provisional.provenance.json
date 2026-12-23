@@ -1,0 +1,20 @@
+{
+  "source": "packaged V14 parameter snapshot; V14 force/matrix equations",
+  "reference_state": "fully submerged 3 m, zero fold, default source water state",
+  "limitation": "Export V14-derived constants into the existing controller parameter format.\n\nThis is a nominal small-signal approximation, not a port of the V14 plant:\nV8 combines body angle of attack and control incidence in one polar, whereas\nV14 has a separate flap derivative. Match the command derivative at zero body\nangle; the passive angle-of-attack derivative cannot also be represented.\nThe simulation plant never loads this output.\n",
+  "derived": {
+    "front": {
+      "aspect_ratio": 1.8541713799999997,
+      "passive_lift_slope_per_rad": 2.4644509471335714,
+      "flap_effectiveness": 0.38975857986830675,
+      "command_lift_slope_per_rad": 0.9605409013098843
+    },
+    "rear": {
+      "aspect_ratio": 2.6488162571428564,
+      "passive_lift_slope_per_rad": 3.128930902036642,
+      "flap_effectiveness": 0.38975857986830675,
+      "command_lift_slope_per_rad": 1.2195276648838616
+    },
+    "midwing_common_polar_slope_per_rad": 6.0160568488736486
+  }
+}

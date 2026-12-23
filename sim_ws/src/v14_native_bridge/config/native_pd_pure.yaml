@@ -1,0 +1,78 @@
+# Controller profile only; the original V14 plant loads its own parameters.
+navigation_fusion:
+  ros__parameters:
+    origin_configured: true
+    origin_latitude_deg: 0.0
+    origin_longitude_deg: 0.0
+    origin_altitude_m: 0.0
+    publish_rate_hz: 50.0
+    max_dead_reckoning_sec: 600.0
+path_planner:
+  ros__parameters:
+    cruise_speed_mps: 1.5
+    lookahead_m: 28.0
+    slowdown_distance_m: 1.0
+    terminal_hold_speed_mps: 1.5
+    foil_cruise_speed_mps: 10.0
+    foil_min_speed_mps: 10.0
+    terminal_loiter_radius_m: 60.0
+safety_supervisor:
+  ros__parameters:
+    maximum_depth_m: 10.0
+motion_controller:
+  ros__parameters:
+    model_module: auv14
+    enable_control: true
+    enable_foil_control: true
+    foil_feedback_mode: cascade_pd
+    pd_disturbance_observer: false
+    surface_rate_deg_s: 90.0
+    dvl_current_enabled: true
+    speed_acceleration_gain: 0.5
+    speed_acceleration_limit: 0.6
+    depth_kp: 0.7
+    depth_kd: 1.6
+    yaw_kp: 0.8
+    yaw_kd: 3.0
+    publish_rate_hz: 50.0
+    sensor_timeout_sec: 1.0
+    command_timeout_sec: 3.0
+    full_submerged_neutral: false
+    rudder_enabled: true
+    drainage_enabled: true
+    takeoff_require_drain_before_acceleration: false
+    takeoff_drain_min_fold_deg: 30.0
+    takeoff_drain_min_speed_mps: 3.5
+    ballast_depth_rate_limit_mps: 0.15
+    auv_handoff_depth_m: 1.0
+    reentry_flying_speed_mps: 10.0
+    reentry_minimum_water_fraction: 0.99
+    reentry_prediction_lead_s: 0.08
+    ballast_volume_response_time_s: 4.0
+    ballast_volume_deadband_fraction: 0.01
+    ballast_valve_period_s: 5.0
+    foil_target_immersion_m: 0.2
+    takeoff_speed_target: 10.0
+    takeoff_staged_speed_target: 10.0
+    takeoff_post_takeoff_speed_target: 10.0
+    takeoff_stage1_exit_speed: 2.5
+    takeoff_progress_min_speed: 2.0
+    takeoff_deployment_speed_target: 4.0
+    takeoff_allocation_deploy_min: 0.0
+    takeoff_deployment_pitch_gate_deg: 2.5
+    takeoff_deployment_pitch_rate_gate_rad_s: 0.034906585
+    takeoff_rpm_acceleration: 4800.0
+    takeoff_rpm_deployment: 6000.0
+    takeoff_rpm_trim: 6000.0
+    takeoff_rpm_liftoff: 6000.0
+    takeoff_rpm_post_takeoff: 6200.0
+    takeoff_rpm_rate: 600.0
+    takeoff_rpm_speed_gain: 350.0
+    takeoff_fixed_tail_rpm_speed_gain: 300.0
+    takeoff_fixed_tail_rpm_stage1: 2500.0
+    takeoff_fixed_tail_rpm_stage2: 3500.0
+    takeoff_fixed_tail_rpm_stage3: 3500.0
+    takeoff_fixed_tail_rpm_stage4: 4000.0
+    takeoff_fixed_tail_rpm_stage5: 0.0
+    yaw_reference_rate_gain: 1.0
+    lower_prop_pair: false

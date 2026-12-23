@@ -1,0 +1,292 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scenario>
+  <solver>
+    <multithreading max_physics_threads="2" />
+  </solver>
+  <environment>
+    <ned latitude="40" longitude="3" />
+    <ocean>
+      <water density="1050" jerlov="0.25" />
+      <waves height="0" />
+    </ocean>
+    <atmosphere>
+      <sun azimuth="120" elevation="60" />
+    </atmosphere>
+  </environment>
+  <materials>
+    <material name="Vehicle" density="1050" restitution="0" />
+    <material name="Rock" density="3000" restitution="0" />
+    <friction_table>
+      <friction material1="Vehicle" material2="Rock" static="0.5" dynamic="0.3" />
+    </friction_table>
+  </materials>
+  <looks>
+    <look name="hull" rgb="1 1 1" roughness=".3" metalness=".12" reflectivity=".15" texture="textures/hull_paint.png" />
+    <look name="wing" rgb="1 1 1" roughness=".32" metalness=".18" reflectivity=".12" texture="textures/wing_paint.png" />
+    <look name="rod" rgb=".63 .69 .74" roughness=".26" metalness=".75" reflectivity=".2" />
+    <look name="prop" rgb="1 1 1" roughness=".28" metalness=".4" reflectivity=".18" texture="textures/propulsor_paint.png" />
+    <look name="sand" rgb=".56 .57 .5" roughness=".92" metalness="0" reflectivity="0" />
+    <look name="tail" rgb=".88 .12 .12" roughness=".4" metalness="0" reflectivity="0" />
+    <look name="piston" rgb=".92 .68 .12" roughness=".4" metalness=".2" reflectivity="0" />
+  </looks>
+  <static name="Seabed" type="plane">
+    <material name="Rock" />
+    <look name="sand" />
+    <world_transform xyz="0 0 30" rpy="0 0 0" />
+  </static>
+  <animated name="v14_hull" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="hull" />
+    <physical>
+      <mesh filename="meshes/hull.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/hull.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_front_port" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="wing" />
+    <physical>
+      <mesh filename="meshes/front_port.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/front_port.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_front_starboard" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="wing" />
+    <physical>
+      <mesh filename="meshes/front_starboard.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/front_starboard.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_front_primary" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="rod" />
+    <physical>
+      <mesh filename="meshes/front_primary.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/front_primary.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_front_secondary" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="rod" />
+    <physical>
+      <mesh filename="meshes/front_secondary.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/front_secondary.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_rear_port" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="wing" />
+    <physical>
+      <mesh filename="meshes/rear_port.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/rear_port.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_rear_starboard" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="wing" />
+    <physical>
+      <mesh filename="meshes/rear_starboard.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/rear_starboard.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_rear_primary" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="rod" />
+    <physical>
+      <mesh filename="meshes/rear_primary.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/rear_primary.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_rear_secondary" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="rod" />
+    <physical>
+      <mesh filename="meshes/rear_secondary.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/rear_secondary.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_mid_port" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="wing" />
+    <physical>
+      <mesh filename="meshes/mid_port.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/mid_port.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_mid_starboard" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="wing" />
+    <physical>
+      <mesh filename="meshes/mid_starboard.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/mid_starboard.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_folding_prop" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="prop" />
+    <physical>
+      <mesh filename="meshes/folding_prop.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/folding_prop.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_fixed_prop" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="prop" />
+    <physical>
+      <mesh filename="meshes/fixed_prop.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/fixed_prop.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_rudder" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="wing" />
+    <physical>
+      <mesh filename="meshes/rudder.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/rudder.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_piston_front" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="piston" />
+    <physical>
+      <mesh filename="meshes/piston_front.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/piston_front.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_piston_rear" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="piston" />
+    <physical>
+      <mesh filename="meshes/piston_rear.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/piston_rear.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+  <animated name="v14_glide_tail" type="model" collisions="false">
+    <material name="Vehicle" />
+    <look name="tail" />
+    <physical>
+      <mesh filename="meshes/glide_tail.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </physical>
+    <trajectory type="manual">
+      <keypoint time="0" xyz="0 0 0" rpy="0 0 0" />
+    </trajectory>
+    <visual>
+      <mesh filename="meshes_display/glide_tail.obj" scale="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </animated>
+</scenario>

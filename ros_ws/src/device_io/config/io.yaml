@@ -1,0 +1,175 @@
+# Single IO configuration. MCU section names identify config/topics, not ROS nodes.
+# Endpoints below are loopback placeholders, NOT boat addresses.
+# Configure converters in transparent UDP or TCP-server mode; UART baud belongs to the converter/MCU.
+# See README.md before confirming the MCU wire contract or enabling TX.
+ins_gateway:
+  protocol_confirmed: false
+  installation_confirmed: false   # Read back URFR; verify axes on the mounted device.
+  heading_reference_confirmed: false # Six-axis yaw is relative; nine-axis needs magnetic declination.
+  coord: 0                       # Match LOG USRCONFIG readback: 0 RFU/ENU; 4 FLU/ROS.
+  yaw_offset_ned_deg: 0.0         # Clockwise rotation from device world reference to true north.
+  rx_timeout_sec: 0.2
+  upstream_age_bound_sec: 0.0     # Bound device/converter buffering; 0 blocks navigation output.
+  transport:
+    enabled: false
+    mode: udp                    # Transparent serial converter, UDP or TCP server.
+    bind_host: 0.0.0.0
+    bind_port: 19003
+    peer_host: 127.0.0.1
+    peer_port: 19103
+    reconnect_sec: 1.0
+    connect_timeout_sec: 2.0
+
+mcu_a_gateway:
+  protocol_confirmed: false
+  tx_enabled: false
+  rx_timeout_sec: 0.2
+  command_timeout_sec: 0.25
+  transport:
+    enabled: false
+    mode: udp                 # udp or tcp_client; converter TCP server in the latter case
+    bind_host: 0.0.0.0
+    bind_port: 19001          # NX UDP listen port, or 0 for TCP ephemeral port
+    peer_host: 127.0.0.1
+    peer_port: 19101
+    reconnect_sec: 1.0
+    connect_timeout_sec: 2.0
+  # MUST be measured for the actual installation. Empty limits block all finite targets.
+  command_limits: {}
+  depth:
+    calibrated: false
+    scale: 1.0
+    offset_m: 0.0
+    variance_m2: 0.01
+    upstream_age_bound_sec: 0.0 # MCU must guarantee sensor age; no timestamp on current wire
+  # Hardware drawing is authoritative: INS/main ESC/LoRa have independent converters;
+  # satellite is Ethernet. These links are NOT downstream of MCU_A.
+  # Independent ESC and unified ground settings are top-level entries below.
+  # MCU routes only the fields in the four-body protocol (including front/rear levels,
+  # fold encoder angles, buoyancy displacement and four wave-height measurements).
+  # Any unlisted device/data uses an independent converter; do not extend MCU content.
+
+mcu_b_gateway:
+  protocol_confirmed: false
+  tx_enabled: false
+  rx_timeout_sec: 1.0
+  command_timeout_sec: 0.25
+  allow_clear_stop: false
+  allow_release: false
+  allow_jetson_power: false
+  transport:
+    enabled: false
+    mode: udp
+    bind_host: 0.0.0.0
+    bind_port: 19002
+    peer_host: 127.0.0.1
+    peer_port: 19102
+    reconnect_sec: 1.0
+    connect_timeout_sec: 2.0
+
+# Independent sensors, each with its own serial-server connection.
+# Hosted alongside MCU/ESC objects inside device_io/io_gateway.
+# Only devices/data absent from the MCU protocol belong here. Defaults remain disabled.
+direct_sensors: []
+# Example: place under direct_sensors and set the real sensor endpoint.
+# - id: extra_level
+#   enabled: true
+#   kind: level_modbus      # depth_ascii / ultrasound_uart / level_cr6061 /
+#                          # displacement_modbus / ultrasound_modbus / level_modbus
+#   protocol_confirmed: true
+#   tx_enabled: false      # depth config writes only; Modbus polling is read-only
+#   address: 1
+#   # Register/count are fixed by kind. ultrasound_modbus uses realtime 0x0101;
+#   # ultrasound_modbus_processed uses filtered 0x0100.
+#   unit: mm               # liquid level may be cm; UART ultrasound requires mm
+#   read_command: RY       # CR6061: RY gives raw ADC; DO gives percent, not mm
+#   period_sec: 0.5
+#   response_timeout_sec: 0.5
+#   transport: {enabled: true, mode: tcp_client, peer_host: 127.0.0.1, peer_port: 19201, bind_host: 0.0.0.0, bind_port: 0}
+
+# Independent RS485 ESC. Hosted alongside MCU objects, NOT routed through MCU_A.
+# UART at converter: 115200 8N1. One entry owns one converter/ESC connection.
+esc_links:
+  - name: main
+    enabled: false
+    address: 255
+    protocol_confirmed: false
+    period_sec: 0.05
+    rx_timeout_sec: 0.3
+    command_timeout_sec: 0.25
+    pwm_enabled: false
+    # Installation data to supply; no guessed PWM endpoints or neutral value.
+    pwm_limits_us: []
+    safe_pwm_us: null
+    # Placeholder: measured [thrust_N, PWM_us], increasing thrust; no extrapolation.
+    # Empty blocks thrust commands. Direct PWM still requires confirmed limits above.
+    thrust_pwm_curve: []
+    # Controller currently emits RPM. It is NOT connected to this thrust/PWM input.
+    transport: {enabled: false, mode: tcp_client, bind_host: 0.0.0.0, bind_port: 0, peer_host: 127.0.0.1, peer_port: 19103}
+
+# ONE integrated LoRa/satellite ground subsystem; do not create two command owners.
+# Device links are owned by device_io/io_gateway; ground business communicates only through DDS.
+ground_link:
+  enabled: false
+  protocol_confirmed: false
+  wire_profile: foilcraft_v09_candidate_1  # proposed additions, must match ground station
+  control_crc: crc16_modbus               # raw document did not specify CRC variant
+  input: network                         # network or ros_bytes (exactly one owner)
+  transport: {enabled: false, mode: tcp_client, bind_host: 0.0.0.0, bind_port: 0, peer_host: 127.0.0.1, peer_port: 19104}
+  bytes_per_sec: 2400                     # total binary application bytes, incl. replies
+  telemetry_period_sec: {'51': 0.04, '54': 0.2, '56': 0.2}
+  link_timeout_sec: 3.0
+  # Candidate quantization: physical = byte * scale + offset; FF=unknown/out of range.
+  # These scales are project proposals, NOT values found in V0.9. Unlisted physical fields stay FF.
+  telemetry_scales:
+    u_mps: [0.2, -25.6]
+    v_mps: [0.2, -25.6]
+    w_mps: [0.2, -25.6]
+    target_speed_mps: [0.1, 0]
+    speed_mps: [0.1, 0]
+    target_depth_m: [0.5, 0]
+    depth_m: [0.5, 0]
+    heading_deg: [2, 0]
+    pitch_deg: [1, -128]
+    roll_deg: [1, -128]
+    motor1_target_rpm: [100, 0]
+    motor1_rpm: [100, 0]
+    motor2_target_rpm: [100, 0]
+    motor2_rpm: [100, 0]
+    power_battery_soc_pct: [1, 0]
+    power_battery_temperature_c: [1, -128]
+  dds_timeout_sec: 2.0       # transport expiry for received DDS responses/telemetry
+
+# Business policy owned by onboard_system/ground_link_gateway. IO never reads this section.
+ground_business:
+  no_command_code: 0                      # proposed no-op, raw document did not define it
+  active_bearer: 255                      # unknown; 1=fiber, 2=LoRa, 3=satellite; not modem auto-detection
+  data_timeout_sec: 1.0
+  duplicate_window_sec: 2.0
+  service_timeout_sec: 2.0
+  parameter_write_enabled: false
+  # Proposed function/page numbers: two float64 LE fields at injection offsets 6/14.
+  # Only these four parameters currently have verified runtime callbacks in ROS.
+  parameter_pages:
+    - {function: 1, page: 1, node: /path_planner, parameters: [cruise_speed_mps, foil_cruise_speed_mps]}
+    - {function: 1, page: 2, node: /path_planner, parameters: [lookahead_m, slowdown_distance_m]}
+  json_telemetry_sources:
+    - topic: io/esc/main/telemetry
+      fields: {motor1_rpm: rpm}
+      valid_path: data_fresh
+      data_timeout_sec: 0.3
+    - topic: io/mcu_a/telemetry
+      fields: {power_battery_soc_pct: body.batt_soc_pct, power_battery_temperature_c: body.batt_temp_c}
+      valid_path: body.bms_online
+  request_timeout_sec: 1.0   # reject commands delayed before business dispatch
+
+# 惊鲨 V1.1，启用前替换为交换机侧实际 IP，旧 ground_link 须关闭。
+hmi_v11:
+  enabled: false
+  bind_host: 192.168.10.20
+  bind_port: 19104
+  peer_host: 192.168.10.10
+  telemetry_hz: 5
+  idle_timeout_sec: 15
+  acceptance_radius_m: 3.0
+  max_distance_m: 5000.0

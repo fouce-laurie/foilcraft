@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101216">
+  <title>FOILCRAFT · 水翼艇任务上位机</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#overview" aria-label="Foilcraft 首页"><span class="brand-mark">F</span><span>FOILCRAFT<small>MISSION CONSOLE</small></span></a>
+      <div class="rail-caption">工作区</div>
+      <nav class="page-nav" aria-label="主页面">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◈</span><span>飞行状态</span><kbd>01</kbd></button>
+        <button class="nav-item" data-page="systems"><span class="nav-icon">⌁</span><span>设备与调试</span><kbd>02</kbd></button>
+        <button class="nav-item" data-page="mission"><span class="nav-icon">⌖</span><span>任务航线</span><kbd>03</kbd></button>
+        <button class="nav-item" data-page="simulation"><span class="nav-icon">◉</span><span>仿真调试</span><kbd>04</kbd></button>
+      </nav>
+      <div class="rail-bottom">
+        <div class="connection"><i id="conn-dot"></i><span><b id="conn-text">正在连接</b><small>ROS 2 · 本机仿真域</small></span></div>
+        <div class="rail-meta">FOILCRAFT / ROS 2<br>Ground Station 0.1</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">FOILCRAFT / TELEMETRY</div><h1 id="page-title">飞行状态</h1></div>
+        <div class="top-actions"><span class="clock" id="clock">--:--:--</span><span class="pill" id="mode-pill"><i></i>等待状态</span><button class="icon-btn" id="refresh-btn" title="刷新数据">↻</button></div>
+      </header>
+      <div id="telemetry-alert" class="telemetry-alert" role="status" aria-live="polite" hidden></div>
+
+      <section class="page active" id="page-overview">
+        <article class="card act-visual" id="act-visual" aria-labelledby="av-title">
+          <div class="card-head"><div><span class="eyebrow">ACTUATION / CONTROL</span><h2 id="av-title">推进、舵翼与控制</h2></div><div class="av-live"><span id="av-mode" class="health-tag">等待模态</span><span id="av-source" class="health-tag">等待遥测</span></div></div>
+          <div class="av-content">
+            <div class="av-boat"><h3>执行器总览 <small>俯视示意</small></h3>
+              <svg class="av-schematic" xmlns="http://www.w3.org/2000/svg" viewBox="38 8 524 342" role="img" aria-labelledby="av-svg-title av-svg-description">
+                <title id="av-svg-title">水翼艇执行器位置与反馈</title><desc id="av-svg-description">蓝色为控制器目标，绿色为反馈。目标与反馈所用的时刻在图下分别标注。图形是示意，不代表实际布局比例。</desc>
+                <path class="av-center" d="M300 12 V246"/><path class="av-hull" d="M300 22 C260 55 254 99 254 130 V205 Q262 231 278 240 H322 Q338 231 346 205 V130 C346 99 340 55 300 22 Z"/>
+                <path class="av-cross" d="M220 108 H380 M235 191 H365"/>
+                <path class="av-deck" d="M300 48 L320 81 V174 L310 206 H290 L280 174 V81 Z"/>
+                <text class="av-bow" x="300" y="71" text-anchor="middle">艇首</text>
+                <g class="av-wing"><path d="M 70 108 H 220"/><circle cx="220" cy="108" r="21"/>
+   <line id="av-fp-target-glyph" class="av-svg-target" x1="205" y1="108" x2="235" y2="108" hidden="hidden"/>
+   <line id="av-fp-real-glyph" class="av-svg-real" x1="206" y1="108" x2="234" y2="108" hidden="hidden"/>
+   <text x="70" y="98" text-anchor="start">前左翼</text><text class="av-svg-data" x="70" y="129" text-anchor="start"><tspan id="av-fp-target">—</tspan><tspan class="av-svg-divider"> / </tspan><tspan id="av-fp-real">—</tspan></text></g><g class="av-wing"><path d="M 530 108 H 380"/><circle cx="380" cy="108" r="21"/>
+   <line id="av-fs-target-glyph" class="av-svg-target" x1="365" y1="108" x2="395" y2="108" hidden="hidden"/>
+   <line id="av-fs-real-glyph" class="av-svg-real" x1="366" y1="108" x2="394" y2="108" hidden="hidden"/>
+   <text x="530" y="98" text-anchor="end">前右翼</text><text class="av-svg-data" x="530" y="129" text-anchor="end"><tspan id="av-fs-target">—</tspan><tspan class="av-svg-divider"> / </tspan><tspan id="av-fs-real">—</tspan></text></g><g class="av-wing"><path d="M 70 191 H 235"/><circle cx="235" cy="191" r="21"/>
+   <line id="av-rp-target-glyph" class="av-svg-target" x1="220" y1="191" x2="250" y2="191" hidden="hidden"/>
+   <line id="av-rp-real-glyph" class="av-svg-real" x1="221" y1="191" x2="249" y2="191" hidden="hidden"/>
+   <text x="70" y="181" text-anchor="start">后左翼</text><text class="av-svg-data" x="70" y="212" text-anchor="start"><tspan id="av-rp-target">—</tspan><tspan class="av-svg-divider"> / </tspan><tspan id="av-rp-real">—</tspan></text></g><g class="av-wing"><path d="M 530 191 H 365"/><circle cx="365" cy="191" r="21"/>
+   <line id="av-rs-target-glyph" class="av-svg-target" x1="350" y1="191" x2="380" y2="191" hidden="hidden"/>
+   <line id="av-rs-real-glyph" class="av-svg-real" x1="351" y1="191" x2="379" y2="191" hidden="hidden"/>
+   <text x="530" y="181" text-anchor="end">后右翼</text><text class="av-svg-data" x="530" y="212" text-anchor="end"><tspan id="av-rs-target">—</tspan><tspan class="av-svg-divider"> / </tspan><tspan id="av-rs-real">—</tspan></text></g>
+                <g class="av-wing"><path d="M300 207 L424 247 L448 247"/><circle cx="300" cy="207" r="15"/>
+                   <line id="av-rudder-target-glyph" class="av-svg-target" x1="300" y1="197" x2="300" y2="217" hidden="hidden"/>
+                   <line id="av-rudder-real-glyph" class="av-svg-real" x1="300" y1="198" x2="300" y2="216" hidden="hidden"/>
+                   <text x="530" y="233" text-anchor="end">主舵</text><text class="av-svg-data" x="530" y="257" text-anchor="end"><tspan id="av-rudder-target">—</tspan><tspan class="av-svg-divider"> / </tspan><tspan id="av-rudder-real">—</tspan></text></g>
+                <g class="av-rotor"><circle cx="275" cy="255" r="20"/>
+   <circle id="av-fold-target-glyph" class="av-svg-target" cx="275" cy="255" r="17" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 275 255)" hidden="hidden"/>
+   <circle id="av-fold-real-glyph" class="av-svg-real" cx="275" cy="255" r="12" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 275 255)" hidden="hidden"/>
+   <circle class="av-hub" cx="275" cy="255" r="3"/><path d="M 275 278 L 211 296"/>
+   <text x="211" y="315" text-anchor="middle">折叠桨</text>
+   <text class="av-svg-data" x="211" y="338" text-anchor="middle"><tspan id="av-fold-target">—</tspan><tspan class="av-svg-divider"> / </tspan><tspan id="av-fold-real">—</tspan></text></g><g class="av-rotor"><circle cx="325" cy="255" r="20"/>
+   <circle id="av-fixed-target-glyph" class="av-svg-target" cx="325" cy="255" r="17" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 325 255)" hidden="hidden"/>
+   <circle id="av-fixed-real-glyph" class="av-svg-real" cx="325" cy="255" r="12" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 325 255)" hidden="hidden"/>
+   <circle class="av-hub" cx="325" cy="255" r="3"/><path d="M 325 278 L 389 296"/>
+   <text x="389" y="315" text-anchor="middle">固定桨</text>
+   <text class="av-svg-data" x="389" y="338" text-anchor="middle"><tspan id="av-fixed-target">—</tspan><tspan class="av-svg-divider"> / </tspan><tspan id="av-fixed-real">—</tspan></text></g>
+              </svg>
+              <div class="av-legend"><span><i class="av-key-target"></i>控制器目标，不等同下发指令</span><span><i class="av-key-real"></i>执行器反馈</span></div>
+              <p class="av-note">转速＋/−号见数字，圆环按绝对值（0–5000 rpm）显示。舵翼角度为放大示意。固定桨独立目标未发布。</p>
+            </div>
+            <div class="av-controls"><h3>S4 控制回路 <small>参考与状态</small></h3>
+             <div class="av-meter"><div class="av-meter-caption"><span>艇体纵向速度 <small>m/s</small></span><span class="av-meter-values"><b id="av-surge-target">—</b><span> / </span><b id="av-surge-real">—</b></span></div>
+   <div class="av-meter-rail" aria-hidden="true"><i></i><em id="av-surge-target-glyph" class="av-meter-target" hidden></em><em id="av-surge-real-glyph" class="av-meter-real" hidden></em></div>
+   <div class="av-scale" aria-hidden="true"><span>−8</span><span>0</span><span>+8</span></div></div>
+<div class="av-meter"><div class="av-meter-caption"><span>NED 下向位置 <small>m</small></span><span class="av-meter-values"><b id="av-depth-target">—</b><span> / </span><b id="av-depth-real">—</b></span></div>
+   <div class="av-meter-rail" aria-hidden="true"><i></i><em id="av-depth-target-glyph" class="av-meter-target" hidden></em><em id="av-depth-real-glyph" class="av-meter-real" hidden></em></div>
+   <div class="av-scale" aria-hidden="true"><span>−2</span><span>0</span><span>+2</span></div></div>
+<div class="av-meter"><div class="av-meter-caption"><span>航迹角 <small>°</small></span><span class="av-meter-values"><b id="av-course-target">—</b><span> / </span><b id="av-course-real">—</b></span></div>
+   <div class="av-meter-rail" aria-hidden="true"><i></i><em id="av-course-target-glyph" class="av-meter-target" hidden></em><em id="av-course-real-glyph" class="av-meter-real" hidden></em></div>
+   <div class="av-scale" aria-hidden="true"><span>−180</span><span>0</span><span>+180</span></div></div>
+<div class="av-meter"><div class="av-meter-caption"><span>横滚角 <small>°</small></span><span class="av-meter-values"><b id="av-bank-target">—</b><span> / </span><b id="av-bank-real">—</b></span></div>
+   <div class="av-meter-rail" aria-hidden="true"><i></i><em id="av-bank-target-glyph" class="av-meter-target" hidden></em><em id="av-bank-real-glyph" class="av-meter-real" hidden></em></div>
+   <div class="av-scale" aria-hidden="true"><span>−20</span><span>0</span><span>+20</span></div></div>
+<div class="av-meter"><div class="av-meter-caption"><span>垂向加速度 <small>m/s²</small></span><span class="av-meter-values"><b id="av-heave-target">—</b><span> / </span><b id="av-heave-real">—</b></span></div>
+   <div class="av-meter-rail" aria-hidden="true"><i></i><em id="av-heave-target-glyph" class="av-meter-target" hidden></em><em id="av-heave-real-glyph" class="av-meter-real" hidden></em></div>
+   <div class="av-scale" aria-hidden="true"><span>−0.6</span><span>0</span><span>+0.6</span></div></div>
+              <div class="av-legend"><span><i class="av-key-target"></i>控制器参考 / 需求</span><span><i class="av-key-real"></i>状态 / 反馈</span><span><i class="av-key-model"></i>分配模型估计</span></div>
+              <p class="av-note">末行模型估计不是加速度实测。指针触及边界时，以数字为准。</p>
+            </div>
+          </div>
+          <div class="av-status"><span id="av-controller-time">控制器：等待</span><span id="av-feedback-time">执行器：等待</span><span id="av-timing">各数据按自身时间戳显示</span></div>
+        </article>
+        <div class="flight-console">
+          <article class="card vessel-panel">
+            <div class="card-head"><div><span class="eyebrow">VEHICLE ATTITUDE · LIVE</span><h2>水翼艇姿态模型</h2></div><span class="health-tag" id="vessel-live">等待遥测</span></div>
+            <div class="vessel-stage">
+              <canvas id="vessel-canvas" aria-label="三维剖视艇体，可拖动旋转视角"></canvas>
+              <div class="vessel-toolbar"><span id="vessel-heading">航向 —</span><button type="button" id="vessel-reset" title="拖动模型旋转，点击复位">复位视角</button></div>
+            </div>
+            <div class="tank-levels">
+              <div><span>前舱</span><i><em></em></i><b id="vessel-front-level">—</b></div>
+              <div><span>后舱</span><i><em></em></i><b id="vessel-rear-level">—</b></div>
+            </div>
+            <div class="vessel-legend"><span><i class="vessel-hull-key"></i>艇体</span><span><i class="vessel-foil-key"></i>水翼</span><span><i class="vessel-link-key"></i>连杆</span><span><i class="vessel-water-key"></i>舱内水量</span></div>
+            <div class="vessel-readouts">
+              <div><span>横滚 · 俯仰</span><b><span id="att-roll">—</span>° / <span id="att-pitch">—</span>°</b></div>
+              <div><span>前 / 后翼角</span><b><span id="foil-angle-front">—</span>° / <span id="foil-angle-rear">—</span>°</b></div>
+              <div><span>前 / 后连杆</span><b><span id="link-angle-front">—</span>° / <span id="link-angle-rear">—</span>°</b></div>
+              <div><span>舱内水量</span><b><span id="cabin-water">—</span> L <small id="cabin-capacity">/ — L</small></b></div>
+            </div>
+          </article>
+          <article class="card trend-panel">
+            <div class="card-head"><div><span class="eyebrow">TELEMETRY HISTORY · ROS</span><h2>实时趋势</h2></div><div class="trend-tools"><label>时间窗<select id="trend-window"><option value="30">30 s</option><option value="60" selected>60 s</option><option value="180">180 s</option></select></label><span id="trend-count">0 samples</span></div></div>
+            <div class="trend-grid">
+              <div class="trend-chart"><div class="trend-title"><b>姿态角</b><small>deg</small><span>横滚 / 俯仰 / 航向</span></div><canvas id="trend-attitude" aria-label="横滚俯仰航向角趋势"></canvas></div>
+              <div class="trend-chart"><div class="trend-title"><b>速度与深度</b><small>m/s · m</small><span>速度 / NED Down / 翼浸深</span></div><canvas id="trend-motion" aria-label="速度、深度和水翼浸深趋势"></canvas></div>
+              <div class="trend-chart"><div class="trend-title"><b>翼面与连杆</b><small>deg</small><span>前后翼角 / 折叠角</span></div><canvas id="trend-actuators" aria-label="前后水翼角和连杆折叠角趋势"></canvas></div>
+              <div class="trend-chart"><div class="trend-title"><b>压载舱</b><small>L</small><span>前后舱水量 / 净流量</span></div><canvas id="trend-ballast" aria-label="前后舱内水量和压载流量趋势"></canvas></div>
+            </div>
+            <div class="trend-legend"><span style="--series:#d7ef28">横滚 / 前舱</span><span style="--series:#5598ff">俯仰 / 后舱</span><span style="--series:#f2f1e8">航向 / 翼浸深</span><span style="--series:#e17be8">翼面 / 流量</span><span style="--series:#54d7b2">折叠角</span></div>
+          </article>
+        </div>
+        <div class="hero-row">
+          <article class="card mission-card">
+            <div class="card-head"><div><span class="eyebrow">当前任务</span><h2 id="overview-task">等待任务下发</h2></div><span class="phase-tag" id="overview-phase">T0 · 等待任务</span></div>
+            <p class="muted" id="overview-detail">连接 ROS 2 后，任务状态和航点进度将在这里更新。</p>
+            <div class="progress-line"><span id="progress-fill"></span></div>
+            <div class="progress-caption"><span id="wp-progress">尚无航点</span><span id="mission-id">—</span></div>
+          </article>
+          <article class="card state-card">
+            <div class="state-orbit"><span id="state-code">S—</span><i></i></div>
+            <div><span class="eyebrow">主状态机</span><h2 id="state-name">待连接</h2><p class="muted" id="state-detail">等待 mode/current</p></div>
+            <div class="state-track"><span>S1</span><b></b><span>S2</span><b></b><span>S3</span><b></b><span>S4</span><b></b><span>S5</span><b></b><span>S6</span></div>
+          </article>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric card"><div class="metric-label">北向 N <small>map_ned</small></div><div class="metric-value"><span id="north">—</span><em>m</em></div><div class="metric-foot">东向 E <b id="east">—</b> m</div></article>
+          <article class="metric card"><div class="metric-label">深度 / 高度 <small>NED down</small></div><div class="metric-value"><span id="down">—</span><em>m</em></div><div class="metric-foot">航向 <b id="heading">—</b>°</div></article>
+          <article class="metric card"><div class="metric-label">对地速度 <small>DVL / INS</small></div><div class="metric-value"><span id="speed">—</span><em>m/s</em></div><div class="metric-foot">目标速度 <b id="target-speed">—</b> m/s</div></article>
+          <article class="metric card"><div class="metric-label">前 / 后翼浸深 <small id="foil-depth-age">无有效数据</small></div><div class="metric-value compact"><span id="foil-front">—</span><em>/</em><span id="foil-rear">—</span><em>m</em></div><div class="metric-foot">参考 <b id="foil-target">—</b> m</div></article>
+        </div>
+
+        <div class="overview-grid">
+          <article class="card map-card"><div class="card-head"><div><span class="eyebrow">LIVE TRACK</span><h2>实时航迹</h2></div><div class="track-actions"><button type="button" class="text-btn" id="expand-track" aria-controls="overview-map" aria-expanded="false">放大视图</button><button class="text-btn" data-go="mission">打开航线地图 ↗</button></div></div><canvas id="overview-map" class="map-canvas" aria-label="自动适配完整已接收航迹的北向地图"></canvas><div class="map-legend"><span><i class="legend-actual"></i>导航估计</span><span><i class="legend-truth"></i>Stonefish 真值</span><span><i class="legend-plan"></i>规划航段</span><span><i class="legend-los"></i>LOS 引导</span><span><i class="legend-turn"></i>转弯参考</span><span id="sync-overview" class="sync-readout stale">仿真真值离线</span></div></article>
+          <article class="card alarm-card"><div class="card-head"><div><span class="eyebrow">SAFETY MONITOR</span><h2>应急与故障</h2></div><span id="safety-badge" class="health-tag good">正常</span></div><div id="safety-banner" class="safety-banner hidden"><span class="alarm-icon">!</span><div><b id="safety-title">应急锁存</b><p id="safety-text">—</p></div></div><div class="alarm-readout"><div><span class="led" id="ready-led"></span><span>启动就绪</span><b id="ready-text">等待确认</b></div><div><span class="led" id="nav-led"></span><span>导航质量</span><b id="nav-text">等待反馈</b></div><div><span class="led" id="act-led"></span><span>执行反馈</span><b id="act-text">等待反馈</b></div></div><button id="ready-btn" class="button button-primary">确认 AUV 就绪</button><button id="unready-btn" class="button button-quiet">撤销就绪</button><button id="reset-btn" class="button button-danger hidden">请求人工复位</button><p class="tiny muted reset-note">请核实实际准备情况后确认；应急复位需先提交复位请求，再重新确认就绪。</p></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-systems">
+        <div class="section-intro"><div><span class="eyebrow">SYSTEM HEALTH</span><h2>设备状态与控制反馈</h2><p class="muted">仅显示 ROS 2 实际上报的数据。感知与执行反馈由当前接入的设备驱动或仿真桥发布。</p></div><span class="pill subdued" id="system-updated">尚未收到数据</span></div>
+        <div class="system-grid">
+          <article class="card system-card"><div class="card-head"><div><span class="eyebrow">NAVIGATION</span><h3>感知与导航</h3></div><span class="health-tag" id="nav-health">未知</span></div><div class="data-rows"><div><span>状态</span><b id="nav-detail">等待 navigation/quality</b></div><div><span>位置来源</span><b id="position-source">—</b></div><div><span>速度来源</span><b id="velocity-source">—</b></div><div><span>INS</span><b id="ins-fresh">—</b></div><div><span>DVL / 速度</span><b id="dvl-fresh">—</b></div><div><span>深度</span><b id="depth-fresh">—</b></div><div><span>水平定位</span><b id="fix-fresh">—</b></div></div></article>
+          <article class="card system-card"><div class="card-head"><div><span class="eyebrow">ACTUATION</span><h3>机构与推进器反馈</h3></div><span class="health-tag" id="act-health">未知</span></div><div class="actuator-grid"><div class="device-metric"><span>前左翼</span><i class="foil-dial" aria-hidden="true" hidden></i><b id="front-port">—</b></div><div class="device-metric"><span>前右翼</span><i class="foil-dial" aria-hidden="true" hidden></i><b id="front-starboard">—</b></div><div class="device-metric"><span>后左翼</span><i class="foil-dial" aria-hidden="true" hidden></i><b id="rear-port">—</b></div><div class="device-metric"><span>后右翼</span><i class="foil-dial" aria-hidden="true" hidden></i><b id="rear-starboard">—</b></div><div class="device-metric"><span>前连杆</span><b id="fold-front">—</b></div><div class="device-metric"><span>后连杆</span><b id="fold-rear">—</b></div><div class="device-metric"><span>滑翔舵</span><b id="glide-angle">—</b></div><div class="device-metric"><span>展开比例</span><b id="glide-percent">—</b></div><div class="device-metric"><span>主尾推</span><b id="main-rpm">—</b></div><div class="device-metric"><span>上侧尾推</span><b id="upper-rpm">—</b></div><div class="device-metric"><span>反馈时刻 · ROS</span><b id="feedback-age">—</b></div><div class="device-metric"><span>控制命令</span><b id="command-fresh">—</b></div></div></article>
+          <article class="card system-card wide"><div class="card-head"><div><div class="eyebrow">CONTROL TELEMETRY</div><h3>控制余量与海流感知</h3></div><span id="telemetry-health" class="health-tag">等待</span></div><div class="telemetry-groups" id="controller-readouts"></div><p class="muted">海流为 DVL 测量；出水或过期显示无效。载荷残差是垂向及姿态加速度估计，包含模型误差，不等同于六轴实测力。</p></article>
+          <article class="card system-card"><div class="card-head"><div><div class="eyebrow">CONTROL LOOP</div><h3>控制与 LOS 引导</h3></div><span class="health-tag" id="control-health">等待</span></div><div class="control-message" id="control-status">等待 control/status</div><div class="data-rows"><div><span>当前航点距离</span><b id="distance">—</b></div><div><span>横向偏差</span><b id="cross-track">—</b></div><div><span>航迹角参考</span><b id="course-ref">—</b></div><div><span>下潜 / 高度参考</span><b id="down-ref">—</b></div><div><span>飞控翼浸深目标</span><b id="foil-setpoint">—</b></div></div></article>
+          <article class="card system-card wide"><div class="card-head"><div><span class="eyebrow">MISSION STATE MACHINE</span><h3>多模态任务进度</h3></div><span class="phase-tag" id="system-phase">T0 · 等待任务</span></div><div class="task-states" id="task-states"><div data-phase="T0"><b>T0</b><span>等待任务</span></div><i></i><div data-phase="T1"><b>T1</b><span>准备执行</span></div><i></i><div data-phase="T2"><b>T2</b><span>AUV 跟踪</span></div><i></i><div data-phase="T3"><b>T3</b><span>转水翼</span></div><i></i><div data-phase="T4"><b>T4</b><span>FOIL 跟踪</span></div><i></i><div data-phase="T5"><b>T5</b><span>转 AUV</span></div><i></i><div data-phase="T6"><b>T6</b><span>结束处理</span></div><i></i><div data-phase="T7"><b>T7</b><span>应急处置</span></div></div><p class="muted" id="system-mission-detail">等待任务状态</p></article>
+        </div>
+        <article class="card tuning-card"><div class="card-head"><div><span class="eyebrow">GUIDANCE TUNING</span><h3>航迹控制参数</h3></div><span class="health-tag" id="tuning-health">等待规划器</span></div><p class="muted tuning-note">可用模态由当前控制配置发布；仿真水翼配置支持 AUV / FOIL。设置航速参考不代表模型已标定。</p><div class="tuning-grid"><label>AUV 航速参考（m/s）<input id="tune-auv-speed" type="number" min="0.2" max="5" step="0.1" value="3.5"></label><label>水翼航速参考（m/s）<input id="tune-foil-speed" type="number" min="10" max="20" step="0.5" value="10"></label><label>AUV LOS 前视距离（m）<input id="tune-lookahead" type="number" min="2" max="150" step="1" value="40"></label><label>到点减速距离（m）<input id="tune-slowdown" type="number" min="1" max="100" step="1" value="15"></label></div><div class="tuning-footer"><span id="tuning-status">等待规划器参数</span><button id="apply-tuning" class="button button-secondary">应用参数</button></div></article>
+        <div class="notice-strip"><span>i</span><p><b>当前模型边界：</b>INS、DVL、深度及执行反馈来自仿真状态，尚未叠加传感器噪声、偏置和丢包。被控对象使用原版 V14；连通舱按均分映射双舱接口，不代表实艇双舱与执行机构已标定。</p></div>
+      </section>
+
+      <section class="page" id="page-mission">
+        <div class="section-intro mission-intro"><div><span class="eyebrow">ROUTE BUILDER</span><h2>航点任务规划</h2><p class="muted">在 NED 局部坐标系中编辑路线。切换 AUV / FOIL 时由任务状态机执行模态转换。</p></div><div class="mission-actions"><button id="cancel-mission" class="button button-quiet">取消当前任务</button><button id="submit-mission" class="button button-primary">下发航点任务 <span>→</span></button></div></div>
+        <div class="mission-layout">
+          <article class="card route-map-card"><div class="card-head"><div><span class="eyebrow">NORTH / EAST · METRES</span><h3>任务地图与航迹</h3></div><div class="map-tools"><span class="map-mode-label">滚轮缩放 · 拖动平移 · 点击加点</span><div class="map-zoom-controls" aria-label="地图缩放"><button id="zoom-out" class="icon-btn" title="缩小地图" aria-label="缩小地图">−</button><span id="zoom-level" class="zoom-level">适配</span><button id="zoom-in" class="icon-btn" title="放大地图" aria-label="放大地图">＋</button><button id="fit-map" class="button button-quiet fit-map" title="显示完整路线">适配路线</button></div></div></div><canvas id="mission-map" class="map-canvas large" aria-label="航点规划地图；滚轮缩放、拖动平移、点击添加航点"></canvas><div class="map-legend"><span><i class="legend-actual"></i>导航估计</span><span><i class="legend-truth"></i>Stonefish 真值</span><span><i class="legend-plan"></i>计划航段</span><span><i class="legend-los"></i>LOS 引导</span><span><i class="legend-turn"></i>转弯参考</span><span><i class="legend-route"></i>任务航线</span><span id="sync-route" class="sync-readout stale">仿真真值离线</span></div></article>
+          <aside class="card route-editor"><div class="card-head"><div><span class="eyebrow">MISSION DESIGN</span><h3>航点列表</h3></div><span class="count-chip" id="wp-count">0</span></div>
+            <p class="muted" id="ballast-state">前后排水仓：等待水量与泵阀反馈</p><p class="muted" id="mode-availability">等待控制器确认可用模态。</p><div class="waypoint-form"><div class="form-heading">添加航点 <small>点击地图可自动填入 N / E</small></div><div class="coordinate-row"><label>北向 N<input id="wp-north" type="number" step="1" value="0"></label><label>东向 E<input id="wp-east" type="number" step="1" value="0"></label></div><div class="coordinate-row"><label>深度 Down<input id="wp-down" type="number" step="0.1" value="1"></label><label>到达半径<input id="wp-radius" type="number" min="0.2" step="0.5" value="5"></label></div><div class="coordinate-row"><label>目标模态<select id="wp-mode"><option value="AUV">AUV · 水下</option><option value="FOIL" disabled>FOIL · 等待控制器确认</option></select></label><button id="add-waypoint" class="button button-secondary">＋ 添加</button></div></div>
+            <div id="waypoint-list" class="waypoint-list"><div class="empty-route"><span>⌖</span><b>还没有航点</b><small>填写坐标或点击地图来创建任务路线</small></div></div>
+            <div class="route-footer"><div class="route-summary"><span>路线航点</span><b id="route-summary">0 个 · 0 m</b></div><div class="route-status" id="route-status">任务尚未下发</div><div class="camera-view"><div class="camera-head"><span><b>艇载前视相机</b><small>ROS 2 · CAMERA</small></span><i id="camera-state">等待画面</i></div><div class="camera-screen"><img id="camera-feed" alt="艇载前视相机画面"><div id="camera-empty" class="camera-empty"><span>▧</span><b>等待相机画面</b><small>等待配置的相机 Topic</small></div></div></div></div>
+          </aside>
+        </div>
+      </section>
+
+
+      <section class="page" id="page-simulation">
+        <div class="section-intro"><div><span class="eyebrow">ORIGINAL V14 / STONEFISH</span><h2>仿真与机构调试</h2><p class="muted">原 V14 动力学 · Stonefish 三维显示 · 统一网页操纵</p></div><span class="health-tag" id="sim-health">正在连接</span></div>
+        <div class="card sim-toolbar"><div class="sim-transport"><button class="button button-primary" data-sim-action="run">运行</button><button class="button button-secondary" data-sim-action="pause">暂停</button><button class="button button-secondary" data-sim-action="step">单步</button><button class="button button-quiet" data-sim-action="reset">复位</button></div><label>控制来源<select id="sim-owner"><option value="ros">ROS 控制</option><option value="manual">手动调试</option></select></label><span id="sim-clock">等待模型</span><span id="sim-rate">实时因子 —</span></div>
+        <p class="muted" id="sim-authority">等待执行器控制权状态</p><div id="sim-error" class="sim-error" role="status" hidden></div>
+        <div class="sim-layout">
+          <article class="card"><div class="card-head"><div><span class="eyebrow">ENVIRONMENT INPUTS</span><h3>海流与六自由度外载荷</h3></div><span class="health-tag">仿真专用</span></div><p class="muted">海流为 NED 速度（m/s）；外载荷为 FRD 艇体系、关于原点 O：X 前 / Y 右 / Z 下（N），K 横滚 / M 俯仰 / N 偏航（N·m），正向遵循右手定则。可在 ROS 自动控制中施加恒定阶跃；清零发送撤除请求，以下方后端回读为准；控制器不读取注入真值。</p><form id="environment-form"><div class="sim-field-grid" id="environment-inputs"></div><button type="submit" class="button button-secondary">施加环境</button><button type="button" class="button button-quiet" id="environment-clear">全部清零</button></form><div id="environment-applied" class="control-message">等待后端回读</div></article>
+          <article class="card"><div class="card-head"><div><span class="eyebrow">ACTUATOR INPUTS</span><h3>手动操纵</h3></div><span id="sim-command-state" class="health-tag">等待反馈</span></div><form id="sim-command-form"><fieldset id="sim-command-fields"><div class="sim-field-grid" id="sim-controls"></div><div class="sim-extra"><label>采样周期（s）<input id="sim-dt" type="number" min="0.001" max="0.1" step="0.001" value="0.02"></label><label class="sim-check"><input type="checkbox" id="sim-lowered">双推进器整体下移 0.18 m</label></div><button class="button button-secondary" type="submit">应用操纵</button><button class="button button-quiet" id="sim-stop" type="button">停止双尾推与双泵</button></fieldset></form><p class="muted">四片主翼输入为襟翼角，固定安装角由原模型定义。切换手动调试后可编辑。</p></article>
+          <article class="card"><div class="card-head"><div><span class="eyebrow">LIVE MODEL</span><h3>状态与六自由度载荷</h3></div><span class="health-tag" id="sim-bridge-health">ROS 桥</span></div><div class="sim-readouts" id="sim-readouts"></div><table class="sim-wrench"><thead><tr><th>自由度</th><th>总载荷（含惯性项）</th><th>瞬时加速度</th></tr></thead><tbody id="sim-wrench"></tbody></table><p class="muted" id="sim-cabin-note">V14 为单连通舱；前后容量均分用于兼容双舱消息。独立进水阀和小尾舵独立伸出不受原模型支持。</p></article>
+        </div>
+        <article class="card"><div class="card-head"><div><span class="eyebrow">INITIAL CONDITIONS</span><h3>初态设置</h3></div><button class="button button-secondary" id="sim-apply-initial">应用初态并清空曲线</button></div><div class="sim-initial-grid" id="sim-initial"></div><p class="muted">“运行”后仿真时钟才开始推进，导航与控制随之更新。“应用初态”会暂停并重置模型。角度使用度，速度使用艇体系，Z 为 NED 深度向下；剩余舱容自动填充空气。</p></article>
+        <article class="card"><div class="card-head"><div><span class="eyebrow">FULL SAMPLE HISTORY</span><h3>仿真曲线</h3></div><select id="sim-plot-mode"><option value="motion">运动状态</option><option value="wrench">六自由度载荷</option><option value="water">舱水与双泵</option></select></div><div class="sim-plots"><canvas id="sim-plot-0"></canvas><canvas id="sim-plot-1"></canvas><canvas id="sim-plot-2"></canvas></div><p class="muted">读取每个完整采样，显示最近 3000 点；CSV 导出保留全部历史。</p></article>
+        <article class="card disturbance-card">
+          <div class="card-head"><div><span class="eyebrow">DISTURBANCE INPUT</span><h3>扰动力摇杆</h3></div><span class="health-tag" id="force-status" role="status">等待环境反馈</span></div>
+          <div class="force-console">
+            <div class="force-pad" id="force-pad" tabindex="0" role="group" aria-label="扰动力摇杆，可拖动或按方向键" aria-describedby="force-help">
+              <span class="pad-top">前 +X</span><span class="pad-left">左</span><span class="pad-right">右</span><span class="pad-bottom">后 −X</span><i id="force-stick"></i>
+            </div>
+            <div class="force-settings">
+              <label>作用平面<select id="force-plane"><option value="xy">水平 · X / Y</option><option value="xz">纵向垂直 · X / Z</option><option value="yz">横向垂直 · Y / Z</option></select></label>
+              <label>满偏力度 <output id="force-limit-text">100 N</output><input id="force-limit" type="range" min="10" max="500" step="10" value="100"></label>
+              <div class="force-values" aria-label="摇杆附加力"><div>X 纵向<b id="force-x">0 N</b></div><div>Y 横向<b id="force-y">0 N</b></div><div>Z 垂向<b id="force-z">0 N</b></div></div>
+              <p class="muted" id="force-help">拖动或按住方向键施力，离中心越远力度越大。松开后恢复原有环境载荷。</p>
+            </div>
+          </div>
+        </article>
+        <article class="card"><div class="card-head"><h3>会话与模型诊断</h3><div class="sim-transport"><button class="button button-quiet" data-sim-action="save_session">保存会话</button><button class="button button-quiet" data-sim-action="load_session">恢复最近会话</button><a class="button button-secondary" href="/api/simulation/csv" download>导出 CSV</a></div></div><div class="sim-transport"><button class="button button-quiet" data-sim-action="disturbance_on">启用垂向扰动</button><button class="button button-quiet" data-sim-action="disturbance_off">关闭扰动</button><button class="button button-quiet" data-sim-action="slosh_on">启用晃荡演示</button><button class="button button-quiet" data-sim-action="slosh_off">关闭晃荡</button><button class="button button-quiet" data-sim-action="slosh_kick">施加 X 向扰动</button><button class="button button-quiet" data-sim-action="slosh_preview">半舱观察</button><button class="button button-quiet" data-sim-action="slosh_return">返回原会话</button></div><p class="muted">扩展功能仅在原模型对应模块已构建并验证后可用；未启用的功能会返回明确原因。</p><details><summary>完整原始状态、受力分解与模型诊断</summary><pre id="sim-raw" class="sim-raw">等待模型</pre></details></article>
+      </section>
+
+      <footer class="footer"><span>FOILCRAFT / ROS 2 CONTROL STACK</span><span id="footer-stamp">等待数据</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+  <script src="/simulation.js"></script>
+</body>
+</html>

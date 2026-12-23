@@ -1,0 +1,58 @@
+# Deployment template: set NED origin and measured calibration before enabling control.
+navigation_fusion:
+  ros__parameters:
+    origin_configured: false
+    origin_latitude_deg: 0.0
+    origin_longitude_deg: 0.0
+    origin_altitude_m: 0.0
+    publish_rate_hz: 20.0
+    sensor_timeout_sec: 1.0
+    fix_timeout_sec: 2.0
+    max_sensor_skew_sec: 0.25
+    max_prediction_step_sec: 0.5
+    max_dead_reckoning_sec: 120.0
+    max_depth_prediction_sec: 5.0
+    max_position_std_m: 30.0
+    max_fix_jump_m: 50.0
+    max_depth_jump_m: 5.0
+    max_local_radius_m: 20000.0
+    max_speed_mps: 20.0
+    max_angular_speed_rps: 10.0
+    position_drift_variance_per_sec: 0.25
+    default_velocity_variance: 0.04
+    default_attitude_variance: 0.01
+    default_angular_variance: 0.01
+    default_gps_variance: 9.0
+    default_rtk_variance: 0.25
+path_planner:
+  ros__parameters:
+    publish_rate_hz: 10.0
+    max_pose_age_sec: 1.0
+    max_command_age_sec: 3.0
+    lookahead_m: 5.0
+    cruise_speed_mps: 1.0
+    slowdown_distance_m: 5.0
+motion_controller:
+  ros__parameters:
+    model_module: auv14  # Python module name in the auv14_model package
+    enable_control: false
+    enable_foil_control: false
+    drainage_enabled: false
+    auv_handoff_depth_m: 1.0
+    publish_rate_hz: 20.0
+    sensor_timeout_sec: 1.0
+    command_timeout_sec: 3.0
+    full_submerged_neutral: false
+    rudder_enabled: false
+    lower_prop_pair: false
+    speed_acceleration_gain: 0.5
+    speed_acceleration_limit: 0.6
+    depth_kp: 0.7
+    depth_kd: 1.6
+    yaw_kp: 0.4
+    yaw_kd: 1.5
+safety_supervisor:
+  ros__parameters:
+    # Zero disables each guard. Set measured operating limits before powered trials.
+    maximum_depth_m: 0.0
+    maximum_attitude_deg: 0.0

@@ -1,0 +1,583 @@
+{
+  "mcu_a_rx": {
+    "type_hex": "01",
+    "body_length": 110,
+    "frame_length": 118,
+    "body": {
+      "depth_m": 1.25,
+      "depth_valid": 1,
+      "temperature_c": 25.0,
+      "batt_id": 0,
+      "batt_voltage_v": null,
+      "batt_current_a": null,
+      "batt_soc_pct": null,
+      "batt_temp_c": null,
+      "bms_alarm_bitmap": 0,
+      "bms_online": 0,
+      "front_level_mm": null,
+      "front_level_valid": 0,
+      "front_wave_height_m": [
+        null,
+        null
+      ],
+      "front_wave_valid": [
+        0,
+        0
+      ],
+      "front_actr_angle_deg": null,
+      "front_actr_target_deg": null,
+      "front_actr_motion_state": 255,
+      "front_buoy_pos_mm": null,
+      "front_buoy_target_mm": null,
+      "front_buoy_motion_state": 255,
+      "front_pump_out_state": 255,
+      "front_pump_target_speed_rpm": null,
+      "front_valve_out_state": [
+        255,
+        255
+      ],
+      "front_mast_out_state": 255,
+      "front_mast_light_state": 255,
+      "rear_level_mm": null,
+      "rear_level_valid": 0,
+      "rear_wave_height_m": [
+        null,
+        null
+      ],
+      "rear_wave_valid": [
+        0,
+        0
+      ],
+      "rear_actr_angle_deg": null,
+      "rear_actr_target_deg": null,
+      "rear_actr_motion_state": 255,
+      "rear_buoy_pos_mm": null,
+      "rear_buoy_target_mm": null,
+      "rear_buoy_motion_state": 255,
+      "rear_pump_out_state": 255,
+      "rear_pump_target_speed_rpm": null,
+      "rear_valve_out_state": [
+        255,
+        255
+      ]
+    },
+    "frame_hex": "AA 55 00 01 6E 00 00 00 A0 3F 01 00 00 C8 41 00 00 00 C0 7F 00 00 C0 7F 00 00 C0 7F 00 00 C0 7F 00 00 00 00 C0 7F 00 00 00 C0 7F 00 00 C0 7F 00 00 00 00 C0 7F 00 00 C0 7F FF 00 00 C0 7F 00 00 C0 7F FF FF 00 00 C0 7F FF FF FF FF 00 00 C0 7F 00 00 00 C0 7F 00 00 C0 7F 00 00 00 00 C0 7F 00 00 C0 7F FF 00 00 C0 7F 00 00 C0 7F FF FF 00 00 C0 7F FF FF F1 C2",
+    "layout": [
+      {
+        "field": "depth_m",
+        "offset": 0,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "depth_valid",
+        "offset": 4,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "temperature_c",
+        "offset": 5,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "batt_id",
+        "offset": 9,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "batt_voltage_v",
+        "offset": 10,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "batt_current_a",
+        "offset": 14,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "batt_soc_pct",
+        "offset": 18,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "batt_temp_c",
+        "offset": 22,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "bms_alarm_bitmap",
+        "offset": 26,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "bms_online",
+        "offset": 27,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "front_level_mm",
+        "offset": 28,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "front_level_valid",
+        "offset": 32,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "front_wave_height_m",
+        "offset": 33,
+        "format": "2f",
+        "bytes": 8
+      },
+      {
+        "field": "front_wave_valid",
+        "offset": 41,
+        "format": "2B",
+        "bytes": 2
+      },
+      {
+        "field": "front_actr_angle_deg",
+        "offset": 43,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "front_actr_target_deg",
+        "offset": 47,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "front_actr_motion_state",
+        "offset": 51,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "front_buoy_pos_mm",
+        "offset": 52,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "front_buoy_target_mm",
+        "offset": 56,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "front_buoy_motion_state",
+        "offset": 60,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "front_pump_out_state",
+        "offset": 61,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "front_pump_target_speed_rpm",
+        "offset": 62,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "front_valve_out_state",
+        "offset": 66,
+        "format": "2B",
+        "bytes": 2
+      },
+      {
+        "field": "front_mast_out_state",
+        "offset": 68,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "front_mast_light_state",
+        "offset": 69,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "rear_level_mm",
+        "offset": 70,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "rear_level_valid",
+        "offset": 74,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "rear_wave_height_m",
+        "offset": 75,
+        "format": "2f",
+        "bytes": 8
+      },
+      {
+        "field": "rear_wave_valid",
+        "offset": 83,
+        "format": "2B",
+        "bytes": 2
+      },
+      {
+        "field": "rear_actr_angle_deg",
+        "offset": 85,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "rear_actr_target_deg",
+        "offset": 89,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "rear_actr_motion_state",
+        "offset": 93,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "rear_buoy_pos_mm",
+        "offset": 94,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "rear_buoy_target_mm",
+        "offset": 98,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "rear_buoy_motion_state",
+        "offset": 102,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "rear_pump_out_state",
+        "offset": 103,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "rear_pump_target_speed_rpm",
+        "offset": 104,
+        "format": "f",
+        "bytes": 4
+      },
+      {
+        "field": "rear_valve_out_state",
+        "offset": 108,
+        "format": "2B",
+        "bytes": 2
+      }
+    ]
+  },
+  "mcu_b_rx": {
+    "type_hex": "02",
+    "body_length": 57,
+    "frame_length": 65,
+    "body": {
+      "power_state": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "current_a": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "current_valid": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "overcurrent_alarm": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "k10_online": 0,
+      "leak_state": 255
+    },
+    "frame_hex": "AA 55 00 02 39 00 FF FF FF FF FF FF FF 00 00 C0 7F 00 00 C0 7F 00 00 C0 7F 00 00 C0 7F 00 00 C0 7F 00 00 C0 7F 00 00 C0 7F 00 00 C0 7F 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF FF 00 FF 63 6B",
+    "layout": [
+      {
+        "field": "power_state",
+        "offset": 0,
+        "format": "7B",
+        "bytes": 7
+      },
+      {
+        "field": "current_a",
+        "offset": 7,
+        "format": "8f",
+        "bytes": 32
+      },
+      {
+        "field": "current_valid",
+        "offset": 39,
+        "format": "8B",
+        "bytes": 8
+      },
+      {
+        "field": "overcurrent_alarm",
+        "offset": 47,
+        "format": "8B",
+        "bytes": 8
+      },
+      {
+        "field": "k10_online",
+        "offset": 55,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "leak_state",
+        "offset": 56,
+        "format": "B",
+        "bytes": 1
+      }
+    ]
+  },
+  "mcu_a_tx": {
+    "type_hex": "81",
+    "body_length": 62,
+    "frame_length": 70,
+    "body": {
+      "control_enable": 255,
+      "fold_enable": [
+        255,
+        255
+      ],
+      "fold_target_deg": [
+        null,
+        null
+      ],
+      "main_foil_enable": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "main_foil_target_deg": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "drive_select_request": [
+        255,
+        255
+      ],
+      "buoy_enable": [
+        255,
+        255
+      ],
+      "buoy_mode": [
+        255,
+        255
+      ],
+      "buoy_target_mm": [
+        null,
+        null
+      ],
+      "pump_enable": [
+        255,
+        255
+      ],
+      "pump_target_rpm": [
+        null,
+        null
+      ],
+      "valve_target": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "mast_request": 255,
+      "mast_light_enable": 255,
+      "mast_light_color": 255
+    },
+    "frame_hex": "AA 55 00 81 3E 00 FF FF FF 00 00 C0 7F 00 00 C0 7F FF FF FF FF 00 00 C0 7F 00 00 C0 7F 00 00 C0 7F 00 00 C0 7F FF FF FF FF FF FF 00 00 C0 7F 00 00 C0 7F FF FF 00 00 C0 7F 00 00 C0 7F FF FF FF FF FF FF FF 33 94",
+    "layout": [
+      {
+        "field": "control_enable",
+        "offset": 0,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "fold_enable",
+        "offset": 1,
+        "format": "2B",
+        "bytes": 2
+      },
+      {
+        "field": "fold_target_deg",
+        "offset": 3,
+        "format": "2f",
+        "bytes": 8
+      },
+      {
+        "field": "main_foil_enable",
+        "offset": 11,
+        "format": "4B",
+        "bytes": 4
+      },
+      {
+        "field": "main_foil_target_deg",
+        "offset": 15,
+        "format": "4f",
+        "bytes": 16
+      },
+      {
+        "field": "drive_select_request",
+        "offset": 31,
+        "format": "2B",
+        "bytes": 2
+      },
+      {
+        "field": "buoy_enable",
+        "offset": 33,
+        "format": "2B",
+        "bytes": 2
+      },
+      {
+        "field": "buoy_mode",
+        "offset": 35,
+        "format": "2B",
+        "bytes": 2
+      },
+      {
+        "field": "buoy_target_mm",
+        "offset": 37,
+        "format": "2f",
+        "bytes": 8
+      },
+      {
+        "field": "pump_enable",
+        "offset": 45,
+        "format": "2B",
+        "bytes": 2
+      },
+      {
+        "field": "pump_target_rpm",
+        "offset": 47,
+        "format": "2f",
+        "bytes": 8
+      },
+      {
+        "field": "valve_target",
+        "offset": 55,
+        "format": "4B",
+        "bytes": 4
+      },
+      {
+        "field": "mast_request",
+        "offset": 59,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "mast_light_enable",
+        "offset": 60,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "mast_light_color",
+        "offset": 61,
+        "format": "B",
+        "bytes": 1
+      }
+    ]
+  },
+  "mcu_b_tx": {
+    "type_hex": "82",
+    "body_length": 13,
+    "frame_length": 21,
+    "body": {
+      "power_request": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "emergency_stop_request": 255,
+      "release_request": 0,
+      "release_request_id": 0
+    },
+    "frame_hex": "AA 55 00 82 0D 00 00 00 00 00 00 00 00 FF 00 00 00 00 00 25 F3",
+    "layout": [
+      {
+        "field": "power_request",
+        "offset": 0,
+        "format": "7B",
+        "bytes": 7
+      },
+      {
+        "field": "emergency_stop_request",
+        "offset": 7,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "release_request",
+        "offset": 8,
+        "format": "B",
+        "bytes": 1
+      },
+      {
+        "field": "release_request_id",
+        "offset": 9,
+        "format": "I",
+        "bytes": 4
+      }
+    ]
+  }
+}

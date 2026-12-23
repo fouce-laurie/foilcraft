@@ -1,0 +1,9 @@
+std_msgs/Header header
+bool valid
+bool ins_fresh
+bool velocity_fresh
+bool depth_fresh
+bool horizontal_fix_fresh
+string velocity_source
+string position_source
+string detail

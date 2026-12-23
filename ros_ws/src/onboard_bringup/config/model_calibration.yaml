@@ -1,0 +1,4 @@
+# Shared mathematical-model overrides, merged into the installed V15 nominal profile.
+# Replace with measured coefficients and geometry; empty means uncalibrated reference.
+# Example structure (values intentionally omitted): hydro: {front: {CL_alpha: ...}}
+{}

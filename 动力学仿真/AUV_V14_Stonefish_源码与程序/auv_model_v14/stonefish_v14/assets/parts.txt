@@ -1,0 +1,17 @@
+hull
+front_port
+front_starboard
+front_primary
+front_secondary
+rear_port
+rear_starboard
+rear_primary
+rear_secondary
+mid_port
+mid_starboard
+folding_prop
+fixed_prop
+rudder
+piston_front
+piston_rear
+glide_tail
