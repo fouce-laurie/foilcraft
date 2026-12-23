@@ -1,7 +1,7 @@
 import numpy as np
 
 from auv14.parameters import default_parameters
-from control.foil_height import foil_depths, foil_height_reference
+from control.state_processing import foil_depths, foil_height_reference
 
 
 def test_full_deployment_reference_places_both_foils_at_target_immersion():

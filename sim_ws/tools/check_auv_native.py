@@ -11,8 +11,8 @@ import numpy as np
 from auv14.providers import load_model_parameters
 from auv14.drainage import configure,apply_feedback
 from auv14.dynamics import state_transition
-from control.feedback_control import FeedbackControl
-from control.foil_height import foil_height_reference,foil_depths
+from control.auv_control import FeedbackControl
+from control.state_processing import foil_height_reference,foil_depths
 from navigation.los_guidance import calculate_los
 
 P=argparse.ArgumentParser(description=__doc__);P.add_argument('--current',type=float,nargs=3,default=[0.,.2,0.]);P.add_argument('--duration',type=float,default=35.);P.add_argument('--impulse',action='store_true');P.add_argument('--output',type=Path,required=True);P.add_argument('--delay',type=int,default=1);args=P.parse_args()
@@ -23,7 +23,7 @@ seed=json.loads((R/'sim_ws/verification/20261119_current_robustness/zero_control
 x=np.zeros(14);x[2]=1.;x[12]=.21825664889621121;cmd=copy.deepcopy(seed['command']);cmd.update(fold_front_deg=0.,fold_rear_deg=0.,folding_prop_rpm=0.,fixed_prop_rpm=0.,main_flap_deg=[0.]*4);p['native_v14']['measured_fold_deg']=[0.,0.];plant['native_v14']['measured_fold_deg']=[0.,0.];dt=.02;substep=min(.005,float(seed['parameters']['model']['maximum_rk4_step']))
 control=FeedbackControl(p);control.parameters['native_v14'].update(dvl_current_valid=True,foil_feedback_mode='model_inverse');control.parameters['env']['current_n']=args.current;control.parameters['native_v14']['surface_rate_deg_s']=90.
 down,pitch=1.,0.;queue=[copy.deepcopy(cmd) for _ in range(args.delay)];idx=0;points=[[25.,0.,1.],[45.,10.,1.]];start=[0.,0.,1.];history=[];outcome='duration_reached';impulsed=False
-sources=[R/'ros_ws/src/control/control/feedback_control.py', R/'ros_ws/src/navigation/navigation/los_guidance.py']+[Path(__file__).resolve()];(out/'source_manifest.json').write_text(json.dumps({str(f.relative_to(R)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sources},indent=2))
+sources=[R/'ros_ws/src/control/control/auv_control.py', R/'ros_ws/src/navigation/navigation/los_guidance.py']+[Path(__file__).resolve()];(out/'source_manifest.json').write_text(json.dumps({str(f.relative_to(R)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sources},indent=2))
 (out/'arguments.json').write_text(json.dumps(vars(args),default=str,indent=2))
 for f in sources:(out/f.name).write_bytes(f.read_bytes())
 def rhs(y):

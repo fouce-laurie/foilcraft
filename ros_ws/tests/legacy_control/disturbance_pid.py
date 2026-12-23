@@ -8,7 +8,7 @@ import math
 import numpy as np
 from auv14.rigid_body import rotation_321,euler_rate_matrix
 from auv14.dynamics import state_transition
-from auv14.v14_allocation import allocate,speed_rpm
+from control.control_allocation import allocate,speed_rpm
 
 
 class DisturbancePID:
@@ -55,8 +55,11 @@ class DisturbancePID:
         p['env']['current_n']=[0.,0.,0.]
         p['fixed_prop']['rpm']=float(getattr(feedback,'fixed_propeller_rpm',0.))
         p['takeoff']['main_foil_total_incidence_deg']=list(feedback.foil_deg)
-        actual=np.r_[feedback.foil_deg,0.,0.]
+        # Observe the measured surfaces during recentering. Only the target
+        # allocation and the speed solve assume both rudders at neutral.
+        actual=np.r_[feedback.foil_deg,feedback.rudder_deg,feedback.glide_rudder_deg]
         command=np.array([feedback.front_fold_deg,feedback.rear_fold_deg,feedback.propeller_rpm,0.,0.,0.,0.,0.,1.,0.,feedback.front_tank_m,feedback.rear_tank_m])
+        command[3],command[9]=actual[4:]
         derivative=state_transition(x,command,dt,p,None,False)
         self.update_load(x,derivative,dt)
         # Predict the measured state through one sensor/command transport gap.
@@ -82,9 +85,9 @@ class DisturbancePID:
         reference=np.array([np.clip((.4/2.8)*(down-x[2]),-.3,.3),(10./6)*(self.bank_reference-x[3])+bank_step/dt,(1./2.5)*(pitch-x[4])])
         error=reference-rates[:3];raw=np.array([2.8,6.,2.5])*error+self.integral
         desired=np.r_[np.clip(raw,[-1.5,-2.,-.8],[1.5,2.,.8]),np.clip(1.5*(turn-rates[3]),-.3,.3)]
-        angles,diag=allocate(x,command,p,actual,desired-self.load_estimate,dt,weights=(3.,12.,5.,.1),rate=float(p['native_v14'].get('surface_rate_deg_s',90.)),regularization=.01)
+        angles,diag=allocate(x,command,p,actual,desired-self.load_estimate,dt,weights=(3.,12.,5.,.1),rate=float(p['native_v14'].get('surface_rate_deg_s',90.)),regularization=.01,foil_only=True)
         achieved=diag['achieved_acceleration']+self.load_estimate
         self.integral+=dt*(np.array([.1,.2,.1])*error+2*(achieved[:3]-raw));self.integral=np.clip(self.integral,[-.5,-.5,-.5],[.5,.5,.5])
         rpm=self.speed_command(x,feedback,speed,dt,angles[:4],paired=paired)
-        diag.update(controller='disturbance_cascade_pid',main_rudder_deg=0.,glide_rudder_deg=0.,bank_reference_rad=self.bank_reference,rate_reference=reference,rate_error=error,integral=self.integral.copy(),desired_acceleration=desired,achieved_acceleration=achieved,allocation_residual=achieved-desired,load_estimate=self.load_estimate.copy(),current_input_used=False)
-        return rpm,angles[:4].tolist(),0.,diag
+        diag.update(controller='disturbance_cascade_pid',main_rudder_deg=float(angles[4]),glide_rudder_deg=float(angles[5]),bank_reference_rad=self.bank_reference,rate_reference=reference,rate_error=error,integral=self.integral.copy(),desired_acceleration=desired,achieved_acceleration=achieved,allocation_residual=achieved-desired,load_estimate=self.load_estimate.copy(),current_input_used=False)
+        return rpm,angles[:4].tolist(),float(angles[5]),diag

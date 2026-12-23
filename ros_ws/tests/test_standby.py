@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 from mission.main_mode import MainMode
 from mission.mission_manager import MissionManager
-from control.native_standby import NativeStandby
+from control.recovery_control import NativeStandby
 from control.motion_controller import MotionController
 from ground_station_web.server import GroundStation
 from vehicle_interfaces.msg import ActuatorCommand

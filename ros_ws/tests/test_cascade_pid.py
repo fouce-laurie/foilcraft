@@ -1,8 +1,8 @@
 from types import SimpleNamespace
 import numpy as np
 import pytest
-from control.current_feedback import CurrentFeedback
-from control.disturbance_pid import DisturbancePID
+from control.state_processing import CurrentFeedback
+from legacy_control.disturbance_pid import DisturbancePID
 from auv14.rigid_body import rotation_321
 
 
@@ -21,10 +21,10 @@ def test_current_disappears_in_air_and_rejects_bad_or_old_measurements():
 @pytest.mark.parametrize('kind', ['observer', 'pd', 'pd_observer'])
 def test_unknown_load_with_unstable_roll_and_command_delay(monkeypatch, kind):
     if kind == 'observer':
-        import control.disturbance_pid as module
+        import legacy_control.disturbance_pid as module
         controller_type = DisturbancePID
     else:
-        import control.cascade_pd as module
+        import control.foil_control as module
         controller_type = module.CascadePD
     j=np.array([[.1,.1,.1,.1],[.5,-.5,.5,-.5],[.1,.1,-.1,-.1],[0.,0.,0.,0.]])
     def model(x,u,dt,p,*args,**kwargs):
@@ -84,7 +84,7 @@ def test_surface_controller_ignores_stale_underwater_current(controller_name):
     q=deepcopy(p);q['env']['current_n']=[.7,-.5,.1]
     f=SimpleNamespace(foil_deg=[-2.95,-2.95,-.05,-.05],propeller_rpm=4816.,fixed_propeller_rpm=0.,rudder_deg=0.,glide_rudder_deg=0.,glide_deploy=1.,front_fold_deg=50.,rear_fold_deg=50.,front_tank_m=.04,rear_tank_m=.04)
     x=np.zeros(12);x[2]=-.726;x[4]=.0100561;x[6]=10.;x[8]=.10056
-    from control.cascade_pd import CascadePD
+    from control.foil_control import CascadePD
     controller_type = DisturbancePID if controller_name == 'legacy' else CascadePD
     a=controller_type(p).compute(x,f,10.,-.726,0.,.02,.0100561)
     b=controller_type(q).compute(x,f,10.,-.726,0.,.02,.0100561)
@@ -99,7 +99,7 @@ def test_flying_controller_recovers_stalled_flaps_before_resuming_turn():
     from auv14.providers import load_model_parameters
     from auv14.drainage import configure,apply_feedback
     from auv14.propulsion_mount import update_mount
-    from control.cascade_pd import CascadePD
+    from control.foil_control import CascadePD
     root=Path(__file__).resolve().parents[2]
     p=load_model_parameters('auv14',str(root/'sim_ws/src/v14_native_bridge/config/v14_nominal.yaml'))
     configure(p,True);apply_feedback(p,[0.,0.],[0.,0.]);update_mount(p,True)
@@ -124,7 +124,7 @@ def test_original_flying_plant_with_one_sample_native_command_pipeline():
     from auv14.drainage import configure,apply_feedback
     from auv14.propulsion_mount import update_mount
     from auv14.dynamics import state_transition
-    from control.cascade_pd import CascadePD
+    from control.foil_control import CascadePD
     root=Path(__file__).resolve().parents[2]
     p=load_model_parameters('auv14',str(root/'sim_ws/src/v14_native_bridge/config/v14_nominal.yaml'))
     configure(p,True);apply_feedback(p,[0.,0.],[0.,0.]);update_mount(p,True)

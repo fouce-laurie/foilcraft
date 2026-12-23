@@ -4,12 +4,12 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 from auv14.rigid_body import rotation_321
-from control.cascade_pd import CascadePD
+from control.foil_control import CascadePD
 
 
 @pytest.fixture
 def turn_controller(monkeypatch):
-    import control.cascade_pd as module
+    import control.foil_control as module
     # Isolate guidance/rate feedback from allocation, transport and loads.
     monkeypatch.setattr(module, 'state_transition', lambda *a, **kw: np.zeros(12))
     def allocate(x, u, p, actual, desired, dt, **kw):
@@ -77,7 +77,7 @@ def test_track_rate_unwraps_across_pi(turn_controller):
 
 
 def test_lateral_feedback_damps_original_deployed_model_pair():
-    from control.foil_lateral import lateral_bank_reference
+    from control.foil_control import lateral_bank_reference
     # Original V14 at force-balanced S4, dual lowered propellers, 10 m/s.
     # Eliminate the fast roll torque balance from the independently sampled
     # sway/yaw dynamics. These coefficients are model evidence, not a plant
@@ -106,7 +106,7 @@ def test_new_tangent_approach_does_not_keep_old_course_windup(turn_controller):
 
 
 def test_native_predictor_uses_the_known_pending_command_and_servo_reach(turn_controller,monkeypatch):
-    import control.cascade_pd as module
+    import control.foil_control as module
     c,compute=turn_controller
     c.parameters['native_v14'].update(synchronize_foil_feedback=True,pd_prediction_lead_s=.02)
     c.previous_command=dict(angles=np.array([3.,-3.,3.,-3.,0.,0.]),rpm=4100.)

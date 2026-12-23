@@ -6,7 +6,7 @@ import sys
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'src'/'control'))
 sys.path.insert(0,str(root/'src'/'auv14_model'))
-from control.feedback_control import FeedbackControl
+from control.auv_control import FeedbackControl
 
 
 def test_constant_turn_reference_converges_to_requested_rate():

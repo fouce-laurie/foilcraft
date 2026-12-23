@@ -6,7 +6,7 @@ from scipy.optimize import brentq
 from auv14.providers import load_model_parameters
 from auv14.drainage import configure,apply_feedback
 from auv14.dynamics import state_transition
-from auv14.v14_allocation import speed_rpm
+from control.control_allocation import speed_rpm
 
 
 def test_local_bracket_matches_original_global_root_and_keeps_parameters():

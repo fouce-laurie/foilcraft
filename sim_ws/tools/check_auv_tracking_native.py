@@ -16,7 +16,7 @@ from auv14.providers import load_model_parameters
 from auv14.drainage import configure, apply_feedback
 from auv14.dynamics import state_transition
 from auv14.v14_native import runtime
-from control.feedback_control import FeedbackControl
+from control.auv_control import FeedbackControl
 from navigation.auv_guidance import bounded_turn_path, track_bounded_path, passed_approach
 from navigation.los_guidance import calculate_los, terminal_loiter_course
 
@@ -46,10 +46,10 @@ def main():
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
     sources = [ROOT/'ros_ws/src/control/control'/n for n in
-               ('feedback_control.py','auv_lateral.py')]
+               ('auv_control.py','control_allocation.py')]
     sources += [ROOT/'ros_ws/src/navigation/navigation'/n for n in ('auv_guidance.py','los_guidance.py')]
     sources += [ROOT/'ros_ws/src/auv14_model/auv14'/n for n in
-                ('v14_allocation.py','v14_native.py','geometry.py','propulsion_mount.py')]
+                ('v14_native.py','geometry.py','propulsion_mount.py')]
     sources += [Path(__file__).resolve()]
     (out/'source_manifest.json').write_text(json.dumps({str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sources},indent=2))
     for f in sources:(out/f.name).write_bytes(f.read_bytes())

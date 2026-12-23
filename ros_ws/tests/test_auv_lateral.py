@@ -1,6 +1,6 @@
 import math
 import numpy as np
-from control.auv_lateral import lateral_reference
+from control.auv_control import lateral_reference
 
 
 def state(speed=1.5):

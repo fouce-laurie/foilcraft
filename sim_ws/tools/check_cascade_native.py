@@ -11,8 +11,10 @@ import numpy as np
 from auv14.providers import load_model_parameters
 from auv14.drainage import configure,apply_feedback
 from auv14.dynamics import state_transition
-from control.disturbance_pid import DisturbancePID
-from control.foil_height import foil_height_reference,foil_depths
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'ros_ws/tests'))
+from legacy_control.disturbance_pid import DisturbancePID
+from control.state_processing import foil_height_reference,foil_depths
 from navigation.los_guidance import calculate_los
 
 P=argparse.ArgumentParser(description=__doc__);P.add_argument('--current',type=float,nargs=3,default=[0.,.2,0.]);P.add_argument('--duration',type=float,default=35.);P.add_argument('--impulse',action='store_true');P.add_argument('--output',type=Path,required=True);P.add_argument('--delay',type=int,default=1);args=P.parse_args()
@@ -23,7 +25,7 @@ seed=json.loads((R/'sim_ws/verification/20261119_current_robustness/zero_control
 x=np.array(seed['state'],float);cmd=copy.deepcopy(seed['command']);dt=.02;substep=min(.005,float(seed['parameters']['model']['maximum_rk4_step']))
 control=DisturbancePID(p);control.parameters['native_v14']['surface_rate_deg_s']=90.
 down,pitch=foil_height_reference(50.,50.,p,.2);queue=[copy.deepcopy(cmd) for _ in range(args.delay)];idx=0;points=[[150.,0.,1.],[300.,40.,1.]];start=[0.,0.,1.];history=[];outcome='duration_reached';impulsed=False
-sources=[R/'ros_ws/src/control/control/disturbance_pid.py', R/'ros_ws/src/navigation/navigation/los_guidance.py']+[Path(__file__).resolve()];(out/'source_manifest.json').write_text(json.dumps({str(f.relative_to(R)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sources},indent=2))
+sources=[R/'ros_ws/tests/legacy_control/disturbance_pid.py', R/'ros_ws/src/navigation/navigation/los_guidance.py']+[Path(__file__).resolve()];(out/'source_manifest.json').write_text(json.dumps({str(f.relative_to(R)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sources},indent=2))
 (out/'arguments.json').write_text(json.dumps(vars(args),default=str,indent=2))
 for f in sources:(out/f.name).write_bytes(f.read_bytes())
 def rhs(y):

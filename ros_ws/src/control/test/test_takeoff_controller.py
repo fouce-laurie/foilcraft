@@ -3,7 +3,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock
 import numpy as np
-from control.takeoff_controller import EntryController, DeploymentController, EmergenceController, scheduled_controller
+from control.takeoff_control import EntryController, DeploymentController, EmergenceController, scheduled_controller
 
 
 class TakeoffTest(unittest.TestCase):

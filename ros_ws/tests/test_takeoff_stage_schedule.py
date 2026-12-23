@@ -2,7 +2,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
-from control.foil_height import foil_height_reference
+from control.state_processing import foil_height_reference
 
 from auv14.control import takeoff_open_loop_command
 from auv14.parameters import default_parameters

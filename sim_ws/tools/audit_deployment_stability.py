@@ -2,7 +2,7 @@
 """Offline original-V14 equilibrium/local feedback audit; not a flight test."""
 import argparse,importlib.util,json,math
 from itertools import product
-import auv14.v14_allocation as allocation
+import control.control_allocation as allocation
 from pathlib import Path
 from types import SimpleNamespace
 from copy import deepcopy
@@ -12,8 +12,8 @@ from scipy.linalg import expm
 from auv14.providers import load_model_parameters
 from auv14.drainage import configure,apply_feedback
 from auv14.dynamics import state_transition
-from control.feedback_control import FeedbackControl
-from control.foil_height import foil_height_reference
+from control.auv_control import FeedbackControl
+from control.state_processing import foil_height_reference
 
 root=Path(__file__).resolve().parents[2]
 p=load_model_parameters('auv14',str(root/'sim_ws/src/v14_native_bridge/config/v14_nominal.yaml'))

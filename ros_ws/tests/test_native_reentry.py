@@ -5,7 +5,7 @@ import sys
 import numpy as np
 import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src/control'))
-from control.native_reentry import NativeReentry
+from control.recovery_control import NativeReentry
 
 
 def sample(depth=-.7, speed=10., water=.01, folds=(50., 50.), now=0., identity='first', controller=None):

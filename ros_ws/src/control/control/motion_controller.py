@@ -32,14 +32,12 @@ from vehicle_interfaces.srv import SetLosGuidance
 from vehicle_interfaces.msg import (ActuatorCommand, ActuatorFeedback, SafetyCommand,
     ModeState, ModeTransitionRequest, ModeTransitionResult, NavigationStatus, BallastCommand, BallastState)
 from auv14.providers import load_model_parameters, model_functions
-from auv14.control import takeoff_open_loop_command
+from . import takeoff_control
+from .auv_control import FeedbackControl
 from .ballast_control import TakeoffDrainGate
-from .feedback_control import FeedbackControl
-from .takeoff_controller import EntryController, EmergenceController, scheduled_controller
-from .foil_height import foil_depths, foil_height_reference
-from .native_reentry import NativeReentry
-from .native_standby import NativeStandby
-from .current_feedback import CurrentFeedback
+from .recovery_control import NativeReentry, NativeStandby, coast_damping
+from .state_processing import CurrentFeedback, controller_snapshot, foil_depths, foil_height_reference
+from .takeoff_control import DeploymentController, takeoff_open_loop_command
 
 
 def euler(q):
@@ -93,10 +91,10 @@ class MotionController(Node):
         self.declare_parameter('sea_current_east_mps',0.)
         self.declare_parameter('sea_current_down_mps',0.)
         self.declare_parameter('dvl_current_enabled',False)
-        self.declare_parameter('foil_feedback_mode','model_inverse')
-        self.declare_parameter('pd_disturbance_observer',False)
+        self.declare_parameter('foil_feedback_mode','cascade_pd')
+        self.declare_parameter('pd_disturbance_observer',True)
         self.declare_parameter('synchronize_foil_feedback',False)
-        self.declare_parameter('pd_prediction_lead_s',.04)
+        self.declare_parameter('pd_prediction_lead_s',.02)
         self.declare_parameter('surface_rate_deg_s',90.)
         self.declare_parameter('lower_prop_pair',True)
         self.enabled = self.get_parameter('enable_control').value
@@ -123,7 +121,6 @@ class MotionController(Node):
             lookup_buoyancy(np.zeros(6),p)
         self.drainage_enabled=bool(self.get_parameter('drainage_enabled').value)
         self.require_pre_drain=bool(self.get_parameter('takeoff_require_drain_before_acceleration').value)
-        self.native_glide_transition_id=None
         self.takeoff_drain_gate=TakeoffDrainGate(
             self.get_parameter('takeoff_drain_min_fold_deg').value,
             self.get_parameter('takeoff_drain_min_speed_mps').value)
@@ -178,8 +175,8 @@ class MotionController(Node):
         self.current_feedback=CurrentFeedback()
         mode=str(self.get_parameter('foil_feedback_mode').value)
         rate=float(self.get_parameter('surface_rate_deg_s').value)
-        if mode not in ('model_inverse','cascade_pid','cascade_pd'):
-            raise ValueError('foil_feedback_mode must be model_inverse, cascade_pid or cascade_pd')
+        if mode != 'cascade_pd':
+            raise ValueError('S4 requires foil_feedback_mode=cascade_pd. Historical controllers are offline only.')
         if not math.isfinite(rate) or not 0.<rate<=90.:
             raise ValueError('surface_rate_deg_s must be in (0,90]')
         p.setdefault('native_v14',{}).update(foil_feedback_mode=mode,surface_rate_deg_s=rate,
@@ -289,15 +286,8 @@ class MotionController(Node):
         self.revoked=set()
         self.transition_gate_since=None
         self.transition_yaw_reference=None
-        self.takeoff_memory=None
-        self.takeoff_started=None
-        self.takeoff_start_depth=None
-        self.takeoff_entry_since=None
-        self.takeoff_stage=0
+        self.takeoff = takeoff_control.TakeoffRun()
         self.last_takeoff_command=None
-        self.s3_drain_hold_speed=None
-        self.s3_drain_hold_depth=None
-        self.s3_drain_hold_heading=None
         self.handoff_until=0.
         self.last_tick=None
         self.last_timing_warning=0.
@@ -334,7 +324,11 @@ class MotionController(Node):
         # 的航向参考、阶段进度或转换请求泄漏到新阶段。
         if (self.mode is None or (self.mode.state,self.mode.transition_id)!=(msg.state,msg.transition_id)):
             self.takeoff_drain_gate.reset()
-            self.native_glide_transition_id=None
+            if msg.state != 'S4':
+                self.takeoff = takeoff_control.TakeoffRun()
+            else:
+                # S4 的回放路径仍需要第五阶段调度记忆。
+                self.takeoff = takeoff_control.TakeoffRun(memory=self.takeoff.memory)
             if self.native_reentry.v15_flooding:
                 recovered = self.mode is not None and self.mode.state == 'S5' and msg.state == 'S2'
                 self.controller.parameters['native_v14'].update(
@@ -343,7 +337,6 @@ class MotionController(Node):
                 self.controller.depth_trim_rad = 0.
             self.native_reentry.reset()
             self.native_standby.reset()
-            self.controller.cascade.reset()
             self.controller.cascade_pd.reset()
             self.last_coherent_sample=None
         self.mode=msg; self.mode_received=self.get_clock().now().nanoseconds*1e-9
@@ -352,14 +345,6 @@ class MotionController(Node):
             if self.request is not None:self.revoked.add(self.request.transition_id)
             self.request=None; self.transition_gate_since=None
             self.transition_yaw_reference=None
-        if msg.state not in ('S3','S4'):
-            self.takeoff_memory=None; self.takeoff_started=None
-            self.takeoff_start_depth=None; self.takeoff_stage=0
-        if msg.state!='S3':
-            self.s3_drain_hold_speed=None
-            self.s3_drain_hold_depth=None
-            self.s3_drain_hold_heading=None
-        if msg.state!='S3': self.takeoff_entry_since=None
 
     def on_feedback(self,msg):
         cfg=self.controller.parameters.get('native_v14',{})
@@ -423,11 +408,8 @@ class MotionController(Node):
         if self.request is None or self.request.transition_id!=msg.transition_id:
             self.transition_gate_since=None
             self.transition_yaw_reference=None
-            self.takeoff_entry_since=None
-            self.takeoff_start_depth=None
-            self.s3_drain_hold_speed=None
-            self.s3_drain_hold_depth=None
-            self.s3_drain_hold_heading=None
+            if msg.from_state == 'S3':
+                self.takeoff = takeoff_control.TakeoffRun()
         self.request=msg
 
     def fresh(self,message,frame):
@@ -466,7 +448,6 @@ class MotionController(Node):
         if not valid:self.tick()
 
     def tick(self):
-        from .telemetry import controller_snapshot
         started=time.perf_counter()
         self.previous_controller_diagnostics=getattr(self.controller,'last_diagnostics',None)
         self.controller.last_diagnostics=None
@@ -529,10 +510,9 @@ class MotionController(Node):
         if elapsed is not None and elapsed<0.:
             self.controller.reset()
             self.takeoff_drain_gate.reset()
-            self.native_glide_transition_id=None
             self.stop_ballast()
-            self.takeoff_started=self.takeoff_entry_since=self.transition_gate_since=None
-            self.takeoff_memory=None
+            self.transition_gate_since=None
+            self.takeoff = takeoff_control.TakeoffRun()
             self.mcu_a_command_pub.publish(command)
             self.status_pub.publish(String(data='ROS control clock did not advance; control disabled'))
             return
@@ -634,137 +614,25 @@ class MotionController(Node):
                 # 先等待艇体姿态、速度、压载和折叠状态稳定；随后调用五阶段
                 # 起滑调度，逐步加速、展开水翼、修正姿态并转移升力。
                 if transition and self.mode.state=='S3':
-                    # Some connected/freely flooded tanks can empty only after
-                    # their openings emerge. Keep pumps running during S3, but
-                    # allow acceleration before full drainage when explicitly
-                    # configured. S3->S4 still requires measured drain completion.
-                    if self.require_pre_drain and self.drainage_enabled and self.takeoff_started is None and not self.ballast_drained():
-                        # Draining can take many seconds. The vehicle is still in
-                        # its AUV configuration during this interval, so keep
-                        # using the four-plane AUV controller to hold the entry
-                        # depth, heading and approach speed. Publishing an
-                        # enabled but zero-RPM command here let the provisional
-                        # ballast model change buoyancy with no vehicle control.
-                        if self.s3_drain_hold_speed is None:
-                            self.s3_drain_hold_speed=max(0.,float(state[6]))
-                            self.s3_drain_hold_depth=float(state[2])
-                            self.s3_drain_hold_heading=float(state[5])
-                        rpm,foils,rudder,_=EntryController.compute(self.controller,
-                            state,self.feedback,self.s3_drain_hold_speed,
-                            self.s3_drain_hold_depth,self.s3_drain_hold_heading,dt)
-                        command.enabled=True
-                        command.propeller_rpm=float(rpm)
-                        command.fixed_propeller_rpm=float(rpm)
-                        command.foil_deg=[float(value) for value in foils]
-                        command.rudder_deg=float(rudder)
-                        command.front_fold_deg=command.rear_fold_deg=0.
+                    draining = self.drainage_enabled and not self.ballast_drained()
+                    waiting = self.takeoff.entry(
+                        command, self.controller, state, self.feedback, now, dt, takeoff_course,
+                        pre_drain=self.require_pre_drain and draining,
+                        staging_speed=float(self.get_parameter('takeoff_staging_speed_mps').value),
+                        staging_depth=self.s3_staging_depth(), tank_neutral=self.tank_neutral)
+                    if waiting is not None:
+                        if self.require_pre_drain and draining:
+                            waiting += '; ' + self.ballast_drain_status()
                         self.mcu_a_command_pub.publish(command)
-                        self.status_pub.publish(String(data=(
-                            'S3 draining front/rear chambers under AUV depth/speed hold; '
-                            f'{self.ballast_drain_status()}')))
+                        self.status_pub.publish(String(data=waiting))
                         return
-                    if self.takeoff_started is None:
-                        blockers=self.s3_entry_blockers(state,self.feedback,takeoff_course)
-                        if not blockers:
-                            if self.takeoff_entry_since is None: self.takeoff_entry_since=now
-                        else:
-                            self.takeoff_entry_since=None
-                        if self.takeoff_entry_since is None or now-self.takeoff_entry_since<3.:
-                            # 接近零速时水翼几乎没有水动力控制能力，因此先用受限的
-                            # 纵向速度控制消除残余漂移。等待期间保持配置的水下待机深度；
-                            # 若先回到水面配平深度，缓慢的垂向瞬态可能在起滑前累积，
-                            # 随后第一阶段会在水翼仍收拢时要求较大的升力修正。
-                            rpm,entry_foils,entry_rudder,entry_allocation=EntryController.compute(self.controller,
-                                state,self.feedback,float(self.get_parameter('takeoff_staging_speed_mps').value),self.s3_staging_depth(),
-                                takeoff_course,dt)
-                            command.enabled=True; command.propeller_rpm=rpm
-                            command.fixed_propeller_rpm=rpm; command.foil_deg=entry_foils
-                            # A mixed mission enters S3 with forward flow and
-                            # nonzero trim. Clearing the calculated surfaces
-                            # during the readiness dwell removes depth/heading
-                            # control before acceleration has even started.
-                            command.rudder_deg=float(entry_allocation.get('main_rudder_deg',entry_rudder))
-                            command.glide_rudder_deg=float(entry_allocation.get('glide_rudder_deg',0.))
-                            command.front_fold_deg=command.rear_fold_deg=0.
-                            command.front_tank_m=self.tank_neutral[0]
-                            command.rear_tank_m=self.tank_neutral[1]
-                            reason='S3 waiting for stable AUV takeoff entry conditions'
-                            if blockers: reason+=': '+', '.join(blockers)
-                            self.mcu_a_command_pub.publish(command)
-                            status=String(); status.data=reason; self.status_pub.publish(status)
-                            return
-                        self.takeoff_started=now
-                        # 仿真桥首次施加力之前可能存在轻微垂向瞬态。加速和展开期间
-                        # 保持稳定后的实测深度；随着升力建立，再逐步转向水翼目标深度。
-                        self.takeoff_start_depth=float(state[2])
-                        self.takeoff_entry_since=None
-                    takeoff_memory=dict(self.takeoff_memory or {})
-                    takeoff_memory.update(rpm=self.feedback.propeller_rpm,
-                        fixed_rpm=self.feedback.fixed_propeller_rpm,
-                        fold=.5*(self.feedback.front_fold_deg+self.feedback.rear_fold_deg),
-                        foil_deg=np.asarray(self.feedback.foil_deg,dtype=float),
-                        rudder_deg=self.feedback.glide_rudder_deg,
-                        main_rudder_deg=self.feedback.rudder_deg)
-                    reference=float(takeoff_memory.get('yaw_reference',takeoff_course))
-                    if takeoff_guidance_ok:
-                        error=math.atan2(math.sin(takeoff_course-reference),
-                                         math.cos(takeoff_course-reference))
-                        reference+=float(np.clip(error,-math.radians(5.)*dt,
-                                                 math.radians(5.)*dt))
-                    takeoff_memory['yaw_reference']=reference
-                    self.takeoff_memory=takeoff_memory
-                    target_immersion=self.foil_immersion
-                    draining=self.drainage_enabled and not self.ballast_drained()
-                    v15=self.controller.parameters['native_v14'].get('model_version')==15
-                    if draining:
-                        # Clear the hull/vents while retaining ample wing
-                        # immersion. Losing tens of kilograms of water at the
-                        # final 20 cm flying height caused lift overshoot and
-                        # front-wing emergence. Finish draining before that lift.
-                        target_immersion=max(target_immersion,
-                            self.takeoff_options['drain_foil_immersion_m'])
-                    target_down,target_pitch=foil_height_reference(self.foil_fold_deg,self.foil_fold_deg,self.controller.parameters,target_immersion)
-                    surface_depth=self.takeoff_surface_depth_reference(state)
-                    if draining and v15 and min(self.feedback.front_fold_deg,self.feedback.rear_fold_deg)>=48.:
-                        # Hold at the vent-emergence depth while V15's pumps
-                        # drain the connected cabin. Delay the last climb
-                        # until the measured residual water is below the gate.
-                        target_down,surface_depth,target_pitch=EmergenceController.drain_targets(
-                            target_down,surface_depth,target_pitch,self.ballast)
-                    takeoff_options={**self.takeoff_options,
-                                     'surface_depth':surface_depth,
-                                     'flight_depth':target_down,
-                                     'pitch_reference_rad':target_pitch,
-                                     'external_surface_control':self.controller.parameters.get('native_v14',{}).get('enable',False)}
-                    command_vector,self.takeoff_memory,diag,_=takeoff_open_loop_command(
-                        state,(0.,0.),now-self.takeoff_started,dt,self.takeoff_memory,
-                        self.controller.parameters,{'staged_takeoff_enable':True,**takeoff_options})
-                    command.enabled=True
-                    command.propeller_rpm=float(command_vector[2])
-                    command.fixed_propeller_rpm=float(self.takeoff_memory['fixed_rpm'])
-                    command.front_fold_deg=float(command_vector[0])
-                    command.rear_fold_deg=float(command_vector[1])
-                    command.foil_deg=[float(x) for x in self.takeoff_memory['foil_deg']]
-                    command.rudder_deg=float(command_vector[3])
-                    command.glide_deploy=float(command_vector[8])
-                    command.glide_rudder_deg=float(command_vector[9])
-                    if takeoff_options['external_surface_control']:
-                        deployed=self.native_takeoff_glide(int(diag['stage']),state)
-                        policy=scheduled_controller(diag['stage'])
-                        rpm,foils,rudder,allocation=policy.compute(
-                            self.controller,state,self.feedback,diag,takeoff_course,dt,
-                            deployed,target_pitch,draining)
-                        command.propeller_rpm=float(rpm);command.foil_deg=foils
-                        command.fixed_propeller_rpm=float(rpm)
-                        command.rudder_deg=allocation['main_rudder_deg']
-                        command.glide_rudder_deg=allocation['glide_rudder_deg']
-                        self.takeoff_memory.update(rpm=float(rpm),fixed_rpm=command.fixed_propeller_rpm,foil_deg=np.asarray(foils),
-                            rudder_deg=command.glide_rudder_deg,main_rudder_deg=command.rudder_deg)
-                    else:
-                        self.open_loop_reference = dict(target_speed_mps=diag['speed_reference'],
-                            target_down_m=diag['depth_reference'], target_heading_rad=self.takeoff_memory['yaw_reference'])
+                    diag = self.takeoff.advance(
+                        command, self.controller, state, self.feedback, now, dt, takeoff_course,
+                        takeoff_guidance_ok=takeoff_guidance_ok, transition_id=self.request.transition_id,
+                        options=self.takeoff_options, fold_deg=self.foil_fold_deg,
+                        immersion=self.foil_immersion, draining=draining, ballast=self.ballast)
+                    self.open_loop_reference = self.takeoff.open_loop_reference
                     self.last_takeoff_command=deepcopy(command)
-                    self.takeoff_stage=int(diag['stage'])
                     reason=(f"takeoff stage {diag['stage']}/5; "
                             f"fold {diag['deploy_weight']:.0%}; lift transfer {diag['lift_transfer']:.0%}")
                     if (diag['stage'] in (2,3,4) and not diag['progress_speed_ok']):
@@ -826,7 +694,6 @@ class MotionController(Node):
                     command.front_fold_deg=command.rear_fold_deg=float(plan['fold_deg'])
                     if (coast and 0. <= state[6] < 1.
                             and abs(state[3]) < math.radians(3.)):
-                        from .native_reentry import coast_damping
                         command.foil_deg, command.rudder_deg, command.glide_rudder_deg = coast_damping(
                             state, self.feedback, foils, dt, cfg['surface_rate_deg_s'], plan['glide'])
                         self.controller.last_diagnostics.update(
@@ -900,7 +767,7 @@ class MotionController(Node):
                 if glide:
                     # 继续使用起滑阶段的横滚、俯仰和深度分配器，避免模态
                     # 切换瞬间突然换成另一套水翼/舵耦合解算而产生控制跳变。
-                    memory=dict(self.takeoff_memory or {})
+                    memory=dict(self.takeoff.memory or {})
                     reference=float(memory.get('yaw_reference',state[5]))
                     heading=course-math.atan2(state[7],max(abs(state[6]),.1))
                     error=math.atan2(math.sin(heading-reference),math.cos(heading-reference))
@@ -916,14 +783,14 @@ class MotionController(Node):
                         self.feedback.rear_fold_deg,self.controller.parameters,self.foil_immersion)
                     options={**self.takeoff_options,'flight_depth':target_down,'pitch_reference_rad':target_pitch,
                              'post_takeoff_speed_target':float(speed)}
-                    vector,self.takeoff_memory,flight_diag,_=takeoff_open_loop_command(
+                    vector,self.takeoff.memory,flight_diag,_=takeoff_open_loop_command(
                         state,(0.,0.),1.,dt,memory,self.controller.parameters,options)
                     self.open_loop_reference = dict(target_speed_mps=flight_diag['speed_reference'],
-                        target_down_m=flight_diag['depth_reference'], target_heading_rad=self.takeoff_memory['yaw_reference'])
+                        target_down_m=flight_diag['depth_reference'], target_heading_rad=self.takeoff.memory['yaw_reference'])
                     command.enabled=True; command.propeller_rpm=float(vector[2])
-                    command.fixed_propeller_rpm=float(self.takeoff_memory['fixed_rpm'])
+                    command.fixed_propeller_rpm=float(self.takeoff.memory['fixed_rpm'])
                     command.front_fold_deg=float(vector[0]); command.rear_fold_deg=float(vector[1])
-                    command.foil_deg=[float(v) for v in self.takeoff_memory['foil_deg']]
+                    command.foil_deg=[float(v) for v in self.takeoff.memory['foil_deg']]
                     command.rudder_deg=float(vector[3])
                     command.glide_deploy=float(vector[8]); command.glide_rudder_deg=float(vector[9])
                     self.mcu_a_command_pub.publish(command)
@@ -988,7 +855,7 @@ class MotionController(Node):
         # 通过 MCU_B 的 SafetyCommand 输出。
         if not command.enabled:
             self.controller.reset(); self.transition_gate_since=None
-            self.takeoff_entry_since=None
+            self.takeoff.entry_since=None
         safety=SafetyCommand(); safety.header=command.header
         safety.emergency_stop=self.emergency or (self.mode is not None and self.mode.state=='S6')
         self.mcu_a_command_pub.publish(command)
@@ -1118,29 +985,9 @@ class MotionController(Node):
         return self.transition_yaw_reference
 
     def s3_entry_blockers(self,state,feedback,course=None):
-        """列出进入起滑程序前尚未满足的稳定条件，供状态机与运行状态显示。"""
-        # 允许少量纵向漂移，由限幅速度控制器制动。旧的 0.5 m/s 门限会让
-        # Stonefish 水面配平状态下的状态机一直停留在 S3。
-        parameters=getattr(getattr(self,'controller',None),'parameters',{})
-        current=parameters.get('env',{}).get('current_n',[0.,0.,0.])
-        relative=np.asarray(state[6:9])-rotation_321(*state[3:6]).T@np.asarray(current)
-        limits=(('roll_deg',abs(math.degrees(state[3])),5.),
-                ('pitch_deg',abs(math.degrees(state[4])),5.),
-                ('surge_mps',abs(relative[0]),2.),('sway_mps',abs(relative[1]),.1),
-                ('heave_mps',abs(relative[2]),.2),
-                ('angular_rate_rps',float(np.max(np.abs(state[9:12]))),.1),
-                ('staging_depth_error_m',abs(state[2]-self.s3_staging_depth()),.15),
-                ('front_fold',abs(feedback.front_fold_deg),2.),
-                ('rear_fold',abs(feedback.rear_fold_deg),2.),
-                ('front_tank',abs(feedback.front_tank_m-self.tank_neutral[0]),.01),
-                ('rear_tank',abs(feedback.rear_tank_m-self.tank_neutral[1]),.01))
-        blockers=[f'{name}={value:.3f}>{limit:.3f}' for name,value,limit in limits
-                  if value>limit]
-        if course is not None:
-            actual_course=state[5]+math.atan2(state[7],max(abs(state[6]),.1))
-            heading_error=abs(math.degrees(math.atan2(math.sin(actual_course-course),math.cos(actual_course-course))))
-            if heading_error>5.:blockers.append(f'course_error_deg={heading_error:.3f}>5.000')
-        return blockers
+        params = getattr(getattr(self, 'controller', None), 'parameters', {})
+        return takeoff_control.s3_entry_blockers(state, feedback, course, params,
+                                             self.s3_staging_depth(), self.tank_neutral)
 
     def s3_staging_depth(self):
         """S3 稳定等待期间，使用起滑计划配置的待机深度。"""
@@ -1151,40 +998,29 @@ class MotionController(Node):
         if self.mode.state=='S4':return True
         if self.mode.state in ('S3','S5'):
             lowered=bool(getattr(self.feedback,'prop_pair_lowered',False))
-            deploying=(self.mode.state=='S3' and state[6]>=3.5 and
-                       min(self.feedback.front_fold_deg,self.feedback.rear_fold_deg)>=10.)
+            deploying = self.mode.state == 'S3' and DeploymentController.lower_propellers(state, self.feedback)
             return bool(lowered or deploying)
         return False
 
+    @property
+    def native_glide_transition_id(self):
+        return self.takeoff.glide_id
+
+    @native_glide_transition_id.setter
+    def native_glide_transition_id(self, identity):
+        self.takeoff.glide_id = identity
+
     def native_takeoff_glide(self,stage,state):
-        # This is a one-way allocation/propulsion handoff within an authorized
-        # S3 transition. A speed dip must not toggle the allocation geometry.
-        identity=self.request.transition_id
-        speed_gate=min(8.5,.85*self.takeoff_options['post_takeoff_speed_target'])
-        if (stage>=3 and state[6]>=speed_gate and
-                min(self.feedback.front_fold_deg,self.feedback.rear_fold_deg)>45.):
-            self.native_glide_transition_id=identity
-        return bool(self.native_glide_transition_id and self.native_glide_transition_id==identity)
+        identity = self.request.transition_id
+        self.native_glide_transition_id = takeoff_control.native_takeoff_glide(
+            stage, state, self.feedback, self.takeoff_options, identity, self.native_glide_transition_id)
+        return bool(identity and self.native_glide_transition_id == identity)
 
     def takeoff_surface_depth_reference(self,state):
-        """升力逐步转移前，保持进入 S3 时记录的稳定深度。"""
-        if (self.controller.parameters.get('native_v14',{}).get('model_version')==15
-                and self.feedback is not None and self.takeoff_start_depth is not None
-                and min(self.feedback.front_fold_deg,self.feedback.rear_fold_deg)<self.foil_fold_deg-2.):
-            # Keep the hull and wings wet through deployment. The V15 drain
-            # jets and emerging hull otherwise consume pitch authority before
-            # the larger rear wing reaches its working position.
-            return float(self.takeoff_start_depth)
-        if self.controller.parameters.get('native_v14',{}).get('enable',False) and self.feedback is not None and min(self.feedback.front_fold_deg,self.feedback.rear_fold_deg)>10.:
-            # A drained hull cannot remain at its floating draft while the
-            # deployed wings build lift. Move the deployment reference with
-            # measured geometry, retaining deeper foils than final flight.
-            down,_=foil_height_reference(self.feedback.front_fold_deg,self.feedback.rear_fold_deg,
-                self.controller.parameters,self.takeoff_options['drain_foil_immersion_m'])
-            return max(float(down),float(state[2])-.10)
-        if self.takeoff_start_depth is not None:
-            return float(self.takeoff_start_depth)
-        return float(state[2])
+        start = self.takeoff.start_depth if hasattr(self, 'takeoff') else self.takeoff_start_depth
+        return takeoff_control.takeoff_surface_depth_reference(
+            state, self.feedback, self.controller.parameters, start,
+            getattr(self, 'foil_fold_deg', None), getattr(self, 'takeoff_options', {}))
 
     def s3_entry_ready(self,state,feedback):
         """当姿态、速度、折叠机构和压载反馈均在起滑门限内时返回真。"""
@@ -1208,10 +1044,9 @@ class MotionController(Node):
         gate=(max(abs(f.front_fold_deg-target_fold),abs(f.rear_fold_deg-target_fold))<1.
               and abs(state[3])<math.radians(8) and abs(state[4])<math.radians(8))
         if self.mode.state=='S3':
-            depths=foil_depths(state,f.front_fold_deg,f.rear_fold_deg,self.controller.parameters)
-            gate=(gate and (not self.drainage_enabled or self.ballast_drained()) and self.takeoff_stage>=5 and np.max(np.abs(depths-self.foil_immersion))<.12
-                  and state[6]>=self.takeoff_options['speed_target']
-                  and self.takeoff_memory is not None and self.takeoff_memory['lift_transfer_progress']>=1.)
+            gate = (gate and (not self.drainage_enabled or self.ballast_drained())
+                    and self.takeoff.ready_for_cruise(state, f, self.controller.parameters,
+                                                      self.foil_immersion, self.takeoff_options['speed_target']))
         else:
             down_speed=float(rotation_321(*state[3:6])[2]@state[6:9])
             target = self.auv_handoff_depth if self.drainage_enabled else self.auv_surface_trim_depth

@@ -24,7 +24,7 @@ def test_original_v14_frozen_acceleration_and_surface_angle_mapping(record):
 
 @pytest.mark.parametrize('acceleration,expected',[(1.,0.),(-1.,6800.)])
 def test_rpm_saturation_returns_ros_compatible_float(monkeypatch,acceleration,expected):
-    from auv14 import v14_allocation
+    from control import control_allocation as v14_allocation
     def constant_acceleration(*args,**kwargs):
         derivative=np.zeros(12);derivative[6]=acceleration
         return derivative
@@ -35,7 +35,7 @@ def test_rpm_saturation_returns_ros_compatible_float(monkeypatch,acceleration,ex
 
 
 def test_stalled_flaps_recover_toward_attached_branch_without_breaking_slew_limit():
-    from auv14.v14_allocation import allocate, attached_flow_limits
+    from control.control_allocation import allocate, attached_flow_limits
     p=load_model_parameters('auv14',str(ROOT/'sim_ws/src/v14_native_bridge/config/v14_nominal.yaml'))
     configure(p,True);apply_feedback(p,[.001]*2,[0.,0.])
     state=np.zeros(12);state[6]=4.;state[8]=4.*np.tan(np.deg2rad(12.))
@@ -52,7 +52,7 @@ def test_stalled_flaps_recover_toward_attached_branch_without_breaking_slew_limi
 
 
 def test_saturated_main_rudder_recovers_its_original_model_derivative():
-    from auv14.v14_allocation import allocate
+    from control.control_allocation import allocate
     p=load_model_parameters('auv14',str(ROOT/'sim_ws/src/v14_native_bridge/config/v14_nominal.yaml'))
     configure(p,True)
     p['native_v14']['attached_flow_limits_enable']=True
@@ -75,7 +75,7 @@ def test_saturated_main_rudder_recovers_its_original_model_derivative():
 @pytest.mark.parametrize('fold,speed,down',[(0.,1.5,1.),(20.,4.,-.05),(50.,10.,-.726)])
 def test_measured_sideslip_does_not_create_commanded_turn_rate(fold,speed,down):
     from types import SimpleNamespace
-    from control.feedback_control import FeedbackControl
+    from control.auv_control import FeedbackControl
     p=load_model_parameters('auv14',str(ROOT/'sim_ws/src/v14_native_bridge/config/v14_nominal.yaml'))
     configure(p,True)
     if fold:apply_feedback(p,[0.,0.],[0.,0.])
@@ -138,7 +138,7 @@ def test_paired_mount_move_is_reversible_and_reaches_native_thrust_moment():
 
 def test_lateral_envelope_recovery_restores_flow_then_returns_to_mission_speed():
     from types import SimpleNamespace
-    from control.feedback_control import FeedbackControl
+    from control.auv_control import FeedbackControl
     p=load_model_parameters('auv14',str(ROOT/'sim_ws/src/v14_native_bridge/config/v14_nominal.yaml'))
     configure(p,True)
     f=SimpleNamespace(front_fold_deg=0.,rear_fold_deg=0.,front_tank_m=.04,rear_tank_m=.04,
@@ -160,7 +160,7 @@ def test_lateral_envelope_recovery_restores_flow_then_returns_to_mission_speed()
 
 def test_low_cruise_turn_acquires_water_flow_but_zero_speed_request_is_preserved():
     from types import SimpleNamespace
-    from control.feedback_control import FeedbackControl
+    from control.auv_control import FeedbackControl
     p=load_model_parameters('auv14',str(ROOT/'sim_ws/src/v14_native_bridge/config/v14_nominal.yaml'))
     configure(p,True)
     f=SimpleNamespace(front_fold_deg=0.,rear_fold_deg=0.,front_tank_m=.04,rear_tank_m=.04,
@@ -176,8 +176,8 @@ def test_low_cruise_turn_acquires_water_flow_but_zero_speed_request_is_preserved
 
 def test_paired_thrust_and_planes_are_allocated_with_the_same_pitch_moment():
     from auv14.propulsion_mount import update_mount
-    from auv14.v14_allocation import allocate,speed_rpm
-    from control.cascade_pd import CascadePD
+    from control.control_allocation import allocate,speed_rpm
+    from control.foil_control import CascadePD
     p=load_model_parameters('auv14',str(ROOT/'sim_ws/src/v14_native_bridge/config/v14_nominal.yaml'))
     configure(p,True);apply_feedback(p,[0.,0.],[0.,0.]);update_mount(p,True)
     x=np.zeros(12);x[2]=-.7262354958783346;x[4]=.04005612517843345

@@ -7,7 +7,7 @@ from auv14.providers import load_model_parameters
 from auv14.drainage import configure,apply_feedback
 from auv14.dynamics import state_transition
 from auv14.rigid_body import rotation_321
-from auv14.v14_allocation import attached_flow_limits
+from control.control_allocation import attached_flow_limits
 ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('telemetry',type=Path);ap.add_argument('--time',type=float,required=True);ap.add_argument('--output',type=Path,required=True)
 a=ap.parse_args();rows=[json.loads(s) for s in a.telemetry.read_text().splitlines()];r=min(rows,key=lambda r:abs(r['elapsed_s']-a.time));root=Path(__file__).resolve().parents[2]
 p=load_model_parameters('auv14',str(root/'sim_ws/src/v14_native_bridge/config/v14_nominal.yaml'));configure(p,True)

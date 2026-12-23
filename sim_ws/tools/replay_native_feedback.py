@@ -10,10 +10,12 @@ from types import SimpleNamespace
 import numpy as np
 from auv14.providers import load_model_parameters
 from auv14.drainage import configure,apply_feedback
-from control.feedback_control import FeedbackControl
-from control.reentry_schedule import ControlledReentry
-from control.native_reentry import NativeReentry
-from control.foil_height import foil_height_reference,foil_depths
+from control.auv_control import FeedbackControl
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'ros_ws/tests'))
+from legacy_control.reentry_schedule import ControlledReentry
+from control.recovery_control import NativeReentry
+from control.state_processing import foil_height_reference,foil_depths
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('case',type=Path)
@@ -40,7 +42,7 @@ parser.add_argument('--output',type=Path,required=True)
 args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
 root=Path(__file__).resolve().parents[2];deploy=root/'sim_ws/native/auv_model_v14/stonefish_v14'
 (args.output/'arguments.json').write_text(json.dumps(vars(args),default=str,indent=2))
-sources=[root/'ros_ws/src/control/control'/name for name in ('feedback_control.py','reentry_schedule.py','native_reentry.py')]+[Path(__file__).resolve()]
+sources=[root/'ros_ws/src/control/control'/name for name in ('auv_control.py','recovery_control.py')]+[root/'ros_ws/tests/legacy_control/reentry_schedule.py']+[Path(__file__).resolve()]
 snapshot=args.output/'source';snapshot.mkdir(exist_ok=True)
 for source in sources:(snapshot/source.name).write_bytes(source.read_bytes())
 (args.output/'source_manifest.json').write_text(json.dumps({str(path.relative_to(root)):hashlib.sha256(path.read_bytes()).hexdigest() for path in sources},indent=2))

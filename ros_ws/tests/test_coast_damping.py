@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 import numpy as np
 import pytest
-from control.native_reentry import coast_damping
+from control.recovery_control import coast_damping
 
 
 @pytest.mark.parametrize("sign", [-1., 1.])
@@ -30,7 +30,7 @@ def test_damping_retains_fore_aft_collectives_and_limits_rudder():
 
 
 def test_reentry_slew_only_limits_increases():
-    from control.feedback_control import limit_start_rpm
+    from control.auv_control import limit_start_rpm
     measured = SimpleNamespace(propeller_rpm=400., fixed_propeller_rpm=380.)
     assert limit_start_rpm(2500., measured, .04) == 420.
     assert limit_start_rpm(2500., measured, .2) == 480.
@@ -39,7 +39,7 @@ def test_reentry_slew_only_limits_increases():
 
 
 def test_depth_trim_bounded_quiet_and_released():
-    from control.feedback_control import update_depth_trim
+    from control.auv_control import update_depth_trim
     trim = 0.
     for _ in range(1000):
         trim = update_depth_trim(trim, .1, 0., .7, 1.5, 0., .04, False)

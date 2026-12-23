@@ -8,8 +8,8 @@ from auv14.providers import load_model_parameters
 from auv14.drainage import configure, apply_feedback
 from auv14.dynamics import state_transition
 from auv14.rigid_body import rotation_321, euler_rate_matrix
-from auv14.v14_allocation import limits
-from control.foil_height import foil_height_reference
+from control.control_allocation import limits
+from control.state_processing import foil_height_reference
 
 root=Path(__file__).resolve().parents[2]
 parser=argparse.ArgumentParser()

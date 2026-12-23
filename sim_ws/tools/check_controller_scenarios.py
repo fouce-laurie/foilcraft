@@ -105,7 +105,7 @@ def main(case):
    (case_dir/'environment.json').write_text(json.dumps({'frame':'NED','plant_current_mps':s['parameters']['env']['current_n'],'controller_nominal_file':str(Path(args.nominal).resolve()),'current_injected_into_controller_nominal':False,'simulated_dvl_current_available_only_underwater':True},indent=2))
   if warm:
    from auv14.providers import load_model_parameters
-   from control.foil_height import foil_height_reference
+   from control.state_processing import foil_height_reference
    from scipy.optimize import least_squares
    import numpy as np
    nominal=load_model_parameters('auv14',str(Path(args.nominal).resolve()))

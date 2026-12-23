@@ -1,25 +1,59 @@
-"""基于测量状态和执行器反馈的 V8 模型反算控制器。
-
-本文件实现 AUV 模态及水翼巡航模态共用的反馈控制计算。控制器不读取
-Stonefish 真值，而只使用导航系统给出的艇体状态和执行器反馈。
-
-控制计算分成两部分：
-1. 根据目标速度误差形成期望纵向加速度，再反解推进器转速；
-2. 根据深度、横滚、俯仰、航向误差形成期望加速度，再用局部动力学模型
-   求解四片主水翼和一片舵的角度分配。
-
-这里的姿态/深度反馈是 PD 型（比例项 + 速度/角速度阻尼项），没有积分项。
-执行器实际的速度限制由 MCU 或仿真桥执行；本控制器还会限制每次计算的
-目标变化量，避免下发指令突然跳变。
-"""
-from copy import deepcopy
-from .takeoff_controller import DeploymentController
+"""S2 水下航行与过渡阶段共用的反馈反算。S4 巡航计算委托给 foil_control。"""
 import math
-import os,json,time
 import numpy as np
+from auv14.rigid_body import rotation_321, euler_rate_matrix
+from copy import deepcopy
+from .takeoff_control import DeploymentController
+from .foil_control import CascadePD
+import os,json,time
 from scipy.optimize import brentq, lsq_linear
 from auv14.dynamics import state_transition
-from auv14.rigid_body import rotation_321, euler_rate_matrix
+
+
+def lateral_reference(state, course, current_n, rudder_effectiveness=1.):
+    """Lateral-state feedback for the stowed original V14 configuration.
+
+    At 1.5 m/s the original model's [sway, yaw-rate] linearization is
+    A=[[-.4986,-.6574],[-.7680,.04177]], B=[.000234,-.005410] per rudder degree.
+    A yaw-acceleration inverse alone loses its feedback derivative on the rudder's
+    CY plateau. Feed back both measured sway and yaw rate directly, while the main
+    planes retain roll/pitch allocation. Gains are in degrees/(m/s) and degrees/(rad/s),
+    scaled inversely with forward water speed. They do not increase actuator limits."""
+    x = np.asarray(state, float)
+    relative = x[6:9]-rotation_321(*x[3:6]).T@np.asarray(current_n, float)
+    rate = float((euler_rate_matrix(*x[3:5])@x[9:12])[2])
+    # Course is over ground; the stabilizing sway feedback is through water.
+    heading = course-math.atan2(x[7], max(abs(x[6]), .1))
+    error = math.remainder(heading-x[5], 2.*math.pi)
+    effectiveness=float(np.clip(rudder_effectiveness,.05,1.))
+    # Authority depends on water-relative flow. During initial immersion keep
+    # the established pitch/heave envelope: a partially wet tail's local
+    # derivative alone does not certify a stable sustained turn.
+    blockers=[]
+    if relative[0] <= .8: blockers.append('等待相对水速超过 0.8 m/s')
+    if x[2] <= .65: blockers.append('等待进入 0.65 m 以下的转弯浸深')
+    if rudder_effectiveness < .15: blockers.append('等待方向舵有效浸水')
+    if abs(x[4]) >= math.radians(5.): blockers.append('等待俯仰恢复至 5° 内')
+    if abs(relative[2]) >= .1: blockers.append('等待垂向相对水速恢复至 0.1 m/s 内')
+    ready = not blockers
+    maximum = effectiveness*math.radians(2.5)*min(1., max(relative[0], 0.)/1.5)
+    # A sustained turn builds sway; the slender hull's Munk moment can then
+    # exceed the tail's bounded lift. Reduce the reference before that state,
+    # instead of waiting for a saturated yaw-acceleration allocation to fail.
+    normalized_sway=abs(relative[1])*1.5/max(abs(relative[0]),.3)
+    maximum*=float(np.clip((.065-normalized_sway)/.035,.25,1.))
+    turn = float(np.clip(.3*error, -maximum, maximum)) if ready else 0.
+    scale = 1.5/max(abs(relative[0]), .3)/effectiveness
+    rudder = float(np.clip(scale*(243.*(rate-turn)-143.*relative[1]), -20., 20.))
+    return rudder, dict(turn_rate_reference_rad_s=turn,
+                       turn_rate_limit_rad_s=maximum,
+                       rudder_effectiveness=effectiveness,
+                       heading_reference_rad=heading,
+                       heading_error_rad=error,
+                       relative_sway_mps=float(relative[1]),
+                       relative_forward_mps=float(relative[0]),
+                       turn_status='；'.join(blockers) if blockers else '有舵效，跟踪航迹',
+                       turn_reference_enabled=bool(ready))
 
 
 def limit_start_rpm(target, feedback, dt):
@@ -39,7 +73,7 @@ def update_depth_trim(trim, error, down_rate, depth, speed, pitch, dt, recoverin
 
 
 class FeedbackControl:
-    """根据 V8 动力学模型，把期望艇体加速度分配给推进器、舵和水翼。"""
+    """共用反馈入口，保留跨周期的控制记忆和过渡阶段扰动估计。"""
 
     def __init__(self, parameters, gains=None, dynamics=state_transition):
         self.parameters=deepcopy(parameters)
@@ -54,9 +88,6 @@ class FeedbackControl:
                     'yaw_reference_rate_limit_rad_s':math.radians(10.)}
         self.gains.update(gains or {})
         self.reset()
-        from .disturbance_pid import DisturbancePID
-        self.cascade = DisturbancePID(self.parameters)
-        from .cascade_pd import CascadePD
         self.cascade_pd = CascadePD(self.parameters)
         self.transition_load = CascadePD(self.parameters)
         self.transition_load_phase = None
@@ -64,8 +95,6 @@ class FeedbackControl:
     def reset(self):
         if hasattr(self, 'cascade_pd'):
             self.cascade_pd.reset()
-        if hasattr(self, 'cascade'):
-            self.cascade.reset()
         if hasattr(self, 'transition_load'):
             self.transition_load.reset()
             self.transition_load_phase=None
@@ -129,10 +158,9 @@ class FeedbackControl:
         if not auv_tracking:
             self.auv_recovering=False
             self.auv_recovery_quiet_s=0.
-        if (glide and not attitude_priority and cfg.get('foil_feedback_mode') in ('cascade_pid', 'cascade_pd')
+        if (glide and not attitude_priority and cfg.get('foil_feedback_mode') == 'cascade_pd'
                 and phase=='S4'):
-            cascade=self.cascade_pd if cfg['foil_feedback_mode']=='cascade_pd' else self.cascade
-            result=cascade.compute(state,feedback,speed,down,course,dt,pitch_reference_rad,
+            result=self.cascade_pd.compute(state,feedback,speed,down,course,dt,pitch_reference_rad,
                 paired=True if paired_thrust is None else paired_thrust)
             if self.trace_path and time.monotonic()-self.trace_last>=.2:
                 self.trace_last=time.monotonic()
@@ -252,7 +280,7 @@ class FeedbackControl:
                           -self.gains['yaw_kp']*yaw_error-self.gains['yaw_kd']*(euler_rate[2]-heading_rate)])
         desired=np.clip(desired,[-2.,-.8,-.8,-.8],[2.,.8,.8,.8])
         if p.get('native_v14',{}).get('enable',False):
-            from auv14.v14_allocation import allocate,speed_rpm
+            from .control_allocation import allocate,speed_rpm
             actual6=np.r_[np.asarray(feedback.foil_deg),feedback.rudder_deg,feedback.glide_rudder_deg]
             command[3]=feedback.rudder_deg;command[9]=feedback.glide_rudder_deg
             load=np.zeros(4)
@@ -269,7 +297,6 @@ class FeedbackControl:
                 desired[1]=-6.*state[3]-4.*euler_rate[0]
             auv_rudder=None
             if auv_tracking:
-                from .auv_lateral import lateral_reference
                 relative=nu[:3]-R.T@np.asarray(p['env']['current_n'])
                 tail=p['rudder']
                 axis=np.asarray(tail['axis_b'],float)
@@ -357,10 +384,13 @@ class FeedbackControl:
                     relative=nu[:3]-R.T@np.asarray(p['env']['current_n'])
                     policy=takeoff_policy or DeploymentController
                     weights=policy.attitude(desired,state,euler_rate,pitch_reference_rad,yaw_error,relative)
+            surface_rate = 90. if auv_tracking else 15.
+            if v15_deployed_takeoff:
+                surface_rate = (takeoff_policy or DeploymentController).deployed_rate_deg_s
             angles,diag=allocate(state,command,p,actual6,desired-load,dt,weights=weights,
                 # The transitioning inverse loop retains its validated
                 # reference slew; the flight cascade uses the faster servos.
-                rate=min(90. if auv_tracking else 45. if v15_deployed_takeoff else 15.,
+                rate=min(surface_rate,
                          float(p['native_v14'].get('surface_rate_deg_s',90.))),
                 rudder_rate=min(90. if auv_tracking else 60.,float(p['native_v14'].get('surface_rate_deg_s',90.))),
                 rudder_target=auv_rudder,

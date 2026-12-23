@@ -4,7 +4,7 @@ import argparse,json,hashlib,math
 from pathlib import Path
 import numpy as np
 p=argparse.ArgumentParser();p.add_argument('directory',type=Path);a=p.parse_args();root=Path(__file__).resolve().parents[2];out=a.directory
-core=['ros_ws/src/control/control/cascade_pd.py','ros_ws/src/control/control/native_reentry.py','ros_ws/src/control/control/feedback_control.py','ros_ws/src/control/control/disturbance_pid.py','ros_ws/src/control/control/current_feedback.py','ros_ws/src/control/control/motion_controller.py','ros_ws/src/auv14_model/auv14/v14_allocation.py','sim_ws/src/v14_native_bridge/v14_native_bridge/runtime.py','sim_ws/src/v14_native_bridge/config/native_ros.yaml','sim_ws/tools/v14_ros_command.m','sim_ws/native/auv_model_v14/stonefish_v14/matlab/v14_ros_command.m']
+core=['ros_ws/src/control/control/foil_control.py','ros_ws/src/control/control/recovery_control.py','ros_ws/src/control/control/auv_control.py','ros_ws/src/control/control/takeoff_control.py','ros_ws/src/control/control/ballast_control.py','ros_ws/src/control/control/state_processing.py','ros_ws/src/control/control/motion_controller.py','ros_ws/src/control/control/control_allocation.py','sim_ws/src/v14_native_bridge/v14_native_bridge/runtime.py','sim_ws/src/v14_native_bridge/config/native_ros.yaml','sim_ws/tools/v14_ros_command.m','sim_ws/native/auv_model_v14/stonefish_v14/matlab/v14_ros_command.m']
 manifest=json.load((out/'source_manifest.json').open());changed=[f for f in core if manifest.get(f)!=hashlib.sha256((root/f).read_bytes()).hexdigest()];cases=[]
 for folder in sorted(out.glob('[0-9][0-9]_*')):
  if not (folder/'result.json').exists():continue

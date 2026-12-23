@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 import numpy as np
-from control.telemetry import controller_snapshot
+from control.state_processing import controller_snapshot
 
 
 def test_inactive_controller_does_not_report_previous_allocation_or_valid_air_current():

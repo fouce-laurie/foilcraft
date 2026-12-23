@@ -1,19 +1,33 @@
-"""Cascade of position/attitude P and measured-rate P: equivalent to PD.
-
-No integral or acceleration-error feedback is used. A filtered residual observer
-compensates unknown loads independently of the PD feedback. The original
-V14 model predicts transport delay and allocates bounded actuator commands.
-"""
-from copy import deepcopy
+"""S4 水翼巡航。CascadePD 实现串级 PD、扰动观测和推进器联合分配。"""
 import math
 import numpy as np
+from copy import deepcopy
 from auv14.rigid_body import rotation_321, euler_rate_matrix
 from auv14.dynamics import state_transition
-from auv14.v14_allocation import allocate
-from .foil_lateral import lateral_bank_reference
+from .control_allocation import allocate
+
+
+def lateral_bank_reference(sway, yaw_rate, turn_rate, horizontal_speed):
+    """Lateral damping for the original V14 deployed foils near 10 m/s.
+
+    After the inner roll loop balances foil torque, the original RHS linearization
+    for [sway m/s, yaw rad/s] is A=[[-.2884,-9.5242],[.01523,-.5474]],
+    B=[1.0919,1.6422] per bank radian. Place this pair near [-.8,-1.0]
+    instead of assuming an aircraft's speed/g bank-to-turn relationship. The
+    independent yaw authority of the flying surfaces is very small; attempting to
+    invert it drives diagonal flaps to their limits. This reference retains the
+    bounded roll/depth/pitch allocation and uses measured navigation only."""
+    scale = max(float(horizontal_speed), 1.) / 10.
+    bank = scale * (1.632 * turn_rate - .596 * yaw_rate) + .0136 * sway
+    return float(np.clip(bank, -math.radians(6.), math.radians(6.)))
 
 
 class CascadePD:
+    """位置和姿态外环给出速率参考，内环给出加速度目标。
+
+    可选残差观测器补偿未知载荷。联合分配器同时求解六个舵面和推进器转速。
+    """
+
     def __init__(self, parameters):
         self.parameters = parameters
         self.reset()
